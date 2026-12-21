@@ -3,447 +3,272 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Data Science student portfolio featuring machine learning case studies, interactive ML labs, reproducible code, research timeline, and printable resume." />
-  <title>Krish Armurwar — Data Science Portfolio</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>krishbuild — Krish Armurwar | Data Science Portfolio</title>
+  <meta name="description" content="krishbuild is the Data Science portfolio of Krish Armurwar (MIT ACSC), featuring verified GitHub machine learning projects: UrbanEV demand forecasting, IBM Telco customer churn prediction, and Mule Hunter AML detection." />
+  <meta property="og:title" content="krishbuild — Krish Armurwar | Data Science Portfolio" />
+  <meta property="og:description" content="Verified machine learning & data science projects from GitHub: time-series forecasting, classification pipelines, and interactive ML demos." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://krishbuild.vercel.app" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
   <script>
     (function () {
       try {
-        var saved = localStorage.getItem("ds_portfolio_theme");
-        var prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
-        if (saved === "light" || (!saved && prefersLight)) {
-          document.documentElement.classList.add("light");
+        var saved = localStorage.getItem("krishbuild_theme");
+        if (saved === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
         }
       } catch (e) {}
     })();
   </script>
 </head>
-<body class="bg-[var(--background)] text-[var(--foreground)] antialiased overflow-x-hidden">
-  <!-- Skip link for accessibility -->
-  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-3 focus:py-2 focus:rounded-md focus:bg-[var(--primary)] focus:text-[var(--primary-foreground)] text-xs font-medium">
-    Skip to content
-  </a>
+<body>
+  <a href="#main-content" class="sr-only skip-link">Skip to main content</a>
 
-  <!-- Sticky Navigation -->
-  <header id="site-header" class="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--background)]/90 backdrop-blur-md">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
-      <a href="#top" class="flex items-center gap-2.5 min-w-0 focus-ring rounded-md">
-        <span id="nav-monogram" class="w-8 h-8 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold text-xs flex items-center justify-center shrink-0 tracking-wide">KA</span>
-        <div class="min-w-0 hidden xs:block sm:block">
-          <span id="nav-name" class="block text-sm font-semibold tracking-tight truncate">Krish Armurwar</span>
-        </div>
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="krishbuild home">
+        <span class="brand-mark" aria-hidden="true">kb</span>
+        <span class="brand-text">krishbuild</span>
       </a>
 
-      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-6 text-xs font-medium text-[var(--muted-foreground)]">
-        <a href="#projects" class="nav-link hover:text-[var(--foreground)]">Projects</a>
-        <a href="#ml-lab" class="nav-link hover:text-[var(--foreground)]">ML Lab</a>
-        <a href="#skills" class="nav-link hover:text-[var(--foreground)]">Skills</a>
-        <a href="#experience" class="nav-link hover:text-[var(--foreground)]">Experience</a>
-        <a href="#writing" class="nav-link hover:text-[var(--foreground)]">Writing</a>
-        <a href="#contact" class="nav-link hover:text-[var(--foreground)]">Contact</a>
+      <nav class="nav-primary" aria-label="Primary navigation">
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#lab" class="nav-link">ML Lab</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#journey" class="nav-link">Journey</a>
+        <a href="#notes" class="nav-link">Notes</a>
+        <a href="#contact" class="nav-link">Contact</a>
       </nav>
 
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <button id="open-palette-btn" type="button" class="focus-ring inline-flex items-center gap-1.5 h-8 px-2.5 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--content)] text-xs transition-colors" aria-label="Quick search and jump">
-          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z"/></svg>
-          <span class="hidden sm:inline">Search</span>
-          <kbd class="hidden lg:inline-block ml-1 px-1.5 py-0.5 text-xs leading-none rounded border border-[var(--border)] text-[var(--muted-foreground)] font-mono">⌘K</kbd>
+      <div class="header-actions">
+        <button id="theme-toggle-btn" class="btn-icon" type="button" aria-label="Toggle color theme" title="Toggle light or dark theme">
+          <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg id="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
         </button>
 
-        <button id="theme-toggle-btn" type="button" class="focus-ring inline-flex items-center justify-center w-8 h-8 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--content)] transition-colors" aria-label="Toggle light or dark theme" title="Toggle theme">
-          <svg id="theme-icon-sun" class="w-3.5 h-3.5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
-          <svg id="theme-icon-moon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <a href="https://github.com/Krish-W4U" target="_blank" rel="noopener noreferrer" class="btn-icon" aria-label="GitHub profile" title="GitHub: Krish-W4U">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        </a>
+
+        <button id="open-resume-btn" class="btn btn-primary btn-sm" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+          <span class="resume-btn-label">Resume</span>
         </button>
 
-        <button id="open-customize-btn" type="button" class="focus-ring inline-flex items-center gap-1.5 h-8 px-2.5 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--content)] text-xs font-medium transition-colors" title="Customize portfolio content">
-          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 20h9M16.5 3.5a2.121 2.121 0 113 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-          <span class="hidden sm:inline">Customize</span>
-        </button>
-
-        <button id="open-resume-btn" type="button" class="focus-ring inline-flex items-center gap-1.5 h-8 px-3 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 text-xs font-medium transition-opacity">
-          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path stroke-linecap="round" stroke-linejoin="round" d="M14 2v6h6M8 13h8M8 17h5"/></svg>
-          <span>Resume</span>
-        </button>
-
-        <button id="mobile-menu-btn" type="button" class="focus-ring md:hidden inline-flex items-center justify-center w-8 h-8 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]" aria-label="Toggle menu" aria-expanded="false">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <button id="mobile-menu-btn" class="btn-icon mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Navigation Drawer -->
-    <div id="mobile-nav" class="hidden md:hidden border-t border-[var(--border)] bg-[var(--card)] px-4 py-3">
-      <div class="grid grid-cols-2 gap-1 text-xs font-medium">
-        <a href="#projects" class="mobile-nav-link px-3 py-2 rounded-md hover:bg-[var(--content)]">Projects</a>
-        <a href="#ml-lab" class="mobile-nav-link px-3 py-2 rounded-md hover:bg-[var(--content)]">ML Lab</a>
-        <a href="#skills" class="mobile-nav-link px-3 py-2 rounded-md hover:bg-[var(--content)]">Skills</a>
-        <a href="#experience" class="mobile-nav-link px-3 py-2 rounded-md hover:bg-[var(--content)]">Experience</a>
-        <a href="#writing" class="mobile-nav-link px-3 py-2 rounded-md hover:bg-[var(--content)]">Writing</a>
-        <a href="#contact" class="mobile-nav-link px-3 py-2 rounded-md hover:bg-[var(--content)]">Contact</a>
+    <div id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation">
+      <div class="mobile-nav-grid">
+        <a href="#projects" class="mobile-nav-link">Projects</a>
+        <a href="#lab" class="mobile-nav-link">ML Lab</a>
+        <a href="#skills" class="mobile-nav-link">Skills</a>
+        <a href="#journey" class="mobile-nav-link">Journey</a>
+        <a href="#notes" class="mobile-nav-link">Notes</a>
+        <a href="#contact" class="mobile-nav-link">Contact</a>
       </div>
     </div>
   </header>
 
-  <main id="main-content" class="max-w-6xl mx-auto px-4 sm:px-6">
+  <main id="main-content">
     <!-- Hero Section -->
-    <section id="top" class="pt-10 pb-12 sm:pt-14 sm:pb-16 border-b border-[var(--border)]">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-        <!-- Left column: Editorial intro -->
-        <div class="lg:col-span-7 space-y-5 min-w-0">
-          <p id="hero-meta" class="text-xs font-medium text-[var(--muted-foreground)] tracking-wide uppercase">
-            Data Science Student · MIT Arts, Commerce and Science College
-          </p>
-
-          <h1 id="hero-name" class="text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.08] text-[var(--foreground)]">
-            Krish Armurwar
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p id="hero-eyebrow" class="hero-eyebrow">Krish Armurwar · Data Science Student · MIT ACSC</p>
+          <h1 class="hero-title">
+            Turning real datasets into <em>honest models</em> and working tools.
           </h1>
-
-          <p id="hero-headline" class="text-lg sm:text-xl font-medium text-[var(--foreground)]/90 leading-snug max-w-2xl">
-            Turning messy, high-dimensional data into calibrated models and measurable decisions.
+          <p id="hero-bio" class="hero-bio">
+            Undergraduate data science student building reproducible machine learning pipelines across time-series forecasting, customer retention modeling, and financial fraud detection. Every project on this site links straight to verified code, notebooks, and real evaluation splits on GitHub.
           </p>
 
-          <p id="hero-bio" class="text-sm sm:text-[15px] text-[var(--muted-foreground)] leading-relaxed max-w-xl">
-            Undergraduate researcher and ML intern focused on time-series forecasting, causal inference, and reliable NLP systems. I care equally about statistical rigor in the notebook and latency budgets in production.
-          </p>
-
-          <!-- Primary CTAs -->
-          <div class="flex flex-wrap items-center gap-2.5 pt-1">
-            <a href="#projects" class="focus-ring inline-flex items-center gap-2 h-9 px-4 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90 transition-opacity">
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
               Explore Projects
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 5l7 7-7 7"/></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
             </a>
-            <a href="#ml-lab" class="focus-ring inline-flex items-center gap-2 h-9 px-4 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-xs font-medium hover:bg-[var(--content)] transition-colors">
-              Try Live ML Lab
-            </a>
-            <button id="copy-email-hero" type="button" class="focus-ring inline-flex items-center gap-1.5 h-9 px-3.5 rounded-md border border-[var(--border)] bg-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--content)] text-xs font-medium transition-colors">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
-              <span id="hero-email-label">Copy Email</span>
+            <a href="#lab" class="btn btn-secondary">Try Interactive Lab</a>
+            <button id="copy-email-hero" class="btn btn-ghost" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copy Email
             </button>
           </div>
 
-          <!-- Social links & availability -->
-          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-xs text-[var(--muted-foreground)]">
-            <a id="link-github" href="https://github.com/Krish-W4U" target="_blank" rel="noopener noreferrer" class="focus-ring inline-flex items-center gap-1.5 hover:text-[var(--foreground)] transition-colors">
-              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.18-.02-2.14-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.9 10.9 0 015.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-              GitHub
-            </a>
-            <a id="link-linkedin" href="https://linkedin.com/in/your-linkedin" target="_blank" rel="noopener noreferrer" class="focus-ring inline-flex items-center gap-1.5 hover:text-[var(--foreground)] transition-colors">
-              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3A2 2 0 0121 5v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14zM8.34 10.17H5.67V18h2.67v-7.83zM7 6.33a1.55 1.55 0 100 3.1 1.55 1.55 0 000-3.1zM18.33 13.4c0-2.41-1.29-3.53-3.01-3.53a2.6 2.6 0 00-2.34 1.29h-.04V10.17h-2.56V18h2.67v-3.87c0-1.02.19-2.01 1.46-2.01 1.25 0 1.27 1.17 1.27 2.08V18h2.67l-.12-4.6z"/></svg>
-              LinkedIn
-            </a>
-            <a id="link-kaggle" href="https://kaggle.com/your-kaggle" target="_blank" rel="noopener noreferrer" class="focus-ring inline-flex items-center gap-1.5 hover:text-[var(--foreground)] transition-colors">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 4v16M6 13l7-6M9.5 10l5.5 10"/></svg>
-              Kaggle
-            </a>
-            <span class="hidden sm:inline text-[var(--border)]">|</span>
-            <span id="hero-availability" class="inline-flex items-center gap-1.5 text-[var(--success)] font-medium">
-              <svg class="w-3 h-3 shrink-0" fill="currentColor" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4"/></svg>
-              Open to 2027 ML / DS roles
+          <div class="hero-meta-row">
+            <span class="hero-meta-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span id="hero-location">India · Open to internships</span>
+            </span>
+            <span class="hero-meta-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+              <a href="https://github.com/Krish-W4U" target="_blank" rel="noopener noreferrer">github.com/Krish-W4U</a>
             </span>
           </div>
         </div>
 
-        <!-- Right column: Interactive live Hero Signal Fit visual -->
-        <div class="lg:col-span-5 min-w-0">
-          <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-4 surface-subtle space-y-3">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-2.5 border-b border-[var(--card-border)]">
-              <div class="min-w-0">
-                <p class="text-xs font-semibold text-[var(--foreground)]">Interactive Model Fit Preview</p>
-                <p class="text-xs text-[var(--muted-foreground)]">Hover points or switch estimator</p>
-              </div>
-              <div class="flex items-center gap-1 shrink-0" role="tablist" aria-label="Estimator preview">
-                <button type="button" data-hero-mode="linear" class="hero-mode-btn focus-ring px-2 py-1 rounded text-xs font-medium bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Linear</button>
-                <button type="button" data-hero-mode="poly" class="hero-mode-btn focus-ring px-2 py-1 rounded text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">Poly</button>
-                <button type="button" data-hero-mode="overfit" class="hero-mode-btn focus-ring px-2 py-1 rounded text-xs font-medium bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Overfit</button>
-              </div>
-            </div>
-
-            <div class="relative w-full">
-              <canvas id="hero-fit-canvas" class="w-full h-52 sm:h-56 block rounded cursor-crosshair" aria-label="Interactive regression curve comparing linear, balanced polynomial, and overfit models"></canvas>
-            </div>
-
-            <div class="flex items-center justify-between gap-3 pt-1 text-xs border-t border-[var(--card-border)] tabular-nums">
-              <div class="flex items-center gap-3">
-                <span class="text-[var(--muted-foreground)]">R² <strong id="hero-r2" class="text-[var(--foreground)] font-semibold">0.94</strong></span>
-                <span class="text-[var(--muted-foreground)]">RMSE <strong id="hero-rmse" class="text-[var(--foreground)] font-semibold">0.19</strong></span>
-              </div>
-              <span id="hero-fit-note" class="text-[var(--success)] font-medium">Balanced generalization</span>
-            </div>
+        <aside class="hero-ledger" aria-label="Verified GitHub project summary">
+          <div class="ledger-head">
+            <h2 class="ledger-title">Verified Results Ledger</h2>
+            <span class="ledger-tag">Live GitHub</span>
           </div>
-        </div>
-      </div>
-
-      <!-- Hairline-divided Key Metrics Strip -->
-      <div id="hero-stats" class="mt-10 pt-8 border-t border-[var(--border)] grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8"></div>
-    </section>
-
-    <!-- Featured Projects Section -->
-    <section id="projects" class="py-12 sm:py-16 border-b border-[var(--border)]">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-        <div class="space-y-1.5">
-          <p class="text-xs font-medium uppercase tracking-wider text-[var(--muted-foreground)]">Selected Work</p>
-          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight">Applied Data Science Case Studies</h2>
-          <p class="text-sm text-[var(--muted-foreground)] max-w-xl">
-            Every project documents the problem framing, validation strategy, evaluation curves, trade-offs, and reproducible Python code.
-          </p>
-        </div>
-        <span id="project-count-label" class="text-xs font-mono tabular-nums text-[var(--muted-foreground)] shrink-0">Showing 6 of 6 projects</span>
-      </div>
-
-      <!-- Filter Bar: responsive horizontal scroll on mobile -->
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-7 pb-4 border-b border-[var(--card-border)]">
-        <div id="project-filters" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar whitespace-nowrap pb-1 md:pb-0" role="tablist" aria-label="Filter projects by domain"></div>
-
-        <div class="flex items-center gap-2 shrink-0">
-          <div class="relative flex-1 md:flex-initial">
-            <svg class="w-3.5 h-3.5 text-[var(--muted-foreground)] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z"/></svg>
-            <input id="project-search" type="search" placeholder="Search tool or method..." class="focus-ring w-full md:w-56 h-8 pl-8 pr-2.5 rounded-md border border-[var(--border)] bg-[var(--card)] text-xs text-[var(--foreground)] placeholder:text-[var(--placeholder)]" />
+          <div id="hero-stats-grid" class="ledger-grid"></div>
+          <div class="ledger-foot">
+            <span>Public profile</span>
+            <a href="https://github.com/Krish-W4U" target="_blank" rel="noopener noreferrer" class="btn-text">
+              <code>@Krish-W4U</code> ↗
+            </a>
           </div>
-          <select id="project-sort" aria-label="Sort projects" class="focus-ring h-8 px-2.5 rounded-md border border-[var(--border)] bg-[var(--card)] text-xs text-[var(--foreground)] cursor-pointer">
-            <option value="featured">Featured</option>
-            <option value="recent">Most Recent</option>
-            <option value="impact">Highest Impact</option>
-          </select>
-        </div>
-      </div>
-
-      <!-- Active skill filter notice -->
-      <div id="active-skill-banner" class="hidden mb-5 px-3.5 py-2 rounded-md border border-[var(--border)] bg-[var(--content)] flex items-center justify-between gap-2 text-xs">
-        <span>Filtering projects using skill: <strong id="active-skill-name" class="text-[var(--foreground)]"></strong></span>
-        <button id="clear-skill-filter" type="button" class="focus-ring text-[var(--link)] hover:underline font-medium">Clear filter</button>
-      </div>
-
-      <!-- Project Grid -->
-      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-      <div id="projects-empty" class="hidden py-12 text-center border border-dashed border-[var(--border)] rounded-lg">
-        <p class="text-sm font-medium text-[var(--foreground)]">No matching projects found</p>
-        <p class="text-xs text-[var(--muted-foreground)] mt-1">Try clearing your search term or selecting All categories.</p>
-        <button id="reset-projects-btn" type="button" class="focus-ring mt-3 h-8 px-3.5 rounded-md border border-[var(--border)] bg-[var(--card)] text-xs font-medium hover:bg-[var(--content)]">Reset filters</button>
+        </aside>
       </div>
     </section>
 
-    <!-- Interactive ML Lab Section -->
-    <section id="ml-lab" class="py-12 sm:py-16 border-b border-[var(--border)]">
-      <div class="space-y-1.5 mb-6">
-        <p class="text-xs font-medium uppercase tracking-wider text-[var(--muted-foreground)]">Interactive Playground</p>
-        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight">Live Machine Learning Lab</h2>
-        <p class="text-sm text-[var(--muted-foreground)] max-w-2xl">
-          Three client-side mathematical simulations built from scratch in JavaScript to illustrate threshold trade-offs, bias–variance dynamics, and unsupervised clustering behavior.
-        </p>
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Selected GitHub Work</p>
+            <h2 class="section-title">Real projects, real charts, honest splits</h2>
+            <p class="section-lead">Every chart below is generated directly from my pushed repositories—click any project to inspect the full methodology, metrics table, gallery, and Python code.</p>
+          </div>
+          <div id="project-filters" class="filter-bar" role="tablist" aria-label="Filter projects by domain"></div>
+        </div>
+
+        <div id="projects-list" class="projects-list"></div>
+
+        <!-- Complete GitHub Repository Index -->
+        <div class="repos-block">
+          <div class="repos-heading">
+            <h3>All Public Repositories (github.com/Krish-W4U)</h3>
+            <a href="https://github.com/Krish-W4U?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn-text">View on GitHub ↗</a>
+          </div>
+          <div id="repos-table" class="repos-table"></div>
+        </div>
       </div>
+    </section>
 
-      <!-- Lab Container -->
-      <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] surface-subtle overflow-hidden">
-        <!-- Tab Bar -->
-        <div class="flex items-center gap-1 px-3 sm:px-4 pt-2 border-b border-[var(--border)] bg-[var(--content)]/50 overflow-x-auto no-scrollbar whitespace-nowrap" role="tablist" aria-label="Interactive ML experiments">
-          <button type="button" data-lab-tab="roc" role="tab" aria-selected="true" class="lab-tab focus-ring px-3.5 py-2.5 text-xs font-medium border-b-2 border-[var(--primary)] text-[var(--foreground)] transition-colors">
-            1. Threshold &amp; ROC Explorer
-          </button>
-          <button type="button" data-lab-tab="biasvar" role="tab" aria-selected="false" class="lab-tab focus-ring px-3.5 py-2.5 text-xs font-medium border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">
-            2. Bias–Variance Regression
-          </button>
-          <button type="button" data-lab-tab="kmeans" role="tab" aria-selected="false" class="lab-tab focus-ring px-3.5 py-2.5 text-xs font-medium border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">
-            3. K-Means Clustering Stepper
-          </button>
-        </div>
-
-        <!-- Lab Panel 1: ROC & Threshold Explorer -->
-        <div id="lab-panel-roc" class="lab-panel p-4 sm:p-6 space-y-5">
-          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-[var(--card-border)]">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="text-xs text-[var(--muted-foreground)] mr-1">Scenario:</span>
-              <button type="button" data-roc-preset="balanced" class="roc-preset-btn focus-ring px-2.5 py-1 rounded text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">Credit Approval</button>
-              <button type="button" data-roc-preset="imbalanced" class="roc-preset-btn focus-ring px-2.5 py-1 rounded text-xs font-medium bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Fraud (8% Pos)</button>
-              <button type="button" data-roc-preset="medical" class="roc-preset-btn focus-ring px-2.5 py-1 rounded text-xs font-medium bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Screening (FN 5×)</button>
-            </div>
-            <label class="flex items-center gap-3 text-xs min-w-0 lg:w-72">
-              <span class="text-[var(--muted-foreground)] whitespace-nowrap">Threshold τ</span>
-              <input id="roc-threshold" type="range" min="0.05" max="0.95" step="0.01" value="0.50" class="w-full" />
-              <span id="roc-threshold-val" class="font-mono tabular-nums font-semibold w-10 text-right">0.50</span>
-            </label>
-          </div>
-
-          <!-- Visual Charts Grid -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-            <div class="lg:col-span-7 space-y-2 min-w-0">
-              <div class="flex items-center justify-between text-xs">
-                <span class="font-medium text-[var(--foreground)]">Predicted Probability Distribution</span>
-                <span class="text-[var(--muted-foreground)]">n = 500 samples</span>
-              </div>
-              <canvas id="roc-hist-canvas" class="w-full h-56 block rounded border border-[var(--card-border)] bg-[var(--background)]/40"></canvas>
-              <div class="flex flex-wrap items-center gap-4 text-xs text-[var(--muted-foreground)]">
-                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[var(--chart-1)] inline-block"></span>Actual Negative</span>
-                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[var(--chart-2)] inline-block"></span>Actual Positive</span>
-                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-[var(--foreground)] inline-block"></span>Decision Boundary τ</span>
-              </div>
-            </div>
-
-            <div class="lg:col-span-5 space-y-2 min-w-0">
-              <div class="flex items-center justify-between text-xs">
-                <span class="font-medium text-[var(--foreground)]">ROC Curve</span>
-                <span id="roc-auc-label" class="font-mono tabular-nums text-[var(--muted-foreground)]">AUC = 0.91</span>
-              </div>
-              <canvas id="roc-curve-canvas" class="w-full h-56 block rounded border border-[var(--card-border)] bg-[var(--background)]/40"></canvas>
-              <p class="text-xs text-[var(--muted-foreground)]">Operating point moves live along the curve as you drag τ.</p>
-            </div>
-          </div>
-
-          <!-- Confusion Matrix + Metrics Strip -->
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-5 pt-2 border-t border-[var(--card-border)] items-center">
-            <div class="md:col-span-5 min-w-0">
-              <p class="text-xs font-medium text-[var(--muted-foreground)] mb-2">Confusion Matrix (Rows: Actual · Cols: Predicted)</p>
-              <div class="grid grid-cols-3 gap-1.5 text-xs tabular-nums text-center">
-                <div></div>
-                <div class="text-[var(--muted-foreground)] font-medium py-1">Pred −</div>
-                <div class="text-[var(--muted-foreground)] font-medium py-1">Pred +</div>
-
-                <div class="text-[var(--muted-foreground)] font-medium flex items-center justify-end pr-2">Act −</div>
-                <div class="py-2.5 px-2 rounded border border-[var(--card-border)] bg-[var(--content)]/60">
-                  <div id="cm-tn" class="font-mono font-semibold text-sm text-[var(--success)]">0</div>
-                  <div class="text-xs text-[var(--muted-foreground)]">TN</div>
-                </div>
-                <div class="py-2.5 px-2 rounded border border-[var(--card-border)] bg-[var(--content)]/60">
-                  <div id="cm-fp" class="font-mono font-semibold text-sm text-[var(--warning)]">0</div>
-                  <div class="text-xs text-[var(--muted-foreground)]">FP</div>
-                </div>
-
-                <div class="text-[var(--muted-foreground)] font-medium flex items-center justify-end pr-2">Act +</div>
-                <div class="py-2.5 px-2 rounded border border-[var(--card-border)] bg-[var(--content)]/60">
-                  <div id="cm-fn" class="font-mono font-semibold text-sm text-[var(--error)]">0</div>
-                  <div class="text-xs text-[var(--muted-foreground)]">FN</div>
-                </div>
-                <div class="py-2.5 px-2 rounded border border-[var(--card-border)] bg-[var(--content)]/60">
-                  <div id="cm-tp" class="font-mono font-semibold text-sm text-[var(--success)]">0</div>
-                  <div class="text-xs text-[var(--muted-foreground)]">TP</div>
-                </div>
-              </div>
-            </div>
-
-            <div class="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-3 tabular-nums">
-              <div class="p-3 rounded-md border border-[var(--card-border)] bg-[var(--background)]/40">
-                <div class="text-xs text-[var(--muted-foreground)]">Precision</div>
-                <div id="metric-precision" class="text-lg font-semibold font-mono mt-0.5">—</div>
-              </div>
-              <div class="p-3 rounded-md border border-[var(--card-border)] bg-[var(--background)]/40">
-                <div class="text-xs text-[var(--muted-foreground)]">Recall (TPR)</div>
-                <div id="metric-recall" class="text-lg font-semibold font-mono mt-0.5">—</div>
-              </div>
-              <div class="p-3 rounded-md border border-[var(--card-border)] bg-[var(--background)]/40">
-                <div class="text-xs text-[var(--muted-foreground)]">F1 Score</div>
-                <div id="metric-f1" class="text-lg font-semibold font-mono mt-0.5">—</div>
-              </div>
-              <div class="p-3 rounded-md border border-[var(--card-border)] bg-[var(--background)]/40">
-                <div class="text-xs text-[var(--muted-foreground)]">FPR</div>
-                <div id="metric-fpr" class="text-lg font-semibold font-mono mt-0.5">—</div>
-              </div>
-              <div class="p-3 rounded-md border border-[var(--card-border)] bg-[var(--background)]/40">
-                <div class="text-xs text-[var(--muted-foreground)]">Accuracy</div>
-                <div id="metric-acc" class="text-lg font-semibold font-mono mt-0.5">—</div>
-              </div>
-              <div class="p-3 rounded-md border border-[var(--card-border)] bg-[var(--background)]/40">
-                <div class="text-xs text-[var(--muted-foreground)]">Expected Cost</div>
-                <div id="metric-cost" class="text-lg font-semibold font-mono mt-0.5">—</div>
-              </div>
-            </div>
-          </div>
-          <p id="roc-insight" class="text-xs text-[var(--muted-foreground)] bg-[var(--content)]/60 border border-[var(--card-border)] rounded-md px-3.5 py-2.5 leading-relaxed"></p>
-        </div>
-
-        <!-- Lab Panel 2: Bias-Variance Polynomial Regression -->
-        <div id="lab-panel-biasvar" class="lab-panel hidden p-4 sm:p-6 space-y-5">
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pb-4 border-b border-[var(--card-border)] items-end">
-            <label class="space-y-1.5 text-xs">
-              <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Polynomial Degree</span><strong id="bv-deg-val" class="font-mono tabular-nums">3</strong></div>
-              <input id="bv-degree" type="range" min="1" max="10" step="1" value="3" class="w-full" />
-            </label>
-            <label class="space-y-1.5 text-xs">
-              <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Noise σ</span><strong id="bv-noise-val" class="font-mono tabular-nums">0.20</strong></div>
-              <input id="bv-noise" type="range" min="0.05" max="0.50" step="0.05" value="0.20" class="w-full" />
-            </label>
-            <label class="space-y-1.5 text-xs">
-              <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Train Size n</span><strong id="bv-n-val" class="font-mono tabular-nums">20</strong></div>
-              <input id="bv-n" type="range" min="12" max="42" step="2" value="20" class="w-full" />
-            </label>
-            <div class="flex items-center gap-2">
-              <button id="bv-resample-btn" type="button" class="focus-ring flex-1 h-8 px-3 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90">Resample Data</button>
-              <span id="bv-status-badge" class="text-xs font-medium px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] whitespace-nowrap">Balanced</span>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <div class="lg:col-span-7 space-y-2 min-w-0">
-              <div class="flex items-center justify-between text-xs">
-                <span class="font-medium">True Signal vs Fitted Polynomial (Ridge-stabilized OLS)</span>
-                <span id="bv-train-mse" class="font-mono tabular-nums text-[var(--muted-foreground)]">Train MSE: —</span>
-              </div>
-              <canvas id="bv-fit-canvas" class="w-full h-60 block rounded border border-[var(--card-border)] bg-[var(--background)]/40"></canvas>
-              <div class="flex flex-wrap items-center gap-4 text-xs text-[var(--muted-foreground)]">
-                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-[var(--muted-foreground)] inline-block"></span>True Function</span>
-                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-[var(--chart-2)] inline-block"></span>Fitted Model</span>
-                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[var(--chart-1)] inline-block"></span>Train Points</span>
-                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full border-2 border-[var(--muted-foreground)] inline-block"></span>Holdout Test</span>
-              </div>
-            </div>
-
-            <div class="lg:col-span-5 space-y-2 min-w-0">
-              <div class="flex items-center justify-between text-xs">
-                <span class="font-medium">Train vs Test Error Curve</span>
-                <span id="bv-test-mse" class="font-mono tabular-nums text-[var(--muted-foreground)]">Test MSE: —</span>
-              </div>
-              <canvas id="bv-curve-canvas" class="w-full h-60 block rounded border border-[var(--card-border)] bg-[var(--background)]/40"></canvas>
-              <p class="text-xs text-[var(--muted-foreground)]">Notice how Train MSE keeps falling while Test MSE rises sharply after the sweet spot.</p>
-            </div>
+    <!-- Interactive ML Lab -->
+    <section id="lab" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Interactive Walkthrough</p>
+            <h2 class="section-title">Hands-on ML Lab</h2>
+            <p class="section-lead">Explore key takeaways directly from the UrbanEV and IBM Telco benchmarks—compare forecasting error reductions or test how contract type and tenure shape churn risk.</p>
           </div>
         </div>
 
-        <!-- Lab Panel 3: K-Means Clustering Stepper -->
-        <div id="lab-panel-kmeans" class="lab-panel hidden p-4 sm:p-6 space-y-5">
-          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 border-b border-[var(--card-border)]">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="text-xs text-[var(--muted-foreground)]">Dataset:</span>
-              <button type="button" data-km-preset="blobs" class="km-preset-btn focus-ring px-2.5 py-1 rounded text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">Blobs</button>
-              <button type="button" data-km-preset="aniso" class="km-preset-btn focus-ring px-2.5 py-1 rounded text-xs font-medium bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Anisotropic</button>
-              <button type="button" data-km-preset="rings" class="km-preset-btn focus-ring px-2.5 py-1 rounded text-xs font-medium bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Concentric Rings</button>
-            </div>
+        <div class="lab-shell">
+          <div class="lab-tabs" role="tablist" aria-label="ML Lab experiments">
+            <button id="lab-tab-ev" class="lab-tab active" type="button" role="tab" aria-selected="true" aria-controls="lab-panel-ev">UrbanEV Forecast Benchmark</button>
+            <button id="lab-tab-churn" class="lab-tab" type="button" role="tab" aria-selected="false" aria-controls="lab-panel-churn">Telco Churn Risk Explorer</button>
+          </div>
 
-            <div class="flex flex-wrap items-center gap-2">
-              <label class="inline-flex items-center gap-2 text-xs mr-1">
-                <span class="text-[var(--muted-foreground)]">K =</span>
-                <select id="km-k" class="focus-ring h-8 px-2 rounded border border-[var(--border)] bg-[var(--card)] text-xs font-mono">
-                  <option value="2">2</option>
-                  <option value="3" selected>3</option>
-                  <option value="4">4</option>
-                  <option value="5">5</option>
-                  <option value="6">6</option>
-                </select>
-              </label>
-              <button id="km-step-btn" type="button" class="focus-ring h-8 px-3 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90">Step</button>
-              <button id="km-run-btn" type="button" class="focus-ring h-8 px-3 rounded-md border border-[var(--border)] bg-[var(--card)] text-xs font-medium hover:bg-[var(--content)]">Converge</button>
-              <button id="km-reset-btn" type="button" class="focus-ring h-8 px-3 rounded-md border border-[var(--border)] bg-[var(--card)] text-xs font-medium hover:bg-[var(--content)]">New Init</button>
-              <button id="km-clear-btn" type="button" class="focus-ring h-8 px-2.5 rounded-md text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Clear</button>
+          <!-- EV Benchmark Panel -->
+          <div id="lab-panel-ev" class="lab-panel" role="tabpanel" aria-labelledby="lab-tab-ev">
+            <div class="lab-grid">
+              <div>
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <span class="control-label">Select Evaluation Metric</span>
+                    <span id="ev-metric-active-lbl" class="control-value">MAPE (%)</span>
+                  </div>
+                  <div class="segmented" style="grid-template-columns: repeat(4, 1fr);">
+                    <button type="button" class="seg-btn active" data-ev-metric="mape">MAPE</button>
+                    <button type="button" class="seg-btn" data-ev-metric="wape">WAPE</button>
+                    <button type="button" class="seg-btn" data-ev-metric="mae">MAE</button>
+                    <button type="button" class="seg-btn" data-ev-metric="rmse">RMSE</button>
+                  </div>
+                </div>
+
+                <div class="ev-summary-grid" id="ev-summary-grid"></div>
+                <p class="lab-disclaimer">
+                  Exact verified metrics loaded from <code>ev-demand-forecast/results.json</code> across <strong>672 unseen hourly timestamps</strong> (Feb 1–28, 2023) aggregated across 275 urban zones and 1,362 charging stations in Shenzhen (UrbanEV, CC0-1.0).
+                </p>
+              </div>
+
+              <div class="lab-readout">
+                <div class="readout-hero">
+                  <div>
+                    <div id="ev-hero-delta" class="readout-num">−49.8%</div>
+                    <div style="font-size:13px; color:var(--ink-muted); margin-top:4px;">Error reduction (LightGBM vs Baseline)</div>
+                  </div>
+                  <span class="readout-badge low">Lower is better</span>
+                </div>
+                <div id="ev-bars" class="ev-bars"></div>
+              </div>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <div class="lg:col-span-8 space-y-2 min-w-0">
-              <div class="flex items-center justify-between text-xs">
-                <span class="font-medium">Cluster Space <span class="text-[var(--muted-foreground)] font-normal">(click canvas to add points)</span></span>
-                <span id="km-status" class="font-mono tabular-nums text-[var(--muted-foreground)]">Iteration 0 · Ready</span>
-              </div>
-              <canvas id="km-canvas" class="w-full h-64 block rounded border border-[var(--card-border)] bg-[var(--background)]/40 cursor-crosshair"></canvas>
-            </div>
-
-            <div class="lg:col-span-4 space-y-3 min-w-0 flex flex-col justify-between">
-              <div class="space-y-2">
-                <div class="flex items-center justify-between text-xs">
-                  <span class="font-medium">Within-Cluster Inertia (WCSS)</span>
-                  <span id="km-inertia-val" class="font-mono tabular-nums font-semibold">—</span>
+          <!-- Churn Risk Explorer Panel -->
+          <div id="lab-panel-churn" class="lab-panel hidden" role="tabpanel" aria-labelledby="lab-tab-churn">
+            <div class="lab-grid">
+              <div>
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <span class="control-label">Contract Type</span>
+                    <span id="churn-contract-rate" class="control-value">42.7% historical rate</span>
+                  </div>
+                  <div class="segmented">
+                    <button type="button" class="seg-btn active" data-contract="mtm">Month-to-month</button>
+                    <button type="button" class="seg-btn" data-contract="1yr">One year</button>
+                    <button type="button" class="seg-btn" data-contract="2yr">Two year</button>
+                  </div>
                 </div>
-                <canvas id="km-inertia-canvas" class="w-full h-36 block rounded border border-[var(--card-border)] bg-[var(--background)]/40"></canvas>
+
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <label for="churn-tenure" class="control-label">Customer Tenure</label>
+                    <span id="churn-tenure-val" class="control-value">8 months</span>
+                  </div>
+                  <input id="churn-tenure" type="range" min="1" max="72" value="8" />
+                </div>
+
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <label for="churn-charges" class="control-label">Monthly Charges (USD)</label>
+                    <span id="churn-charges-val" class="control-value">$85 / mo</span>
+                  </div>
+                  <input id="churn-charges" type="range" min="20" max="118" value="85" />
+                </div>
+
+                <div class="control-group" style="margin-bottom:0;">
+                  <div class="control-label-row">
+                    <span class="control-label">Internet Service</span>
+                    <span id="churn-internet-val" class="control-value">Fiber optic</span>
+                  </div>
+                  <div class="segmented">
+                    <button type="button" class="seg-btn active" data-internet="fiber">Fiber optic</button>
+                    <button type="button" class="seg-btn" data-internet="dsl">DSL</button>
+                    <button type="button" class="seg-btn" data-internet="none">No internet</button>
+                  </div>
+                </div>
               </div>
-              <div id="km-note" class="text-xs text-[var(--muted-foreground)] bg-[var(--content)]/60 border border-[var(--card-border)] rounded-md p-3 leading-relaxed">
-                Click <strong>Step</strong> to alternate between assignment (Voronoi cells) and centroid update. Try <strong>Concentric Rings</strong> to see where Euclidean K-Means breaks down!
+
+              <div class="lab-readout">
+                <div class="readout-hero">
+                  <div>
+                    <div id="churn-score-num" class="readout-num">68%</div>
+                    <div style="font-size:13px; color:var(--ink-muted); margin-top:4px;">Illustrative churn risk estimate</div>
+                  </div>
+                  <span id="churn-risk-badge" class="readout-badge high">High Risk</span>
+                </div>
+                <div class="risk-meter" aria-hidden="true">
+                  <div id="churn-meter-fill" class="risk-meter-fill" style="width:68%; background:var(--danger);"></div>
+                </div>
+                <ul id="churn-factors-list" class="readout-factors"></ul>
+                <p class="lab-disclaimer">
+                  Educational simulator reflecting the documented IBM Telco contract churn rates (42.7% / 11.3% / 2.8%) and Logistic Regression directional drivers in <code>customer-churn-prediction</code>. For full LightGBM inference, run <code>streamlit run app.py</code> from the repo.
+                </p>
               </div>
             </div>
           </div>
@@ -451,367 +276,180 @@
       </div>
     </section>
 
-    <!-- Skills & Coursework Section -->
-    <section id="skills" class="py-12 sm:py-16 border-b border-[var(--border)]">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-        <div class="space-y-1.5">
-          <p class="text-xs font-medium uppercase tracking-wider text-[var(--muted-foreground)]">Technical Stack</p>
-          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight">Evidence-Backed Skills &amp; Coursework</h2>
-          <p class="text-sm text-[var(--muted-foreground)] max-w-xl">
-            No arbitrary percentage bars. Grouped by real proficiency tier — click any skill to filter matching case studies above.
-          </p>
+    <!-- Skills Section -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Capabilities</p>
+            <h2 class="section-title">Technical stack &amp; foundations</h2>
+            <p class="section-lead">Tools and methods demonstrated directly across my coursework, notebooks, and shipped repositories.</p>
+          </div>
         </div>
-        <div class="flex items-center gap-3 text-xs text-[var(--muted-foreground)] shrink-0">
-          <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[var(--primary)]"></span>Core</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[var(--chart-2)]"></span>Production</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[var(--muted-foreground)]"></span>Working</span>
-        </div>
-      </div>
-
-      <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-7"></div>
-
-      <!-- Coursework & Certifications -->
-      <div class="mt-10 pt-8 border-t border-[var(--card-border)] grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <div class="lg:col-span-7">
-          <h3 class="text-sm font-semibold mb-3">Selected Academic Coursework</h3>
-          <div id="coursework-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs"></div>
-        </div>
-        <div class="lg:col-span-5">
-          <h3 class="text-sm font-semibold mb-3">Competitions &amp; Certifications</h3>
-          <div id="certs-list" class="space-y-2.5 text-xs"></div>
-        </div>
+        <div id="skills-grid" class="skills-grid"></div>
       </div>
     </section>
 
-    <!-- Experience & Education Timeline -->
-    <section id="experience" class="py-12 sm:py-16 border-b border-[var(--border)]">
-      <div class="space-y-1.5 mb-8">
-        <p class="text-xs font-medium uppercase tracking-wider text-[var(--muted-foreground)]">Background</p>
-        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight">Experience, Research &amp; Education</h2>
-        <p class="text-sm text-[var(--muted-foreground)]">Internships, lab research, and leadership across industry and academia.</p>
+    <!-- Journey / Education Section -->
+    <section id="journey" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Background</p>
+            <h2 class="section-title">Education &amp; project journey</h2>
+            <p class="section-lead">Focused on building strong statistical foundations and a transparent public body of data science work.</p>
+          </div>
+        </div>
+        <div id="journey-timeline" class="timeline"></div>
       </div>
-
-      <div id="experience-timeline" class="relative space-y-0 border-l border-[var(--border)] ml-2 sm:ml-3 pl-6 sm:pl-8"></div>
     </section>
 
-    <!-- Technical Writing & Notebooks -->
-    <section id="writing" class="py-12 sm:py-16 border-b border-[var(--border)]">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
-        <div class="space-y-1.5">
-          <p class="text-xs font-medium uppercase tracking-wider text-[var(--muted-foreground)]">Notes &amp; Benchmarks</p>
-          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight">Technical Writing &amp; Notebooks</h2>
-          <p class="text-sm text-[var(--muted-foreground)] max-w-xl">
-            Short deep dives distilling statistical nuance, experimental pitfalls, and systems trade-offs.
-          </p>
+    <!-- Notes / Writing Section -->
+    <section id="notes" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Technical Notes</p>
+            <h2 class="section-title">Lessons from building real models</h2>
+            <p class="section-lead">Short practical write-ups on evaluation metrics, preventing data leakage, and reproducible tabular pipelines.</p>
+          </div>
         </div>
+        <div id="notes-grid" class="notes-grid"></div>
       </div>
-
-      <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="py-12 sm:py-16">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-        <div class="lg:col-span-5 space-y-4">
-          <p class="text-xs font-medium uppercase tracking-wider text-[var(--muted-foreground)]">Get in Touch</p>
-          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight">Let's talk models, data, or 2027 roles.</h2>
-          <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
-            I'm actively looking for Data Science, Machine Learning Engineering, and Applied Research opportunities starting Summer 2027. Happy to discuss research collaborations or open-source datasets too.
+    <section id="contact" class="section" style="border-bottom:none;">
+      <div class="container contact-grid">
+        <div>
+          <p class="section-kicker">Get in Touch</p>
+          <h2 class="section-title">Let’s talk data, projects, or internships.</h2>
+          <p class="section-lead">
+            I’m currently looking for Data Science, Analytics, and Machine Learning internship opportunities where I can learn from experienced teams and contribute clean, well-tested modeling work.
           </p>
 
-          <div class="space-y-2.5 pt-2 text-xs">
-            <div class="flex items-center justify-between gap-3 py-2 border-b border-[var(--card-border)]">
-              <span class="text-[var(--muted-foreground)]">Email</span>
-              <div class="flex items-center gap-2 min-w-0">
-                <a id="contact-email-link" href="mailto:Karmurwar06@gmail.com" class="text-[var(--link)] hover:underline font-medium truncate">Karmurwar06@gmail.com</a>
-                <button id="copy-email-contact" type="button" class="focus-ring px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Copy</button>
-              </div>
+          <div class="contact-rows">
+            <div class="contact-row">
+              <span class="contact-row-label">Email</span>
+              <span class="contact-row-value">
+                <a id="contact-email-link" href="mailto:karmurwar06@gmail.com">karmurwar06@gmail.com</a>
+                <button id="copy-email-contact" class="btn btn-secondary btn-sm" type="button">Copy</button>
+              </span>
             </div>
-            <div class="flex items-center justify-between gap-3 py-2 border-b border-[var(--card-border)]">
-              <span class="text-[var(--muted-foreground)]">Location</span>
-              <span id="contact-location" class="font-medium">India (Open to Relocate)</span>
+            <div class="contact-row">
+              <span class="contact-row-label">GitHub</span>
+              <span class="contact-row-value">
+                <a href="https://github.com/Krish-W4U" target="_blank" rel="noopener noreferrer">github.com/Krish-W4U ↗</a>
+              </span>
             </div>
-            <div class="flex items-center justify-between gap-3 py-2 border-b border-[var(--card-border)]">
-              <span class="text-[var(--muted-foreground)]">Response Time</span>
-              <span class="font-medium">Usually within 24 hours</span>
+            <div class="contact-row">
+              <span class="contact-row-label">College</span>
+              <span class="contact-row-value">MIT ACSC, India</span>
             </div>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2 pt-2">
-            <button id="contact-open-resume" type="button" class="focus-ring h-8 px-3.5 rounded-md border border-[var(--border)] bg-[var(--card)] text-xs font-medium hover:bg-[var(--content)]">Preview ATS Resume</button>
-            <button id="contact-export-json" type="button" class="focus-ring h-8 px-3.5 rounded-md border border-[var(--border)] bg-[var(--card)] text-xs font-medium hover:bg-[var(--content)]">Export Portfolio JSON</button>
+            <div class="contact-row">
+              <span class="contact-row-label">Portfolio URL</span>
+              <span class="contact-row-value" style="font-family:var(--font-mono); font-size:13px;">krishbuild.vercel.app</span>
+            </div>
           </div>
         </div>
 
-        <div class="lg:col-span-7">
-          <form id="contact-form" class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 space-y-4 surface-subtle" novalidate>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <label class="block space-y-1.5 text-xs">
-                <span class="font-medium text-[var(--foreground)]">Your Name</span>
-                <input id="cf-name" type="text" required placeholder="Priya Nair" class="focus-ring w-full h-9 px-3 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] placeholder:text-[var(--placeholder)]" />
-              </label>
-              <label class="block space-y-1.5 text-xs">
-                <span class="font-medium text-[var(--foreground)]">Your Email</span>
-                <input id="cf-email" type="email" required placeholder="priya@company.com" class="focus-ring w-full h-9 px-3 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] placeholder:text-[var(--placeholder)]" />
-              </label>
-            </div>
-
-            <div class="space-y-1.5 text-xs">
-              <span class="font-medium text-[var(--foreground)] block">Topic</span>
-              <div class="flex flex-wrap gap-2" id="cf-topics">
-                <button type="button" data-topic="ML / DS Role" class="cf-topic-btn focus-ring px-3 py-1.5 rounded-md border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium">ML / DS Role</button>
-                <button type="button" data-topic="Research Collab" class="cf-topic-btn focus-ring px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] text-xs font-medium">Research Collab</button>
-                <button type="button" data-topic="Project Feedback" class="cf-topic-btn focus-ring px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] text-xs font-medium">Project Feedback</button>
-                <button type="button" data-topic="Coffee Chat" class="cf-topic-btn focus-ring px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] text-xs font-medium">Coffee Chat</button>
-              </div>
-            </div>
-
-            <label class="block space-y-1.5 text-xs">
-              <span class="font-medium text-[var(--foreground)]">Message</span>
-              <textarea id="cf-message" rows="4" required placeholder="Share a quick note about the role, dataset, or question..." class="focus-ring w-full p-3 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] resize-y"></textarea>
-            </label>
-
-            <p id="cf-error" class="hidden text-xs text-[var(--error)]"></p>
-
-            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-              <span class="text-xs text-[var(--muted-foreground)]">Opens your email client or copies a formatted draft.</span>
-              <div class="flex items-center gap-2">
-                <button id="cf-copy-draft" type="button" class="focus-ring h-9 px-3.5 rounded-md border border-[var(--border)] bg-[var(--background)] text-xs font-medium hover:bg-[var(--content)]">Copy Draft</button>
-                <button type="submit" class="focus-ring h-9 px-4 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90">Compose Email</button>
-              </div>
-            </div>
-          </form>
-        </div>
+        <form id="contact-form" class="contact-form">
+          <div class="field">
+            <label for="msg-name">Your name</label>
+            <input id="msg-name" type="text" placeholder="Jane Doe" required />
+          </div>
+          <div class="field">
+            <label for="msg-email">Your email</label>
+            <input id="msg-email" type="email" placeholder="jane@company.com" required />
+          </div>
+          <div class="field">
+            <label for="msg-body">Message</label>
+            <textarea id="msg-body" placeholder="Hi Krish, I saw your UrbanEV / Telco Churn project on krishbuild..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">
+            Open Email Draft
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          </button>
+          <p style="margin:0; font-size:12px; color:var(--ink-subtle);">
+            Opens your default email client addressed to <code>karmurwar06@gmail.com</code> — no third-party form tracking.
+          </p>
+        </form>
       </div>
     </section>
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-[var(--border)] py-6 px-4 sm:px-6">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--muted-foreground)]">
-      <p id="footer-copy">© 2026 Krish Armurwar · Built as an interactive Data Science portfolio.</p>
-      <div class="flex flex-wrap items-center gap-4">
-        <button id="footer-customize-btn" type="button" class="hover:text-[var(--foreground)] underline-offset-4 hover:underline">Edit Profile</button>
-        <a href="https://github.com/Krish-W4U/krish-github.io/edit/main/data/portfolio.json" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--foreground)] underline-offset-4 hover:underline">Edit on GitHub ↗</a>
-        <a href="#top" class="hover:text-[var(--foreground)]">Back to top ↑</a>
+  <footer class="site-footer" style="border-top:1px solid var(--border);">
+    <div class="container footer-inner">
+      <div>
+        <strong style="font-family:var(--font-mono); color:var(--ink);">krishbuild</strong> · Krish Armurwar © 2026
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/Krish-W4U" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/Krish-W4U/krish-github.io" target="_blank" rel="noopener noreferrer">Source Code</a>
+        <a href="https://krish-w4u.github.io/krish-github.io/" target="_blank" rel="noopener noreferrer">GitHub Pages Mirror</a>
+        <a href="mailto:karmurwar06@gmail.com">Email</a>
       </div>
     </div>
   </footer>
 
   <!-- Case Study Modal -->
-  <div id="case-study-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/55 backdrop-blur-[2px]" role="dialog" aria-modal="true" aria-labelledby="cs-title">
-    <div class="slide-up relative w-full max-w-4xl max-h-[92vh] sm:max-h-[88vh] bg-[var(--card)] border border-[var(--border)] rounded-t-xl sm:rounded-xl flex flex-col overflow-hidden surface-elevated">
-      <div class="px-5 py-4 border-b border-[var(--border)] flex items-start justify-between gap-4 shrink-0 bg-[var(--card)]">
-        <div class="min-w-0">
-          <div class="flex flex-wrap items-center gap-2 mb-1">
-            <span id="cs-category" class="text-xs font-medium text-[var(--primary)]"></span>
-            <span class="text-xs text-[var(--muted-foreground)]">·</span>
-            <span id="cs-year" class="text-xs font-mono text-[var(--muted-foreground)]"></span>
-          </div>
-          <h3 id="cs-title" class="text-lg sm:text-xl font-semibold tracking-tight leading-snug"></h3>
+  <div id="project-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <p id="pm-kicker" class="section-kicker" style="margin:0;"></p>
+          <h3 id="pm-title" class="modal-title"></h3>
         </div>
-        <button id="cs-close-btn" type="button" class="focus-ring w-8 h-8 rounded-md border border-[var(--border)] flex items-center justify-center text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--content)] shrink-0" aria-label="Close case study">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        <button id="pm-close" class="btn-icon" type="button" aria-label="Close case study">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
         </button>
       </div>
-
-      <!-- Case study tabs -->
-      <div class="px-5 border-b border-[var(--border)] flex items-center gap-1 overflow-x-auto no-scrollbar whitespace-nowrap shrink-0 bg-[var(--content)]/40" role="tablist">
-        <button type="button" data-cs-tab="overview" class="cs-tab focus-ring px-3 py-2.5 text-xs font-medium border-b-2 border-[var(--primary)] text-[var(--foreground)]">Overview &amp; Pipeline</button>
-        <button type="button" data-cs-tab="evaluation" class="cs-tab focus-ring px-3 py-2.5 text-xs font-medium border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Evaluation Chart</button>
-        <button type="button" data-cs-tab="code" class="cs-tab focus-ring px-3 py-2.5 text-xs font-medium border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Python Snippet</button>
-      </div>
-
-      <div id="cs-body" class="p-5 sm:p-6 overflow-y-auto flex-1 space-y-6">
-        <!-- Overview Tab -->
-        <div id="cs-panel-overview" class="cs-panel space-y-6">
-          <div id="cs-metrics" class="grid grid-cols-2 sm:grid-cols-4 gap-3 tabular-nums"></div>
-
-          <div>
-            <h4 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)] mb-3">End-to-End Pipeline</h4>
-            <div id="cs-pipeline" class="grid grid-cols-1 sm:grid-cols-5 gap-2"></div>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm">
-            <div class="space-y-1.5">
-              <h4 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Business / Research Problem</h4>
-              <p id="cs-problem" class="text-[var(--foreground)]/90 leading-relaxed"></p>
-            </div>
-            <div class="space-y-1.5">
-              <h4 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Dataset &amp; Validation</h4>
-              <p id="cs-dataset" class="text-[var(--foreground)]/90 leading-relaxed"></p>
-            </div>
-            <div class="space-y-1.5">
-              <h4 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Modeling Approach</h4>
-              <p id="cs-approach" class="text-[var(--foreground)]/90 leading-relaxed"></p>
-            </div>
-            <div class="space-y-1.5">
-              <h4 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Trade-offs &amp; Impact</h4>
-              <p id="cs-challenges" class="text-[var(--foreground)]/90 leading-relaxed"></p>
-            </div>
-          </div>
-
-          <div class="pt-3 border-t border-[var(--card-border)] flex flex-wrap items-center justify-between gap-3">
-            <div id="cs-stack" class="flex flex-wrap gap-1.5"></div>
-            <div id="cs-links" class="flex items-center gap-3 text-xs font-medium"></div>
-          </div>
-        </div>
-
-        <!-- Evaluation Chart Tab -->
-        <div id="cs-panel-evaluation" class="cs-panel hidden space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h4 id="cs-chart-title" class="text-sm font-semibold"></h4>
-              <p id="cs-chart-subtitle" class="text-xs text-[var(--muted-foreground)]"></p>
-            </div>
-            <span id="cs-chart-badge" class="text-xs font-mono px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--content)]"></span>
-          </div>
-          <canvas id="cs-eval-canvas" class="w-full h-64 sm:h-72 block rounded-md border border-[var(--card-border)] bg-[var(--background)]/50"></canvas>
-          <p id="cs-chart-takeaway" class="text-xs text-[var(--muted-foreground)] leading-relaxed bg-[var(--content)]/60 border border-[var(--card-border)] rounded-md p-3"></p>
-        </div>
-
-        <!-- Code Tab -->
-        <div id="cs-panel-code" class="cs-panel hidden space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <span id="cs-code-filename" class="text-xs font-mono text-[var(--muted-foreground)]">pipeline.py</span>
-            <button id="cs-copy-code-btn" type="button" class="focus-ring h-7 px-2.5 rounded border border-[var(--border)] bg-[var(--content)] text-xs font-medium hover:opacity-85">Copy Snippet</button>
-          </div>
-          <pre id="cs-code-content" class="code-block p-4 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--code-foreground)] overflow-x-auto"></pre>
-        </div>
-      </div>
+      <div id="pm-body" class="modal-body"></div>
+      <div id="pm-footer" class="modal-footer"></div>
     </div>
   </div>
 
-  <!-- Technical Article Reader Modal -->
-  <div id="article-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/55 backdrop-blur-[2px]" role="dialog" aria-modal="true" aria-labelledby="art-title">
-    <div class="slide-up w-full max-w-2xl max-h-[90vh] bg-[var(--card)] border border-[var(--border)] rounded-t-xl sm:rounded-xl flex flex-col overflow-hidden surface-elevated">
-      <div class="px-5 py-4 border-b border-[var(--border)] flex items-start justify-between gap-4 shrink-0">
-        <div class="min-w-0">
-          <p id="art-meta" class="text-xs text-[var(--muted-foreground)] font-mono mb-1"></p>
-          <h3 id="art-title" class="text-lg font-semibold leading-snug"></h3>
+  <!-- Note Reader Modal -->
+  <div id="note-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="nm-title">
+    <div class="modal-dialog narrow">
+      <div class="modal-header">
+        <div>
+          <p id="nm-kicker" class="section-kicker" style="margin:0;"></p>
+          <h3 id="nm-title" class="modal-title"></h3>
         </div>
-        <button id="art-close-btn" type="button" class="focus-ring w-8 h-8 rounded-md border border-[var(--border)] flex items-center justify-center text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--content)] shrink-0" aria-label="Close article">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        <button id="nm-close" class="btn-icon" type="button" aria-label="Close note">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
         </button>
       </div>
-      <div id="art-content" class="p-5 sm:p-6 overflow-y-auto flex-1 space-y-4 text-sm leading-relaxed"></div>
+      <div id="nm-body" class="modal-body"></div>
     </div>
   </div>
 
-  <!-- Resume / CV Preview Modal (ATS-Friendly & Printable) -->
-  <div id="resume-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/55 backdrop-blur-[2px]" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title">
-    <div class="slide-up w-full max-w-3xl max-h-[92vh] bg-[var(--card)] border border-[var(--border)] rounded-t-xl sm:rounded-xl flex flex-col overflow-hidden surface-elevated">
-      <div class="px-5 py-3.5 border-b border-[var(--border)] flex items-center justify-between gap-3 shrink-0">
-        <h3 id="resume-modal-title" class="text-sm font-semibold">ATS-Friendly Resume Preview</h3>
-        <div class="flex items-center gap-2">
-          <button id="print-resume-btn" type="button" class="focus-ring h-8 px-3 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90">Print / Save PDF</button>
-          <button id="resume-close-btn" type="button" class="focus-ring w-8 h-8 rounded-md border border-[var(--border)] flex items-center justify-center text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--content)]" aria-label="Close resume">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+  <!-- Resume Modal -->
+  <div id="resume-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="rm-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <p class="section-kicker" style="margin:0;">ATS-Friendly One-Pager</p>
+          <h3 id="rm-title" class="modal-title">Resume Preview</h3>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button id="print-resume-btn" class="btn btn-primary btn-sm" type="button">Print / Save PDF</button>
+          <button id="rm-close" class="btn-icon" type="button" aria-label="Close resume">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
           </button>
         </div>
       </div>
-      <div class="overflow-y-auto flex-1 p-4 sm:p-6 bg-[var(--content)]/40">
-        <article id="print-resume-area" class="bg-[var(--background)] border border-[var(--border)] rounded-md p-6 sm:p-8 space-y-5 text-xs leading-relaxed">
-          <!-- Dynamically populated from live profile + projects + experience -->
-        </article>
+      <div class="modal-body">
+        <div id="resume-print-area" class="resume-sheet"></div>
       </div>
     </div>
   </div>
 
-  <!-- Customize Portfolio Drawer -->
-  <div id="customize-drawer" class="hidden fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-[2px]" role="dialog" aria-modal="true" aria-labelledby="customize-title">
-    <div class="fade-in w-full max-w-md h-full bg-[var(--card)] border-l border-[var(--border)] flex flex-col overflow-hidden surface-elevated">
-      <div class="px-5 py-4 border-b border-[var(--border)] flex items-center justify-between gap-3 shrink-0">
-        <div>
-          <h3 id="customize-title" class="text-sm font-semibold">Customize Your Portfolio</h3>
-          <p class="text-xs text-[var(--muted-foreground)]">Preview live here · use Edit on GitHub to publish for everyone.</p>
-        </div>
-        <button id="customize-close-btn" type="button" class="focus-ring w-8 h-8 rounded-md border border-[var(--border)] flex items-center justify-center text-[var(--muted-foreground)] hover:text-[var(--foreground)]" aria-label="Close customizer">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
-      </div>
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-      <form id="customize-form" class="p-5 overflow-y-auto flex-1 space-y-4 text-xs">
-        <div class="grid grid-cols-2 gap-3">
-          <label class="space-y-1 block col-span-2">
-            <span class="font-medium">Full Name</span>
-            <input name="name" type="text" class="focus-ring w-full h-9 px-3 rounded-md border border-[var(--border)] bg-[var(--background)]" />
-          </label>
-          <label class="space-y-1 block col-span-2">
-            <span class="font-medium">Degree &amp; University Line</span>
-            <input name="meta" type="text" class="focus-ring w-full h-9 px-3 rounded-md border border-[var(--border)] bg-[var(--background)]" />
-          </label>
-          <label class="space-y-1 block col-span-2">
-            <span class="font-medium">Tagline / Headline</span>
-            <input name="headline" type="text" class="focus-ring w-full h-9 px-3 rounded-md border border-[var(--border)] bg-[var(--background)]" />
-          </label>
-          <label class="space-y-1 block col-span-2">
-            <span class="font-medium">Short Bio</span>
-            <textarea name="bio" rows="3" class="focus-ring w-full p-2.5 rounded-md border border-[var(--border)] bg-[var(--background)] resize-y"></textarea>
-          </label>
-          <label class="space-y-1 block">
-            <span class="font-medium">Email</span>
-            <input name="email" type="email" class="focus-ring w-full h-9 px-3 rounded-md border border-[var(--border)] bg-[var(--background)]" />
-          </label>
-          <label class="space-y-1 block">
-            <span class="font-medium">Location</span>
-            <input name="location" type="text" class="focus-ring w-full h-9 px-3 rounded-md border border-[var(--border)] bg-[var(--background)]" />
-          </label>
-          <label class="space-y-1 block col-span-2">
-            <span class="font-medium">Availability Note</span>
-            <input name="availability" type="text" class="focus-ring w-full h-9 px-3 rounded-md border border-[var(--border)] bg-[var(--background)]" />
-          </label>
-          <label class="space-y-1 block">
-            <span class="font-medium">CGPA Stat</span>
-            <input name="cgpa" type="text" class="focus-ring w-full h-9 px-3 rounded-md border border-[var(--border)] bg-[var(--background)]" />
-          </label>
-          <label class="space-y-1 block">
-            <span class="font-medium">Kaggle Rank Stat</span>
-            <input name="kaggleStat" type="text" class="focus-ring w-full h-9 px-3 rounded-md border border-[var(--border)] bg-[var(--background)]" />
-          </label>
-          <label class="space-y-1 block col-span-2">
-            <span class="font-medium">GitHub URL</span>
-            <input name="github" type="url" class="focus-ring w-full h-9 px-3 rounded-md border border-[var(--border)] bg-[var(--background)]" />
-          </label>
-          <label class="space-y-1 block col-span-2">
-            <span class="font-medium">LinkedIn URL</span>
-            <input name="linkedin" type="url" class="focus-ring w-full h-9 px-3 rounded-md border border-[var(--border)] bg-[var(--background)]" />
-          </label>
-          <label class="space-y-1 block col-span-2">
-            <span class="font-medium">Kaggle URL</span>
-            <input name="kaggle" type="url" class="focus-ring w-full h-9 px-3 rounded-md border border-[var(--border)] bg-[var(--background)]" />
-          </label>
-        </div>
-      </form>
-
-      <div class="p-4 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 shrink-0 bg-[var(--content)]/40">
-        <div class="flex items-center gap-2">
-          <button id="customize-reset-btn" type="button" class="focus-ring h-8 px-3 rounded-md border border-[var(--border)] text-xs font-medium hover:bg-[var(--content)]">Reset</button>
-          <a href="https://github.com/Krish-W4U/krish-github.io/edit/main/data/portfolio.json" target="_blank" rel="noopener noreferrer" class="focus-ring inline-flex items-center h-8 px-3 rounded-md border border-[var(--border)] text-xs font-medium hover:bg-[var(--content)]">Edit on GitHub ↗</a>
-        </div>
-        <div class="flex items-center gap-2">
-          <button id="customize-export-btn" type="button" class="focus-ring h-8 px-3 rounded-md border border-[var(--border)] text-xs font-medium hover:bg-[var(--content)]">Export JSON</button>
-          <button id="customize-save-btn" type="button" class="focus-ring h-8 px-3.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90">Save Changes</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Command Palette (Cmd/Ctrl + K) -->
-  <div id="palette-modal" class="hidden fixed inset-0 z-50 flex items-start justify-center pt-[12vh] px-4 bg-black/50 backdrop-blur-[2px]" role="dialog" aria-modal="true" aria-label="Quick command palette">
-    <div class="slide-up w-full max-w-lg rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-hidden surface-elevated">
-      <div class="flex items-center gap-2.5 px-4 py-3 border-b border-[var(--border)]">
-        <svg class="w-4 h-4 text-[var(--muted-foreground)] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z"/></svg>
-        <input id="palette-input" type="text" placeholder="Jump to projects, ML lab, resume, skills, or actions..." class="w-full bg-transparent text-sm outline-none text-[var(--foreground)] placeholder:text-[var(--placeholder)]" />
-        <kbd class="px-1.5 py-0.5 text-xs rounded border border-[var(--border)] text-[var(--muted-foreground)] font-mono">Esc</kbd>
-      </div>
-      <div id="palette-results" class="max-h-72 overflow-y-auto p-2 space-y-0.5 text-xs"></div>
-    </div>
-  </div>
-
-  <!-- Toast Notification Container -->
-  <div id="toast-container" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2 max-w-xs w-full px-4 sm:px-0"></div>
-
-  <script src="./app.js"></script>
+  <script src="./app.js" defer></script>
 </body>
 </html>
