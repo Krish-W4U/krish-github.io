@@ -27,10 +27,4 @@ git clone https://github.com/Krish-W4U/krish-github.io.git
 code krish-github.io
 ```
 
-### Every time you want to make a change
-1. Open **`data/portfolio.json`** in VS Code and edit your profile, projects, skills, coursework, certs, experience, or articles.
-2. **Preview locally:** Right-click `index.html` → **Open with Live Server** (install the *Live Server* extension in VS Code).
-3. **Publish live** (choose either):
-   - **Double-click `publish.bat`** (Windows) or run **`./publish.sh`** (Mac/Linux) — validates JSON, commits, and pushes automatically.
-   - Or click the **Source Control** icon in VS Code → type a message → **Commit** → **Sync Changes**.
-4. GitHub Pages automatically rebuilds your live site in ~30–60 seconds.
+
