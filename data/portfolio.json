@@ -1,7 +1,7 @@
 {
   "profile": {
     "name": "Krish Armurwar",
-    "meta": "Data Science Student · MIT Arts, Commerce and Science College",
+    "meta": "Data Science Student \u00b7 MIT Arts, Commerce and Science College",
     "headline": "Turning messy, high-dimensional data into calibrated models and measurable decisions.",
     "bio": "Undergraduate researcher and ML intern focused on time-series forecasting, causal inference, and reliable NLP systems. I care equally about statistical rigor in the notebook and latency budgets in production.",
     "email": "Karmurwar06@gmail.com",
@@ -21,76 +21,76 @@
       "year": "2026",
       "featured": true,
       "impactScore": 96,
-      "subtitle": "Hierarchical probabilistic forecasting across 420 city stations",
-      "summary": "Built a multi-horizon forecasting pipeline combining LightGBM lag features, weather signals, and Temporal Fusion Transformers to cut peak-hour load errors.",
-      "impactMetric": "−18.4%",
-      "impactLabel": "MAPE vs SARIMA baseline",
+      "subtitle": "City-wide 1-hour-ahead forecasting across 1,362 real chargers (UrbanEV)",
+      "summary": "Built a real time-series forecasting notebook and Streamlit dashboard using the public-domain UrbanEV dataset (275 zones, 6 months). LightGBM cut MAPE from 10.45% to 5.25% on unseen February 2023 hours.",
+      "impactMetric": "\u221249.8%",
+      "impactLabel": "MAPE vs last-week baseline",
       "stack": [
         "Python",
+        "Pandas",
         "LightGBM",
-        "PyTorch",
-        "DuckDB",
-        "Optuna"
+        "Scikit-learn",
+        "Streamlit"
       ],
       "links": {
         "github": "https://github.com/Krish-W4U/ev-demand-forecast",
-        "notebook": "#ev-notebook"
+        "notebook": "https://github.com/Krish-W4U/ev-demand-forecast/blob/main/ev_demand_forecast.ipynb"
       },
       "sparkType": "forecast",
       "caseStudy": {
         "metrics": [
           {
-            "label": "MAPE Reduction",
-            "value": "−18.4%"
+            "label": "MAPE vs Baseline",
+            "value": "\u221249.8%"
           },
           {
-            "label": "Stations Modeled",
-            "value": "420"
+            "label": "LightGBM MAPE",
+            "value": "5.25%"
           },
           {
-            "label": "P90 Coverage",
-            "value": "89.2%"
+            "label": "Zones / Stations",
+            "value": "275 / 1,362"
           },
           {
-            "label": "Retrain Runtime",
-            "value": "4.8 min"
+            "label": "LightGBM WAPE",
+            "value": "4.68%"
           }
         ],
         "pipeline": [
           {
-            "step": "1. Ingest",
-            "desc": "15-min telemetry + weather API into DuckDB"
+            "step": "1. Load",
+            "desc": "UrbanEV hourly kWh + weather CSV (4,344 rows)"
           },
           {
-            "step": "2. Features",
-            "desc": "Fourier harmonics, holiday & rolling lag stats"
+            "step": "2. Explore",
+            "desc": "Weekday vs weekend hourly & daily patterns"
           },
           {
-            "step": "3. Split",
-            "desc": "5-fold expanding-window temporal CV"
+            "step": "3. Features",
+            "desc": "Calendar, lagged kWh & shifted 24h rolling stats"
           },
           {
-            "step": "4. Train",
-            "desc": "Quantile LightGBM + TFT ensemble blend"
+            "step": "4. Split",
+            "desc": "Train Sep\u2013Jan; test only on unseen Feb 2023"
           },
           {
-            "step": "5. Monitor",
-            "desc": "Weekly WAPE & pinball loss drift checks"
+            "step": "5. Compare",
+            "desc": "Last-Week vs Linear Regression vs LightGBM"
           }
         ],
-        "problem": "City grid operators relied on naive weekly averages, causing transformer overloads during evening spikes and idle capacity at midday across 420 urban EV chargers.",
-        "dataset": "18 months of 15-minute session logs (22M rows), station metadata, local temperature/precipitation, and public holiday calendars. Validated using strictly leak-free expanding-window CV.",
-        "approach": "Benchmark started with Seasonal Naive and SARIMA. Engineered cyclical time encodings, station-cluster target encodings, and weather interactions. Trained quantile LightGBM (p10/p50/p90) blended with a PyTorch Temporal Fusion Transformer on top-tier stations.",
-        "challenges": "Sparse demand at newly installed suburban stations caused high variance. Solved with cold-start hierarchical pooling by land-use cluster (office, transit, residential), preserving fast LightGBM inference.",
+        "problem": "Power companies need accurate short-term forecasts of EV charging demand so they can avoid overloading the grid during busy hours and reduce wasted power.",
+        "dataset": "UrbanEV open benchmark dataset (Shenzhen, China, CC0-1.0 Public Domain): 6 months of hourly charging volume (kWh) aggregated across 275 urban zones and 1,362 stations (4,344 rows, zero missing values) merged with hourly city weather.",
+        "approach": "Compared three models fairly on the exact same unseen month (Feb 2023, 672 hours): Last-Week baseline (10.45% MAPE), Linear Regression (6.51%), and 1-hour-ahead LightGBM (5.25%) plus p10/p90 quantile range models.",
+        "challenges": "Real finding: overnight hours (00:00\u201307:00) are the largest peak (~90\u2013110 MWh/hour). The raw LightGBM p10\u2013p90 interval covered 62.6% of Feb 2023 hours \u2014 showing a realistic calibration gap that conformal prediction can improve.",
         "chart": {
           "type": "forecast",
-          "title": "48-Hour Peak Demand: Actual vs Quantile Forecast",
-          "subtitle": "Sample weekday holdout window at high-utilization transit hub cluster",
-          "badge": "WAPE 11.6%",
-          "takeaway": "The blended ensemble captures both the 08:30 commuter surge and 19:00 residential charging spike while keeping the 80% prediction interval calibrated at 89.2% empirical coverage."
+          "title": "UrbanEV Model Comparison (Feb 2023 Unseen Test Month)",
+          "subtitle": "MAPE (%) across 672 future hours (lower is better)",
+          "badge": "WAPE 4.68%",
+          "takeaway": "LightGBM reduced MAPE from 10.45% (Last Week) and 6.51% (Linear Regression) down to 5.25%."
         },
-        "filename": "train_quantile_lgbm.py",
-        "code": "import lightgbm as lgb\nimport numpy as np\nfrom sklearn.model_selection import TimeSeriesSplit\n\ntscv = TimeSeriesSplit(n_splits=5, gap=96)  # 24h embargo prevents lag leakage\npinball_losses = []\n\nfor fold, (tr_idx, va_idx) in enumerate(tscv.split(X)):\n    model = lgb.LGBMRegressor(\n        objective=\"quantile\",\n        alpha=0.90,\n        n_estimators=1200,\n        learning_rate=0.03,\n        num_leaves=63,\n        subsample_for_bin=100_000,\n        colsample_bytree=0.8,\n        random_state=42 + fold,\n    )\n    model.fit(\n        X.iloc[tr_idx], y.iloc[tr_idx],\n        eval_set=[(X.iloc[va_idx], y.iloc[va_idx])],\n        callbacks=[lgb.early_stopping(50, verbose=False)],\n    )\n    preds = model.predict(X.iloc[va_idx])\n    err = y.iloc[va_idx].to_numpy() - preds\n    pinball = np.mean(np.maximum(0.90 * err, (0.90 - 1.0) * err))\n    pinball_losses.append(pinball)"
+        "filename": "train.py",
+        "code": "import lightgbm as lgb\nfrom sklearn.linear_model import LinearRegression\n\n# Honest chronological split: train Sep-Jan, test Feb 2023\ncutoff = pd.Timestamp('2023-02-01')\ntrain = feat_df[feat_df['time'] < cutoff]\ntest = feat_df[feat_df['time'] >= cutoff]\n\nmodel = lgb.LGBMRegressor(\n    n_estimators=500, learning_rate=0.04, num_leaves=31,\n    subsample=0.85, colsample_bytree=0.85, random_state=42\n)\nmodel.fit(train[feature_cols], train['demand_kwh'])\npreds = model.predict(test[feature_cols])  # 5.25% MAPE on Feb 2023"
       }
     },
     {
@@ -268,7 +268,7 @@
           "title": "Cumulative Incremental Saves (Qini Curve)",
           "subtitle": "Targeting top X% of customers under a fixed retention budget",
           "badge": "Qini +0.18 vs Churn",
-          "takeaway": "Contacting just the top 30% ranked by Causal X-Learner captures ~72% of all recoverable churn — cutting promotional spend by 31% compared to blanket churn targeting."
+          "takeaway": "Contacting just the top 30% ranked by Causal X-Learner captures ~72% of all recoverable churn \u2014 cutting promotional spend by 31% compared to blanket churn targeting."
         },
         "filename": "evaluate_uplift.py",
         "code": "import numpy as np\nimport pandas as pd\n\ndef qini_curve(y, treatment, uplift_score, bins: int = 10):\n    df = pd.DataFrame({\"y\": y, \"t\": treatment, \"s\": uplift_score})\n    df = df.sort_values(\"s\", ascending=False).reset_index(drop=True)\n    df[\"decile\"] = pd.qcut(df.index, bins, labels=False)\n\n    cum_t = cum_c = cum_yt = cum_yc = 0\n    curve = [0.0]\n    for _, grp in df.groupby(\"decile\"):\n        t_mask = grp[\"t\"] == 1\n        cum_t += t_mask.sum()\n        cum_c += (~t_mask).sum()\n        cum_yt += grp.loc[t_mask, \"y\"].sum()\n        cum_yc += grp.loc[~t_mask, \"y\"].sum()\n        inc = cum_yt - cum_yc * (cum_t / max(cum_c, 1))\n        curve.append(float(inc))\n    return np.array(curve)"
@@ -284,7 +284,7 @@
       "subtitle": "Calibrated multi-label DenseNet-121 quantized for edge inference",
       "summary": "Trained a multi-label thoracic pathology screener with focal loss, temperature scaling calibration, and Grad-CAM heatmaps exported via ONNX Runtime.",
       "impactMetric": "0.934 AUC",
-      "impactLabel": "3.1× faster ONNX inference",
+      "impactLabel": "3.1\u00d7 faster ONNX inference",
       "stack": [
         "PyTorch",
         "ONNX",
@@ -313,7 +313,7 @@
           },
           {
             "label": "Speedup vs PT",
-            "value": "3.1×"
+            "value": "3.1\u00d7"
           }
         ],
         "pipeline": [
@@ -384,7 +384,7 @@
           },
           {
             "label": "ETL Speedup",
-            "value": "6.4×"
+            "value": "6.4\u00d7"
           },
           {
             "label": "Routes Audited",
@@ -449,7 +449,7 @@
             }
           ],
           "unit": " min",
-          "takeaway": "Outer industrial and ring-road corridors experienced 3× the unscheduled wait time of central express routes, strengthening the case for targeted signal priority."
+          "takeaway": "Outer industrial and ring-road corridors experienced 3\u00d7 the unscheduled wait time of central express routes, strengthening the case for targeted signal priority."
         },
         "filename": "excess_wait_time.sql",
         "code": "-- dbt mart: headway variance & Excess Wait Time (EWT)\nwith headways as (\n    select\n        route_id,\n        stop_id,\n        service_date,\n        extract(epoch from (arrival_ts - lag(arrival_ts) over (\n            partition by route_id, stop_id, service_date\n            order by arrival_ts\n        ))) / 60.0 as actual_hw_min,\n        scheduled_hw_min\n    from {{ ref('fct_bus_arrivals') }}\n)\nselect\n    route_id,\n    stop_id,\n    round(avg(actual_hw_min), 2) as avg_hw_min,\n    round((sum(power(actual_hw_min, 2)) / (2.0 * sum(actual_hw_min)))\n          - avg(scheduled_hw_min) / 2.0, 2) as excess_wait_min\nfrom headways\nwhere actual_hw_min between 1 and 90\ngroup by 1, 2;"
@@ -490,7 +490,7 @@
           },
           {
             "label": "False Alert Drop",
-            "value": "−41%"
+            "value": "\u221241%"
           },
           {
             "label": "PSI Drift Check",
@@ -528,7 +528,7 @@
           "title": "Scoring Latency Distribution (req/sec load test)",
           "subtitle": "End-to-end FastAPI feature lookup + XGBoost inference (n = 10k requests)",
           "badge": "p99 = 12.1 ms",
-          "takeaway": "Vectorized feature lookup and shallow tree depth kept 99% of scoring calls under 12.1ms — comfortably inside the 50ms payment gateway SLA."
+          "takeaway": "Vectorized feature lookup and shallow tree depth kept 99% of scoring calls under 12.1ms \u2014 comfortably inside the 50ms payment gateway SLA."
         },
         "filename": "decision_policy.py",
         "code": "def route_transaction(prob: float, amount: float, fp_friction: float = 4.50):\n    \"\"\"Expected-value 3-tier routing for payment authorization.\"\"\"\n    expected_fraud_loss = prob * amount\n    if expected_fraud_loss > 45.0 or prob >= 0.82:\n        return \"BLOCK\"\n    if expected_fraud_loss > fp_friction or prob >= 0.28:\n        return \"STEP_UP_OTP\"\n    return \"ALLOW\""
@@ -728,32 +728,32 @@
     },
     {
       "name": "Distributed Data Systems",
-      "grade": "A−"
+      "grade": "A\u2212"
     }
   ],
   "certs": [
     {
       "title": "Kaggle Competition Expert",
-      "meta": "Top 6% · Tabular & Time-Series Track · 2026"
+      "meta": "Top 6% \u00b7 Tabular & Time-Series Track \u00b7 2026"
     },
     {
       "title": "DeepLearning.AI Machine Learning Spec.",
-      "meta": "Verified Certificate · 2025"
+      "meta": "Verified Certificate \u00b7 2025"
     },
     {
       "title": "DBT Analytics Engineering Fundamentals",
-      "meta": "SQL & Testing Practices · 2025"
+      "meta": "SQL & Testing Practices \u00b7 2025"
     },
     {
       "title": "SIH National Hackathon Finalist",
-      "meta": "Urban Mobility Analytics · Top 5 / 320 teams"
+      "meta": "Urban Mobility Analytics \u00b7 Top 5 / 320 teams"
     }
   ],
   "experience": [
     {
       "role": "Data Science Intern",
       "org": "FinEdge Analytics",
-      "period": "May 2026 – Jul 2026",
+      "period": "May 2026 \u2013 Jul 2026",
       "type": "Industry Internship",
       "summary": "Owned end-to-end churn uplift modeling and post-launch A/B experiment analysis for 180k+ retail accounts.",
       "bullets": [
@@ -771,12 +771,12 @@
     {
       "role": "Undergraduate Research Assistant",
       "org": "Applied AI & Spatial Data Lab",
-      "period": "Aug 2025 – Present",
+      "period": "Aug 2025 \u2013 Present",
       "type": "Research",
       "summary": "Co-authoring benchmark paper on hierarchical probabilistic forecasting for intermittent urban energy demand.",
       "bullets": [
         "Built reproducible expanding-window CV harness evaluating 7 statistical and neural forecasting baselines.",
-        "Authored DuckDB preprocessing pipeline compressing raw sensor logs by 8× with 6× faster query execution.",
+        "Authored DuckDB preprocessing pipeline compressing raw sensor logs by 8\u00d7 with 6\u00d7 faster query execution.",
         "Presented interim poster findings at the University Data Science Symposium (Best Undergraduate Poster)."
       ],
       "stack": [
@@ -789,7 +789,7 @@
     {
       "role": "Data Analyst Intern",
       "org": "CivicPulse Mobility",
-      "period": "May 2025 – Jul 2025",
+      "period": "May 2025 \u2013 Jul 2025",
       "type": "Industry Internship",
       "summary": "Translated raw GTFS-RT bus GPS streams into weekly corridor reliability memos for municipal planners.",
       "bullets": [
@@ -806,9 +806,9 @@
     {
       "role": "B.Tech in Data Science & Engineering",
       "org": "MIT Arts, Commerce and Science College",
-      "period": "2023 – 2027 (Expected)",
+      "period": "2023 \u2013 2027 (Expected)",
       "type": "Education",
-      "summary": "CGPA 9.12 / 10 · Dean's Merit List (6 consecutive semesters) · Lead, Campus ML Reading Group.",
+      "summary": "CGPA 9.12 / 10 \u00b7 Dean's Merit List (6 consecutive semesters) \u00b7 Lead, Campus ML Reading Group.",
       "bullets": [
         "Organized 14 paper-reading sessions covering conformal prediction, Double ML, and efficient LLM fine-tuning.",
         "Mentored 40+ sophomores on Git hygiene, SQL window functions, and avoiding data leakage in Kaggle notebooks."
@@ -829,11 +829,11 @@
       "title": "Why PR-AUC Beats ROC-AUC on 1% Fraud Datasets",
       "excerpt": "A visual intuition showing how millions of true negatives mask alarming false-positive rates in ROC space.",
       "body": [
-        "When only 0.5% to 1% of transactions are fraudulent, the denominator of the False Positive Rate (FP / (FP + TN)) is dominated by massive true negatives. Tripling your false alarms from 1,000 to 3,000 barely nudges FPR from 0.01 to 0.03 — making a mediocre model look deceptively strong at 0.96 ROC-AUC.",
-        "Precision–Recall curves remove true negatives entirely. Precision measures what fraction of flagged alerts are genuinely fraudulent, which maps directly to human analyst queue capacity and customer friction.",
+        "When only 0.5% to 1% of transactions are fraudulent, the denominator of the False Positive Rate (FP / (FP + TN)) is dominated by massive true negatives. Tripling your false alarms from 1,000 to 3,000 barely nudges FPR from 0.01 to 0.03 \u2014 making a mediocre model look deceptively strong at 0.96 ROC-AUC.",
+        "Precision\u2013Recall curves remove true negatives entirely. Precision measures what fraction of flagged alerts are genuinely fraudulent, which maps directly to human analyst queue capacity and customer friction.",
         "Practical rule of thumb: always report the baseline PR-AUC (equal to the positive class prevalence p), calibrate probabilities with isotonic or temperature scaling, and set thresholds using expected dollar cost rather than the default 0.50."
       ],
-      "formula": "Expected Cost(τ) = C_FP · FP(τ) + C_FN · FN(τ)",
+      "formula": "Expected Cost(\u03c4) = C_FP \u00b7 FP(\u03c4) + C_FN \u00b7 FN(\u03c4)",
       "code": "from sklearn.metrics import average_precision_score, precision_recall_curve\n\npr_auc = average_precision_score(y_true, y_prob)\nbaseline = y_true.mean()  # random classifier PR-AUC\nprint(f\"PR-AUC: {pr_auc:.3f} (baseline: {baseline:.3f}, lift: {pr_auc/baseline:.1f}x)\")"
     },
     {
@@ -845,10 +845,10 @@
       "excerpt": "Using cross-fitted residualization to separate treatment effects from high-dimensional confounders.",
       "body": [
         "Regularized ML models like Lasso or XGBoost are great for prediction, yet plugging a treatment dummy straight into them biases causal estimates because regularization shrinks both the treatment effect and nuisance confounders.",
-        "Double/Debiased ML solves this with a remarkably clean two-stage orthogonalization (Frisch-Waugh-Lovell meets cross-fitting): first predict outcome Y from confounders X, then predict treatment T from X using out-of-fold predictions. Regressing the outcome residuals (Y − Ŷ) on treatment residuals (T − T̂) isolates the causal signal.",
+        "Double/Debiased ML solves this with a remarkably clean two-stage orthogonalization (Frisch-Waugh-Lovell meets cross-fitting): first predict outcome Y from confounders X, then predict treatment T from X using out-of-fold predictions. Regressing the outcome residuals (Y \u2212 \u0176) on treatment residuals (T \u2212 T\u0302) isolates the causal signal.",
         "Always run sensitivity checks (like placebo treatments and covariate balance audits) so unobserved confounding doesn't masquerade as a sharp lift number."
       ],
-      "formula": "Y − m̂(X) = θ · (T − ê(X)) + ε",
+      "formula": "Y \u2212 m\u0302(X) = \u03b8 \u00b7 (T \u2212 \u00ea(X)) + \u03b5",
       "code": "# Conceptual 2-fold cross-fitting residualization\ny_res = y - cross_val_predict(model_y, X, y, cv=5)\nt_res = t - cross_val_predict(model_t, X, t, cv=5)\ntheta = np.dot(t_res, y_res) / np.dot(t_res, t_res)"
     },
     {
@@ -859,11 +859,11 @@
       "title": "Laptop-Scale Feature Pipelines with DuckDB & Parquet",
       "excerpt": "Why you rarely need a Spark cluster for 20-million-row tabular experimentation.",
       "body": [
-        "Most student and mid-market datasets sit between 1M and 100M rows — awkward enough to crash Pandas with out-of-memory errors, yet too small to justify cluster orchestration overhead.",
+        "Most student and mid-market datasets sit between 1M and 100M rows \u2014 awkward enough to crash Pandas with out-of-memory errors, yet too small to justify cluster orchestration overhead.",
         "Pairing partitioned Parquet files with DuckDB lets you run vectorized SQL window functions directly on disk using pushdown filters and column pruning. Feature generation that took 18 minutes in chained Pandas merges routinely drops under 25 seconds.",
         "Bonus win: your exact feature SQL becomes directly portable to production analytics warehouses with minimal translation."
       ],
-      "formula": "Speedup ≈ Column Pruning × Predicate Pushdown × Vectorized SIMD",
+      "formula": "Speedup \u2248 Column Pruning \u00d7 Predicate Pushdown \u00d7 Vectorized SIMD",
       "code": "import duckdb\n\ncon = duckdb.connect()\nfeatures = con.sql(\"\"\"\n    SELECT user_id, event_ts,\n           avg(amount) OVER (\n               PARTITION BY user_id ORDER BY event_ts\n               RANGE BETWEEN INTERVAL 24 HOURS PRECEDING AND CURRENT ROW\n           ) AS amt_24h_avg\n    FROM 'events/*.parquet'\n    WHERE event_date >= DATE '2026-01-01'\n\"\"\").df()"
     }
   ]
