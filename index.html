@@ -3,22 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>krishbuild — Krish Armurwar | Data Science Portfolio</title>
-  <meta name="description" content="krishbuild is the Data Science portfolio of Krish Armurwar (MIT ACSC), featuring verified GitHub machine learning projects: UrbanEV demand forecasting, IBM Telco customer churn prediction, and Mule Hunter AML detection." />
-  <meta property="og:title" content="krishbuild — Krish Armurwar | Data Science Portfolio" />
-  <meta property="og:description" content="Verified machine learning & data science projects from GitHub: time-series forecasting, classification pipelines, and interactive ML demos." />
+  <title>krishbuildsW4U — Krish Armurwar | Data Science Portfolio</title>
+  <meta name="description" content="Personal Data Science portfolio of Krish Armurwar (MIT ACSC). Real GitHub projects covering UrbanEV demand forecasting, IBM Telco customer churn prediction, and Mule Hunter AML detection." />
+  <meta property="og:title" content="krishbuildsW4U — Krish Armurwar" />
+  <meta property="og:description" content="Data Science student building reproducible ML projects, notebooks, and simple apps on GitHub." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://krishbuild.vercel.app" />
+  <meta property="og:url" content="https://krishbuildsw4u.vercel.app" />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
   <script>
     (function () {
       try {
-        var saved = localStorage.getItem("krishbuild_theme");
-        if (saved === "dark") {
+        if (localStorage.getItem("krishbuildsw4u_theme") === "dark") {
           document.documentElement.setAttribute("data-theme", "dark");
         }
       } catch (e) {}
@@ -26,249 +25,202 @@
   </script>
 </head>
 <body>
-  <a href="#main-content" class="sr-only skip-link">Skip to main content</a>
+  <a href="#main" class="sr-only skip-link">Skip to content</a>
 
-  <!-- Header -->
-  <header class="site-header" id="site-header">
-    <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="krishbuild home">
-        <span class="brand-mark" aria-hidden="true">kb</span>
-        <span class="brand-text">krishbuild</span>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="#top" class="brand" aria-label="krishbuildsW4U home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>krishbuildsW4U</span>
       </a>
 
-      <nav class="nav-primary" aria-label="Primary navigation">
-        <a href="#projects" class="nav-link">Projects</a>
-        <a href="#lab" class="nav-link">ML Lab</a>
-        <a href="#skills" class="nav-link">Skills</a>
-        <a href="#journey" class="nav-link">Journey</a>
-        <a href="#notes" class="nav-link">Notes</a>
-        <a href="#contact" class="nav-link">Contact</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#projects">Projects</a>
+        <a href="#playground">Playground</a>
+        <a href="#repos">Repos</a>
+        <a href="#skills">Skills</a>
+        <a href="#notes">Notes</a>
+        <a href="#contact">Contact</a>
       </nav>
 
-      <div class="header-actions">
-        <button id="theme-toggle-btn" class="btn-icon" type="button" aria-label="Toggle color theme" title="Toggle light or dark theme">
-          <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
-          <svg id="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+      <div class="topbar-actions">
+        <button id="theme-btn" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Toggle light/dark mode">
+          <svg id="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg id="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
         </button>
 
-        <a href="https://github.com/Krish-W4U" target="_blank" rel="noopener noreferrer" class="btn-icon" aria-label="GitHub profile" title="GitHub: Krish-W4U">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-        </a>
-
-        <button id="open-resume-btn" class="btn btn-primary btn-sm" type="button">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
-          <span class="resume-btn-label">Resume</span>
+        <button id="resume-btn" class="btn btn-primary btn-sm" type="button">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+          <span class="resume-txt">Resume</span>
         </button>
 
-        <button id="mobile-menu-btn" class="btn-icon mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <button id="menu-btn" class="icon-btn menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
     </div>
 
-    <div id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation">
-      <div class="mobile-nav-grid">
-        <a href="#projects" class="mobile-nav-link">Projects</a>
-        <a href="#lab" class="mobile-nav-link">ML Lab</a>
-        <a href="#skills" class="mobile-nav-link">Skills</a>
-        <a href="#journey" class="mobile-nav-link">Journey</a>
-        <a href="#notes" class="mobile-nav-link">Notes</a>
-        <a href="#contact" class="mobile-nav-link">Contact</a>
-      </div>
+    <div id="mobile-drawer" class="mobile-drawer">
+      <a href="#projects">Projects</a>
+      <a href="#playground">Playground</a>
+      <a href="#repos">Repos</a>
+      <a href="#skills">Skills</a>
+      <a href="#notes">Notes</a>
+      <a href="#contact">Contact</a>
     </div>
   </header>
 
-  <main id="main-content">
-    <!-- Hero Section -->
+  <main id="main">
+    <!-- Hero -->
     <section id="top" class="hero">
-      <div class="container hero-grid">
-        <div>
-          <p id="hero-eyebrow" class="hero-eyebrow">Krish Armurwar · Data Science Student · MIT ACSC</p>
-          <h1 class="hero-title">
-            Turning real datasets into <em>honest models</em> and working tools.
-          </h1>
-          <p id="hero-bio" class="hero-bio">
-            Undergraduate data science student building reproducible machine learning pipelines across time-series forecasting, customer retention modeling, and financial fraud detection. Every project on this site links straight to verified code, notebooks, and real evaluation splits on GitHub.
-          </p>
-
-          <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">
-              Explore Projects
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-            </a>
-            <a href="#lab" class="btn btn-secondary">Try Interactive Lab</a>
-            <button id="copy-email-hero" class="btn btn-ghost" type="button">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
-              Copy Email
-            </button>
-          </div>
-
-          <div class="hero-meta-row">
-            <span class="hero-meta-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              <span id="hero-location">India · Open to internships</span>
-            </span>
-            <span class="hero-meta-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
-              <a href="https://github.com/Krish-W4U" target="_blank" rel="noopener noreferrer">github.com/Krish-W4U</a>
-            </span>
+      <div class="wrap">
+        <div class="hero-top">
+          <span class="avatar-mark" aria-hidden="true">K</span>
+          <div>
+            <div style="font-weight:600; font-size:14px;">Krish Armurwar</div>
+            <div class="hero-handle">@Krish-W4U · MIT ACSC · B.Tech Data Science</div>
           </div>
         </div>
 
-        <aside class="hero-ledger" aria-label="Verified GitHub project summary">
-          <div class="ledger-head">
-            <h2 class="ledger-title">Verified Results Ledger</h2>
-            <span class="ledger-tag">Live GitHub</span>
-          </div>
-          <div id="hero-stats-grid" class="ledger-grid"></div>
-          <div class="ledger-foot">
-            <span>Public profile</span>
-            <a href="https://github.com/Krish-W4U" target="_blank" rel="noopener noreferrer" class="btn-text">
-              <code>@Krish-W4U</code> ↗
-            </a>
-          </div>
-        </aside>
+        <h1 class="hero-title">Hi, I’m Krish — I build real ML projects and put the code on GitHub.</h1>
+        <p id="hero-bio" class="hero-bio">
+          I’m an undergraduate Data Science student in India. I build small, reproducible machine learning projects using real open datasets—cleaning the messy parts, splitting the data honestly, writing down what actually worked, and pushing the code and simple apps to GitHub.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">See Projects ↓</a>
+          <a href="https://github.com/Krish-W4U" target="_blank" rel="noopener noreferrer" class="btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            GitHub (@Krish-W4U) ↗
+          </a>
+          <button id="copy-email-top" class="btn" type="button">Copy Email</button>
+        </div>
+
+        <div id="now-box" class="now-box" aria-label="Current status and info"></div>
       </div>
     </section>
 
-    <!-- Projects Section -->
+    <!-- Projects -->
     <section id="projects" class="section">
-      <div class="container">
-        <div class="section-header">
+      <div class="wrap">
+        <div class="sec-head">
           <div>
-            <p class="section-kicker">Selected GitHub Work</p>
-            <h2 class="section-title">Real projects, real charts, honest splits</h2>
-            <p class="section-lead">Every chart below is generated directly from my pushed repositories—click any project to inspect the full methodology, metrics table, gallery, and Python code.</p>
+            <h2 class="sec-title">Projects</h2>
+            <p class="sec-sub">Real charts generated directly from my repos. Every link points to the actual files on GitHub.</p>
           </div>
-          <div id="project-filters" class="filter-bar" role="tablist" aria-label="Filter projects by domain"></div>
+          <div id="proj-filters" class="filter-row" role="tablist" aria-label="Filter projects"></div>
         </div>
 
-        <div id="projects-list" class="projects-list"></div>
-
-        <!-- Complete GitHub Repository Index -->
-        <div class="repos-block">
-          <div class="repos-heading">
-            <h3>All Public Repositories (github.com/Krish-W4U)</h3>
-            <a href="https://github.com/Krish-W4U?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn-text">View on GitHub ↗</a>
-          </div>
-          <div id="repos-table" class="repos-table"></div>
-        </div>
+        <div id="projects-stack" class="projects-stack"></div>
       </div>
     </section>
 
-    <!-- Interactive ML Lab -->
-    <section id="lab" class="section">
-      <div class="container">
-        <div class="section-header">
+    <!-- Interactive Playground -->
+    <section id="playground" class="section">
+      <div class="wrap">
+        <div class="sec-head">
           <div>
-            <p class="section-kicker">Interactive Walkthrough</p>
-            <h2 class="section-title">Hands-on ML Lab</h2>
-            <p class="section-lead">Explore key takeaways directly from the UrbanEV and IBM Telco benchmarks—compare forecasting error reductions or test how contract type and tenure shape churn risk.</p>
+            <h2 class="sec-title">Quick Playground</h2>
+            <p class="sec-sub">Try the actual UrbanEV test-month numbers or explore what drives churn in the IBM Telco dataset.</p>
           </div>
         </div>
 
-        <div class="lab-shell">
-          <div class="lab-tabs" role="tablist" aria-label="ML Lab experiments">
-            <button id="lab-tab-ev" class="lab-tab active" type="button" role="tab" aria-selected="true" aria-controls="lab-panel-ev">UrbanEV Forecast Benchmark</button>
-            <button id="lab-tab-churn" class="lab-tab" type="button" role="tab" aria-selected="false" aria-controls="lab-panel-churn">Telco Churn Risk Explorer</button>
+        <div class="playground-box">
+          <div class="pg-tabs" role="tablist" aria-label="Playground demos">
+            <button id="pg-tab-churn" class="pg-tab active" type="button" role="tab" aria-selected="true" aria-controls="pg-panel-churn">Telco Churn What-If</button>
+            <button id="pg-tab-ev" class="pg-tab" type="button" role="tab" aria-selected="false" aria-controls="pg-panel-ev">UrbanEV Error Comparison</button>
           </div>
 
-          <!-- EV Benchmark Panel -->
-          <div id="lab-panel-ev" class="lab-panel" role="tabpanel" aria-labelledby="lab-tab-ev">
-            <div class="lab-grid">
+          <div id="pg-panel-churn" class="pg-panel" role="tabpanel">
+            <div class="pg-grid">
               <div>
-                <div class="control-group">
-                  <div class="control-label-row">
-                    <span class="control-label">Select Evaluation Metric</span>
-                    <span id="ev-metric-active-lbl" class="control-value">MAPE (%)</span>
+                <div class="ctl">
+                  <div class="ctl-head">
+                    <span>Contract</span>
+                    <span id="c-contract-lbl" class="ctl-val">42.7% avg churn</span>
                   </div>
-                  <div class="segmented" style="grid-template-columns: repeat(4, 1fr);">
-                    <button type="button" class="seg-btn active" data-ev-metric="mape">MAPE</button>
-                    <button type="button" class="seg-btn" data-ev-metric="wape">WAPE</button>
-                    <button type="button" class="seg-btn" data-ev-metric="mae">MAE</button>
-                    <button type="button" class="seg-btn" data-ev-metric="rmse">RMSE</button>
+                  <div class="seg">
+                    <button type="button" class="active" data-contract="mtm">Month-to-month</button>
+                    <button type="button" data-contract="1yr">1 year</button>
+                    <button type="button" data-contract="2yr">2 year</button>
                   </div>
                 </div>
 
-                <div class="ev-summary-grid" id="ev-summary-grid"></div>
-                <p class="lab-disclaimer">
-                  Exact verified metrics loaded from <code>ev-demand-forecast/results.json</code> across <strong>672 unseen hourly timestamps</strong> (Feb 1–28, 2023) aggregated across 275 urban zones and 1,362 charging stations in Shenzhen (UrbanEV, CC0-1.0).
-                </p>
+                <div class="ctl">
+                  <div class="ctl-head">
+                    <label for="c-tenure">Tenure</label>
+                    <span id="c-tenure-lbl" class="ctl-val">8 months</span>
+                  </div>
+                  <input id="c-tenure" type="range" min="1" max="72" value="8" />
+                </div>
+
+                <div class="ctl">
+                  <div class="ctl-head">
+                    <label for="c-charges">Monthly charges</label>
+                    <span id="c-charges-lbl" class="ctl-val">$85 / mo</span>
+                  </div>
+                  <input id="c-charges" type="range" min="20" max="118" value="85" />
+                </div>
+
+                <div class="ctl" style="margin-bottom:0;">
+                  <div class="ctl-head">
+                    <span>Internet service</span>
+                    <span id="c-net-lbl" class="ctl-val">Fiber optic</span>
+                  </div>
+                  <div class="seg">
+                    <button type="button" class="active" data-net="fiber">Fiber optic</button>
+                    <button type="button" data-net="dsl">DSL</button>
+                    <button type="button" data-net="none">None</button>
+                  </div>
+                </div>
               </div>
 
-              <div class="lab-readout">
-                <div class="readout-hero">
+              <div class="result-well">
+                <div class="result-top">
                   <div>
-                    <div id="ev-hero-delta" class="readout-num">−49.8%</div>
-                    <div style="font-size:13px; color:var(--ink-muted); margin-top:4px;">Error reduction (LightGBM vs Baseline)</div>
+                    <div id="c-pct" class="result-big">85%</div>
+                    <div style="font-size:12px; color:var(--ink-muted);">Rough churn risk estimate</div>
                   </div>
-                  <span class="readout-badge low">Lower is better</span>
+                  <span id="c-pill" class="pill bad">High risk</span>
                 </div>
-                <div id="ev-bars" class="ev-bars"></div>
+                <div class="meter-track"><div id="c-meter" class="meter-fill" style="width:85%; background:var(--red);"></div></div>
+                <ul id="c-notes" style="margin:0; padding-left:18px; font-size:12.5px; color:var(--ink-2); display:flex; flex-direction:column; gap:5px;"></ul>
+                <p class="fine-print">
+                  Simple browser demo based on the real IBM Telco rates (42.7% / 11.3% / 2.8%) and Logistic Regression coefficient signs in <code>customer-churn-prediction</code>. Run <code>streamlit run app.py</code> in that repo for full LightGBM predictions.
+                </p>
               </div>
             </div>
           </div>
 
-          <!-- Churn Risk Explorer Panel -->
-          <div id="lab-panel-churn" class="lab-panel hidden" role="tabpanel" aria-labelledby="lab-tab-churn">
-            <div class="lab-grid">
+          <div id="pg-panel-ev" class="pg-panel hidden" role="tabpanel">
+            <div class="pg-grid">
               <div>
-                <div class="control-group">
-                  <div class="control-label-row">
-                    <span class="control-label">Contract Type</span>
-                    <span id="churn-contract-rate" class="control-value">42.7% historical rate</span>
+                <div class="ctl">
+                  <div class="ctl-head">
+                    <span>Metric (Feb 2023 · 672 unseen hours)</span>
+                    <span id="ev-lbl" class="ctl-val">MAPE (%)</span>
                   </div>
-                  <div class="segmented">
-                    <button type="button" class="seg-btn active" data-contract="mtm">Month-to-month</button>
-                    <button type="button" class="seg-btn" data-contract="1yr">One year</button>
-                    <button type="button" class="seg-btn" data-contract="2yr">Two year</button>
-                  </div>
-                </div>
-
-                <div class="control-group">
-                  <div class="control-label-row">
-                    <label for="churn-tenure" class="control-label">Customer Tenure</label>
-                    <span id="churn-tenure-val" class="control-value">8 months</span>
-                  </div>
-                  <input id="churn-tenure" type="range" min="1" max="72" value="8" />
-                </div>
-
-                <div class="control-group">
-                  <div class="control-label-row">
-                    <label for="churn-charges" class="control-label">Monthly Charges (USD)</label>
-                    <span id="churn-charges-val" class="control-value">$85 / mo</span>
-                  </div>
-                  <input id="churn-charges" type="range" min="20" max="118" value="85" />
-                </div>
-
-                <div class="control-group" style="margin-bottom:0;">
-                  <div class="control-label-row">
-                    <span class="control-label">Internet Service</span>
-                    <span id="churn-internet-val" class="control-value">Fiber optic</span>
-                  </div>
-                  <div class="segmented">
-                    <button type="button" class="seg-btn active" data-internet="fiber">Fiber optic</button>
-                    <button type="button" class="seg-btn" data-internet="dsl">DSL</button>
-                    <button type="button" class="seg-btn" data-internet="none">No internet</button>
+                  <div class="seg four">
+                    <button type="button" class="active" data-ev="mape">MAPE</button>
+                    <button type="button" data-ev="wape">WAPE</button>
+                    <button type="button" data-ev="mae">MAE</button>
+                    <button type="button" data-ev="rmse">RMSE</button>
                   </div>
                 </div>
+                <p class="fine-print" style="margin-top:0;">
+                  All numbers come straight from <code>ev-demand-forecast/results.json</code>. Training covered <code>2022-09-08 → 2023-01-31</code> (3,504 rows); testing covered <code>2023-02-01 → 2023-02-28</code> (672 rows) across 275 urban zones and 1,362 stations.
+                </p>
               </div>
 
-              <div class="lab-readout">
-                <div class="readout-hero">
+              <div class="result-well">
+                <div class="result-top">
                   <div>
-                    <div id="churn-score-num" class="readout-num">68%</div>
-                    <div style="font-size:13px; color:var(--ink-muted); margin-top:4px;">Illustrative churn risk estimate</div>
+                    <div id="ev-delta" class="result-big">−49.8%</div>
+                    <div style="font-size:12px; color:var(--ink-muted);">LightGBM error vs last-week baseline</div>
                   </div>
-                  <span id="churn-risk-badge" class="readout-badge high">High Risk</span>
+                  <span class="pill good">Lower is better</span>
                 </div>
-                <div class="risk-meter" aria-hidden="true">
-                  <div id="churn-meter-fill" class="risk-meter-fill" style="width:68%; background:var(--danger);"></div>
-                </div>
-                <ul id="churn-factors-list" class="readout-factors"></ul>
-                <p class="lab-disclaimer">
-                  Educational simulator reflecting the documented IBM Telco contract churn rates (42.7% / 11.3% / 2.8%) and Logistic Regression directional drivers in <code>customer-churn-prediction</code>. For full LightGBM inference, run <code>streamlit run app.py</code> from the repo.
-                </p>
+                <div id="ev-bars"></div>
               </div>
             </div>
           </div>
@@ -276,179 +228,148 @@
       </div>
     </section>
 
-    <!-- Skills Section -->
+    <!-- All Public GitHub Repos -->
+    <section id="repos" class="section">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title">All Public Repos</h2>
+            <p class="sec-sub">Everything currently pushed on <code>github.com/Krish-W4U</code> with latest commits.</p>
+          </div>
+          <a href="https://github.com/Krish-W4U?tab=repositories" target="_blank" rel="noopener noreferrer" class="text-link">Browse all on GitHub ↗</a>
+        </div>
+
+        <div id="repo-list" class="repo-list"></div>
+      </div>
+    </section>
+
+    <!-- Skills -->
     <section id="skills" class="section">
-      <div class="container">
-        <div class="section-header">
+      <div class="wrap">
+        <div class="sec-head">
           <div>
-            <p class="section-kicker">Capabilities</p>
-            <h2 class="section-title">Technical stack &amp; foundations</h2>
-            <p class="section-lead">Tools and methods demonstrated directly across my coursework, notebooks, and shipped repositories.</p>
+            <h2 class="sec-title">Skills &amp; what I’m learning</h2>
+            <p class="sec-sub">Split honestly between tools already used in my repos vs what I’m studying next.</p>
           </div>
         </div>
-        <div id="skills-grid" class="skills-grid"></div>
+
+        <div id="skills-3" class="skills-3"></div>
       </div>
     </section>
 
-    <!-- Journey / Education Section -->
-    <section id="journey" class="section">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <p class="section-kicker">Background</p>
-            <h2 class="section-title">Education &amp; project journey</h2>
-            <p class="section-lead">Focused on building strong statistical foundations and a transparent public body of data science work.</p>
-          </div>
-        </div>
-        <div id="journey-timeline" class="timeline"></div>
-      </div>
-    </section>
-
-    <!-- Notes / Writing Section -->
+    <!-- Short Notes -->
     <section id="notes" class="section">
-      <div class="container">
-        <div class="section-header">
+      <div class="wrap">
+        <div class="sec-head">
           <div>
-            <p class="section-kicker">Technical Notes</p>
-            <h2 class="section-title">Lessons from building real models</h2>
-            <p class="section-lead">Short practical write-ups on evaluation metrics, preventing data leakage, and reproducible tabular pipelines.</p>
+            <h2 class="sec-title">Short notes</h2>
+            <p class="sec-sub">A few practical things that clicked while building these projects.</p>
           </div>
         </div>
-        <div id="notes-grid" class="notes-grid"></div>
+
+        <div id="notes-list" class="notes-list"></div>
       </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="section" style="border-bottom:none;">
-      <div class="container contact-grid">
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="wrap contact-layout">
         <div>
-          <p class="section-kicker">Get in Touch</p>
-          <h2 class="section-title">Let’s talk data, projects, or internships.</h2>
-          <p class="section-lead">
-            I’m currently looking for Data Science, Analytics, and Machine Learning internship opportunities where I can learn from experienced teams and contribute clean, well-tested modeling work.
+          <h2 class="sec-title" style="margin-bottom:8px;">Get in touch</h2>
+          <p class="sec-sub" style="margin-top:0;">
+            I’m a B.Tech Data Science student looking for internships, research projects, or just good conversations about ML and real-world data.
           </p>
 
-          <div class="contact-rows">
-            <div class="contact-row">
-              <span class="contact-row-label">Email</span>
-              <span class="contact-row-value">
-                <a id="contact-email-link" href="mailto:karmurwar06@gmail.com">karmurwar06@gmail.com</a>
-                <button id="copy-email-contact" class="btn btn-secondary btn-sm" type="button">Copy</button>
+          <div class="kv-list">
+            <div class="kv-row">
+              <span style="color:var(--ink-muted);">Email</span>
+              <span style="display:flex; align-items:center; gap:8px;">
+                <a href="mailto:karmurwar06@gmail.com">karmurwar06@gmail.com</a>
+                <button id="copy-email-bot" class="btn btn-sm" type="button">Copy</button>
               </span>
             </div>
-            <div class="contact-row">
-              <span class="contact-row-label">GitHub</span>
-              <span class="contact-row-value">
-                <a href="https://github.com/Krish-W4U" target="_blank" rel="noopener noreferrer">github.com/Krish-W4U ↗</a>
-              </span>
+            <div class="kv-row">
+              <span style="color:var(--ink-muted);">GitHub</span>
+              <a href="https://github.com/Krish-W4U" target="_blank" rel="noopener noreferrer">github.com/Krish-W4U ↗</a>
             </div>
-            <div class="contact-row">
-              <span class="contact-row-label">College</span>
-              <span class="contact-row-value">MIT ACSC, India</span>
-            </div>
-            <div class="contact-row">
-              <span class="contact-row-label">Portfolio URL</span>
-              <span class="contact-row-value" style="font-family:var(--font-mono); font-size:13px;">krishbuild.vercel.app</span>
+            <div class="kv-row">
+              <span style="color:var(--ink-muted);">College</span>
+              <span>MIT ACSC, India (2023–2027)</span>
             </div>
           </div>
         </div>
 
-        <form id="contact-form" class="contact-form">
-          <div class="field">
-            <label for="msg-name">Your name</label>
-            <input id="msg-name" type="text" placeholder="Jane Doe" required />
+        <form id="contact-form" class="msg-form">
+          <div>
+            <label for="m-name">Your name</label>
+            <input id="m-name" type="text" placeholder="Your name" required />
           </div>
-          <div class="field">
-            <label for="msg-email">Your email</label>
-            <input id="msg-email" type="email" placeholder="jane@company.com" required />
+          <div>
+            <label for="m-email">Your email</label>
+            <input id="m-email" type="email" placeholder="you@example.com" required />
           </div>
-          <div class="field">
-            <label for="msg-body">Message</label>
-            <textarea id="msg-body" placeholder="Hi Krish, I saw your UrbanEV / Telco Churn project on krishbuild..." required></textarea>
+          <div>
+            <label for="m-body">Message</label>
+            <textarea id="m-body" placeholder="Hi Krish, saw your portfolio..." required></textarea>
           </div>
-          <button type="submit" class="btn btn-primary">
-            Open Email Draft
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
-          </button>
-          <p style="margin:0; font-size:12px; color:var(--ink-subtle);">
-            Opens your default email client addressed to <code>karmurwar06@gmail.com</code> — no third-party form tracking.
-          </p>
+          <button class="btn btn-primary" type="submit">Open Email Draft</button>
         </form>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="site-footer" style="border-top:1px solid var(--border);">
-    <div class="container footer-inner">
-      <div>
-        <strong style="font-family:var(--font-mono); color:var(--ink);">krishbuild</strong> · Krish Armurwar © 2026
-      </div>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span><strong style="font-family:var(--font-mono); color:var(--ink);">krishbuildsW4U</strong> · Krish Armurwar</span>
       <div class="footer-links">
         <a href="https://github.com/Krish-W4U" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://github.com/Krish-W4U/krish-github.io" target="_blank" rel="noopener noreferrer">Source Code</a>
-        <a href="https://krish-w4u.github.io/krish-github.io/" target="_blank" rel="noopener noreferrer">GitHub Pages Mirror</a>
+        <a href="https://github.com/Krish-W4U/krish-github.io" target="_blank" rel="noopener noreferrer">Source</a>
+        <a href="https://krish-w4u.github.io/krish-github.io/" target="_blank" rel="noopener noreferrer">GH Pages Mirror</a>
         <a href="mailto:karmurwar06@gmail.com">Email</a>
       </div>
     </div>
   </footer>
 
-  <!-- Case Study Modal -->
-  <div id="project-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pm-title">
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <div>
-          <p id="pm-kicker" class="section-kicker" style="margin:0;"></p>
-          <h3 id="pm-title" class="modal-title"></h3>
-        </div>
-        <button id="pm-close" class="btn-icon" type="button" aria-label="Close case study">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-        </button>
+  <!-- Project Modal -->
+  <div id="proj-modal" class="modal-bg hidden" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="pm-title"></h3>
+        <button id="pm-close" class="icon-btn" type="button" aria-label="Close">✕</button>
       </div>
       <div id="pm-body" class="modal-body"></div>
-      <div id="pm-footer" class="modal-footer"></div>
+      <div id="pm-foot" class="modal-foot"></div>
     </div>
   </div>
 
-  <!-- Note Reader Modal -->
-  <div id="note-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="nm-title">
-    <div class="modal-dialog narrow">
-      <div class="modal-header">
-        <div>
-          <p id="nm-kicker" class="section-kicker" style="margin:0;"></p>
-          <h3 id="nm-title" class="modal-title"></h3>
-        </div>
-        <button id="nm-close" class="btn-icon" type="button" aria-label="Close note">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-        </button>
+  <!-- Note Modal -->
+  <div id="note-modal" class="modal-bg hidden" role="dialog" aria-modal="true" aria-labelledby="nm-title">
+    <div class="modal narrow">
+      <div class="modal-head">
+        <h3 id="nm-title"></h3>
+        <button id="nm-close" class="icon-btn" type="button" aria-label="Close">✕</button>
       </div>
       <div id="nm-body" class="modal-body"></div>
     </div>
   </div>
 
   <!-- Resume Modal -->
-  <div id="resume-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="rm-title">
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <div>
-          <p class="section-kicker" style="margin:0;">ATS-Friendly One-Pager</p>
-          <h3 id="rm-title" class="modal-title">Resume Preview</h3>
-        </div>
+  <div id="resume-modal" class="modal-bg hidden" role="dialog" aria-modal="true" aria-labelledby="rm-title">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="rm-title">Resume Preview</h3>
         <div style="display:flex; gap:8px;">
-          <button id="print-resume-btn" class="btn btn-primary btn-sm" type="button">Print / Save PDF</button>
-          <button id="rm-close" class="btn-icon" type="button" aria-label="Close resume">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-          </button>
+          <button id="print-btn" class="btn btn-primary btn-sm" type="button">Print / Save PDF</button>
+          <button id="rm-close" class="icon-btn" type="button" aria-label="Close">✕</button>
         </div>
       </div>
       <div class="modal-body">
-        <div id="resume-print-area" class="resume-sheet"></div>
+        <div id="resume-print-area" class="resume-paper"></div>
       </div>
     </div>
   </div>
 
-  <!-- Toast Container -->
-  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
 
   <script src="./app.js" defer></script>
 </body>
