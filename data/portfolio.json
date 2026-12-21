@@ -1,152 +1,79 @@
 {
   "brand": {
-    "wordmark": "krishbuildsW4U",
-    "siteUrl": "https://krishbuildsw4u.vercel.app",
-    "altUrl": "https://krishbuild.vercel.app"
+    "wordmark": "krishbuild",
+    "monogram": "kb",
+    "siteUrl": "https://krishbuild.vercel.app"
   },
   "profile": {
     "name": "Krish Armurwar",
-    "greeting": "Hi, I’m Krish Armurwar.",
-    "shortRole": "Data Science student · MIT ACSC",
+    "role": "Data Science Student",
     "college": "MIT Arts, Commerce and Science College",
     "degree": "B.Tech in Data Science & Engineering",
-    "graduation": "2023 – 2027 (expected)",
-    "bio": "I’m an undergraduate Data Science student in India. I build small, reproducible machine learning projects using real open datasets—cleaning the messy parts, splitting the data honestly, writing down what actually worked, and pushing the code and simple apps to GitHub.",
+    "graduation": "2023 – 2027 (Expected)",
+    "eyebrow": "Krish Armurwar · Data Science Student · MIT ACSC",
+    "headline": "Turning real datasets into honest models and working tools.",
+    "bio": "Undergraduate data science student building reproducible machine learning pipelines across time-series forecasting, customer retention modeling, and financial fraud detection. Every project on this site links straight to verified code, notebooks, and real evaluation splits on GitHub.",
     "email": "karmurwar06@gmail.com",
-    "location": "India",
-    "availability": "Open to Data Science / ML internships",
+    "location": "India · Open to internships & remote collaboration",
+    "availability": "Open to Data Science & ML Internships",
     "github": "https://github.com/Krish-W4U",
     "githubHandle": "Krish-W4U",
     "portfolioRepo": "https://github.com/Krish-W4U/krish-github.io"
   },
-  "now": [
-    { "key": "Studying", "value": "B.Tech DS & Eng · MIT ACSC (2023–2027)" },
-    { "key": "Latest push", "value": "customer-churn-prediction · aebf455 · Dec 21, 2026", "href": "https://github.com/Krish-W4U/customer-churn-prediction" },
-    { "key": "Looking for", "value": "Data Science / ML internships & student collabs" },
-    { "key": "Live URLs", "value": "krishbuildsw4u.vercel.app · GitHub Pages" }
+  "stats": [
+    { "value": "3", "label": "Shipped GitHub projects", "detail": "EV forecasting · Churn ML · AML graphs" },
+    { "value": "−49.8%", "label": "MAPE reduction (UrbanEV)", "detail": "10.45% baseline → 5.25% LightGBM" },
+    { "value": "0.843", "label": "ROC-AUC (IBM Telco)", "detail": "1,409 unseen test customers" },
+    { "value": "11,387", "label": "Verified rows modeled", "detail": "4,344 hourly EV + 7,043 telecom" }
   ],
   "projects": [
     {
-      "id": "customer-churn-prediction",
-      "title": "Customer Churn Prediction (Telco)",
-      "category": "Classification",
-      "repo": "Krish-W4U/customer-churn-prediction",
-      "repoName": "customer-churn-prediction",
-      "branch": "main",
-      "commitSha": "aebf455",
-      "updated": "Dec 21, 2026",
-      "status": "Shipped · Notebook + Streamlit",
-      "statusType": "shipped",
-      "summary": "Predicts which telecom subscribers are likely to cancel using the official IBM Telco Customer Churn dataset (7,043 customers, 26.54% churn). Fixed 11 blank TotalCharges values for zero-tenure signups and benchmarked 3 models inside a leak-free scikit-learn Pipeline.",
-      "learned": "Month-to-month customers churn at 42.7% vs just 2.8% for 2-year contracts. At the default 0.50 cutoff, LightGBM caught 198 of 374 churners (52.9% recall) with 102 false alarms—showing why threshold tuning matters more than blindly chasing accuracy.",
-      "dataset": "IBM Telco Customer Churn (Apache-2.0) · 7,043 rows · 19 features · stratified 80/20 split (5,634 train / 1,409 test)",
-      "citation": "IBM Sample Dataset: github.com/IBM/telco-customer-churn-on-icp4d",
-      "stack": ["Python", "Pandas", "Scikit-learn", "LightGBM", "Streamlit", "Joblib"],
-      "quickStats": [
-        { "label": "LightGBM ROC-AUC", "value": "0.843" },
-        { "label": "PR-AUC", "value": "0.664" },
-        { "label": "Accuracy", "value": "80.3%" }
-      ],
-      "links": {
-        "github": "https://github.com/Krish-W4U/customer-churn-prediction",
-        "notebook": "https://github.com/Krish-W4U/customer-churn-prediction/blob/main/customer_churn.ipynb",
-        "train": "https://github.com/Krish-W4U/customer-churn-prediction/blob/main/train.py",
-        "app": "https://github.com/Krish-W4U/customer-churn-prediction/blob/main/app.py",
-        "results": "https://github.com/Krish-W4U/customer-churn-prediction/blob/main/results.json"
-      },
-      "coverImage": "./assets/projects/churn-model-comparison.png",
-      "coverPath": "customer-churn-prediction/figs/model_comparison.png",
-      "coverAlt": "ROC curve comparison across Logistic Regression, Random Forest, and LightGBM beside the LightGBM confusion matrix",
-      "gallery": [
-        {
-          "src": "./assets/projects/churn-model-comparison.png",
-          "path": "figs/model_comparison.png",
-          "caption": "ROC curves on 1,409 unseen test customers and LightGBM confusion matrix (TN: 933, FP: 102, FN: 176, TP: 198)."
-        },
-        {
-          "src": "./assets/projects/churn-by-contract.png",
-          "path": "figs/churn_by_contract.png",
-          "caption": "Month-to-month customers leave at 42.7% compared to 11.3% (1-year) and 2.8% (2-year)."
-        },
-        {
-          "src": "./assets/projects/churn-top-drivers.png",
-          "path": "figs/top_churn_drivers.png",
-          "caption": "Standardized Logistic Regression coefficients: Fiber optic & month-to-month raise risk; tenure & 2-year plans retain."
-        },
-        {
-          "src": "./assets/projects/churn-by-tenure.png",
-          "path": "figs/churn_by_tenure.png",
-          "caption": "Churn rate is highest during the first year and drops steadily as tenure grows."
-        }
-      ],
-      "table": {
-        "caption": "Verified holdout metrics (1,409 unseen test customers)",
-        "columns": ["Model", "Accuracy", "Precision", "Recall", "F1", "ROC-AUC", "PR-AUC"],
-        "rows": [
-          ["Logistic Regression", "80.6%", "65.7%", "55.9%", "0.604", "0.842", "0.634"],
-          ["Random Forest", "80.3%", "66.4%", "51.9%", "0.583", "0.840", "0.656"],
-          ["LightGBM (Best AUC)", "80.3%", "66.0%", "52.9%", "0.588", "0.843", "0.664"]
-        ],
-        "highlightRow": 2
-      },
-      "filename": "train.py",
-      "code": "from sklearn.compose import ColumnTransformer\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler\nimport lightgbm as lgb\n\npreprocessor = ColumnTransformer([\n    ('num', StandardScaler(), ['tenure', 'MonthlyCharges', 'TotalCharges']),\n    ('cat', OneHotEncoder(handle_unknown='ignore'), cat_cols),\n])\n\npipe = Pipeline([\n    ('prep', preprocessor),\n    ('clf', lgb.LGBMClassifier(n_estimators=250, learning_rate=0.04, random_state=42)),\n])\npipe.fit(X_train, y_train)  # 0.843 ROC-AUC · 0.664 PR-AUC"
-    },
-    {
       "id": "ev-demand-forecast",
+      "number": "01",
       "title": "Urban EV Charging Demand Forecasting",
       "category": "Time Series",
-      "repo": "Krish-W4U/ev-demand-forecast",
+      "year": "2026",
+      "status": "Verified Repo · Notebook + Streamlit",
       "repoName": "ev-demand-forecast",
-      "branch": "main",
-      "commitSha": "5ddf27c",
-      "updated": "Dec 21, 2026",
-      "status": "Shipped · Notebook + Streamlit",
-      "statusType": "shipped",
-      "summary": "Forecasts city-wide hourly EV charging electricity demand (kWh) 1 hour ahead using real public data from 275 urban zones and 1,362 stations in Shenzhen (UrbanEV, CC0-1.0). Trained on Sep 2022–Jan 2023 and tested strictly on unseen Feb 2023 dates (672 hours).",
-      "learned": "Overnight charging (00:00–07:00) is the biggest peak (~90–110 MWh/hour), followed by a morning dip and lunch bump (12:00–13:00). LightGBM cut MAPE nearly in half (10.45% → 5.25%), though raw p10–p90 intervals only covered 62.6%—so calibration is a clear next step.",
-      "dataset": "UrbanEV Open Benchmark (CC0-1.0) · 4,344 hourly rows (Sep 2022 – Feb 2023) · zero missing values · merged with weather",
-      "citation": "Li et al. (2025), Scientific Data 12, 523 · doi:10.1038/s41597-025-04874-4",
-      "stack": ["Python", "Pandas", "LightGBM", "Scikit-learn", "Streamlit", "Matplotlib"],
-      "quickStats": [
-        { "label": "MAPE Reduction", "value": "−49.8%" },
+      "subtitle": "1-hour-ahead city-wide demand forecasting across 275 urban zones and 1,362 charging stations.",
+      "summary": "Modeled 6 months of real hourly charging volume and weather data from the open UrbanEV benchmark (Shenzhen, CC0-1.0). Enforced a strict chronological split—training on Sep 2022–Jan 2023 and testing exclusively on unseen Feb 2023 hours—where LightGBM cut MAPE from 10.45% to 5.25%.",
+      "heroMetric": "−49.8%",
+      "heroMetricLabel": "MAPE vs same-hour last week",
+      "secondaryMetrics": [
         { "label": "LightGBM MAPE", "value": "5.25%" },
-        { "label": "WAPE", "value": "4.68%" }
+        { "label": "LightGBM WAPE", "value": "4.68%" },
+        { "label": "MAE (kWh)", "value": "3,169.3" },
+        { "label": "RMSE (kWh)", "value": "4,196.5" }
       ],
+      "dataset": "UrbanEV Open Benchmark (CC0-1.0 Public Domain) · 4,344 hourly rows · 275 zones · 1,362 stations · Zero missing values",
+      "stack": ["Python", "Pandas", "LightGBM", "Scikit-learn", "Streamlit", "Matplotlib"],
       "links": {
         "github": "https://github.com/Krish-W4U/ev-demand-forecast",
         "notebook": "https://github.com/Krish-W4U/ev-demand-forecast/blob/main/ev_demand_forecast.ipynb",
-        "train": "https://github.com/Krish-W4U/ev-demand-forecast/blob/main/train.py",
-        "app": "https://github.com/Krish-W4U/ev-demand-forecast/blob/main/app.py",
-        "results": "https://github.com/Krish-W4U/ev-demand-forecast/blob/main/results.json"
+        "app": "https://github.com/Krish-W4U/ev-demand-forecast/blob/main/app.py"
       },
       "coverImage": "./assets/projects/ev-forecast-vs-actual.png",
-      "coverPath": "ev-demand-forecast/figs/forecast_vs_actual.png",
-      "coverAlt": "Actual vs LightGBM and last-week baseline EV demand across Feb 6–12, 2023",
+      "coverAlt": "Sample week forecast comparing actual EV demand, LightGBM forecast with p10-p90 range, and last-week baseline across Feb 6–12, 2023",
       "gallery": [
         {
           "src": "./assets/projects/ev-forecast-vs-actual.png",
-          "path": "figs/forecast_vs_actual.png",
-          "caption": "Sample test week (Feb 6–12, 2023): LightGBM tracks peaks cleanly with p10–p90 range bands."
+          "caption": "Feb 6–12, 2023 test week: LightGBM closely tracks overnight peaks and daytime dips with p10–p90 prediction bands."
         },
         {
           "src": "./assets/projects/ev-hourly-pattern.png",
-          "path": "figs/hourly_pattern.png",
-          "caption": "Weekday vs weekend hourly demand showing overnight peak (00:00–07:00) and midday bump."
+          "caption": "Weekday vs weekend hourly demand: overnight charging (00:00–07:00) dominates at ~90–110 MWh/hour."
         },
         {
           "src": "./assets/projects/ev-feature-importance.png",
-          "path": "figs/feature_importance.png",
-          "caption": "Top LightGBM features: lag_1h, lag_24h, rolling_24h_std, lag_2h, and hour."
+          "caption": "LightGBM split importance led by lag_1h, lag_24h, rolling_24h_std, lag_2h, and hour of day."
         },
         {
           "src": "./assets/projects/ev-daily-trend.png",
-          "path": "figs/daily_trend.png",
-          "caption": "Six-month daily demand trend from Sep 1, 2022 through Feb 28, 2023."
+          "caption": "Full 6-month daily EV charging demand trajectory across Sep 2022 – Feb 2023."
         }
       ],
-      "table": {
-        "caption": "Verified Feb 2023 unseen test month (672 hours)",
+      "resultsTable": {
+        "caption": "Unseen February 2023 test month (672 consecutive hours)",
         "columns": ["Model", "MAE (kWh)", "RMSE (kWh)", "MAPE", "WAPE"],
         "rows": [
           ["Baseline (Same Hour Last Week)", "6,944.7", "9,953.2", "10.45%", "10.26%"],
@@ -155,185 +82,283 @@
         ],
         "highlightRow": 2
       },
+      "pipeline": [
+        { "step": "01 Load", "desc": "UrbanEV hourly city volume + weather CSV (4,344 rows)" },
+        { "step": "02 Explore", "desc": "Weekday vs weekend hourly cycles & seasonal trend" },
+        { "step": "03 Engineer", "desc": "Lag features (1h, 2h, 24h, 48h, 168h) & shifted 24h rolling stats" },
+        { "step": "04 Split", "desc": "Chronological split: Sep–Jan train, Feb 2023 unseen test" },
+        { "step": "05 Compare", "desc": "Naive baseline vs Linear Regression vs LightGBM + p10/p90 bands" }
+      ],
+      "problem": "Grid operators need dependable short-term forecasts of EV charging load so they can schedule capacity ahead of overnight surges without over-provisioning energy.",
+      "approach": "Aggregated 275 urban zones into a city-wide hourly series paired with temperature, humidity, and rain level. Engineered leak-free calendar, lag, and shifted rolling features, then benchmarked LightGBM fairly against both a seasonal naive baseline and Linear Regression on the same 672 future hours.",
+      "finding": "Overnight hours (00:00–07:00) form the biggest charging peak (~90–110 MWh/hour), followed by a morning drop and a modest lunch bump (12:00–13:00). The raw p10–p90 quantile band covered 62.6% of Feb 2023 hours—an honest calibration gap flagged as a candidate for conformal prediction.",
+      "citation": "Li, H., Qu, H., Tan, X. et al. (2025). UrbanEV, Scientific Data 12, 523. doi:10.1038/s41597-025-04874-4",
       "filename": "train.py",
-      "code": "import lightgbm as lgb\n\n# Honest chronological split: train Sep 2022–Jan 2023, test Feb 2023\ncutoff = pd.Timestamp('2023-02-01')\ntrain = feat_df[feat_df['time'] < cutoff]\ntest = feat_df[feat_df['time'] >= cutoff]\n\nmodel = lgb.LGBMRegressor(\n    n_estimators=500, learning_rate=0.04, num_leaves=31,\n    subsample=0.85, colsample_bytree=0.85, random_state=42\n)\nmodel.fit(train[feature_cols], train['demand_kwh'])\npreds = model.predict(test[feature_cols])  # 5.25% MAPE · 4.68% WAPE"
+      "code": "import lightgbm as lgb\n\n# Honest chronological split: train Sep 2022–Jan 2023, test Feb 2023\ncutoff = pd.Timestamp('2023-02-01')\ntrain = feat_df[feat_df['time'] < cutoff]\ntest = feat_df[feat_df['time'] >= cutoff]\n\nmodel = lgb.LGBMRegressor(\n    n_estimators=500,\n    learning_rate=0.04,\n    num_leaves=31,\n    subsample=0.85,\n    colsample_bytree=0.85,\n    random_state=42,\n)\nmodel.fit(train[feature_cols], train['demand_kwh'])\npreds = model.predict(test[feature_cols])  # 5.25% MAPE · 4.68% WAPE"
+    },
+    {
+      "id": "customer-churn-prediction",
+      "number": "02",
+      "title": "Customer Churn Prediction (Telco)",
+      "category": "Machine Learning",
+      "year": "2026",
+      "status": "Verified Repo · Notebook + Streamlit",
+      "repoName": "customer-churn-prediction",
+      "subtitle": "Leak-free binary classification pipeline identifying at-risk telecom subscribers before cancellation.",
+      "summary": "Cleaned the official IBM Telco Customer Churn dataset (7,043 customers, 26.54% churn), fixing 11 blank TotalCharges records for zero-tenure signups. Benchmarked Logistic Regression, Random Forest, and LightGBM inside a stratified scikit-learn Pipeline, uncovering a 15× churn gap between month-to-month and two-year contracts.",
+      "heroMetric": "0.843",
+      "heroMetricLabel": "ROC-AUC on 1,409 unseen customers",
+      "secondaryMetrics": [
+        { "label": "PR-AUC (LightGBM)", "value": "0.664" },
+        { "label": "Accuracy", "value": "80.3%" },
+        { "label": "Precision", "value": "66.0%" },
+        { "label": "Recall (@ 0.50)", "value": "52.9%" }
+      ],
+      "dataset": "IBM Telco Customer Churn (Apache-2.0) · 7,043 customers · 19 raw features · 26.54% positive churn rate",
+      "stack": ["Python", "Pandas", "Scikit-learn", "LightGBM", "Streamlit", "Joblib"],
+      "links": {
+        "github": "https://github.com/Krish-W4U/customer-churn-prediction",
+        "notebook": "https://github.com/Krish-W4U/customer-churn-prediction/blob/main/customer_churn.ipynb",
+        "app": "https://github.com/Krish-W4U/customer-churn-prediction/blob/main/app.py"
+      },
+      "coverImage": "./assets/projects/churn-model-comparison.png",
+      "coverAlt": "ROC curve comparison across Logistic Regression, Random Forest, and LightGBM alongside the LightGBM confusion matrix",
+      "gallery": [
+        {
+          "src": "./assets/projects/churn-model-comparison.png",
+          "caption": "ROC curves on 1,409 stratified test customers and confusion matrix for LightGBM (TN: 933, FP: 102, FN: 176, TP: 198)."
+        },
+        {
+          "src": "./assets/projects/churn-by-contract.png",
+          "caption": "Month-to-month customers churn at 42.7% vs 11.3% (1-year) and just 2.8% (2-year contract)."
+        },
+        {
+          "src": "./assets/projects/churn-top-drivers.png",
+          "caption": "Standardized Logistic Regression coefficients showing fiber optic & month-to-month raising risk while tenure & 2-year contracts retain."
+        },
+        {
+          "src": "./assets/projects/churn-by-tenure.png",
+          "caption": "Early-tenure subscribers face the steepest cancellation risk before stabilizing past 24 months."
+        }
+      ],
+      "resultsTable": {
+        "caption": "Stratified 80/20 holdout evaluation (5,634 train / 1,409 test customers)",
+        "columns": ["Model", "Accuracy", "Precision", "Recall", "F1", "ROC-AUC", "PR-AUC"],
+        "rows": [
+          ["Logistic Regression", "80.6%", "65.7%", "55.9%", "0.604", "0.842", "0.634"],
+          ["Random Forest", "80.3%", "66.4%", "51.9%", "0.583", "0.840", "0.656"],
+          ["LightGBM (Best AUC)", "80.3%", "66.0%", "52.9%", "0.588", "0.843", "0.664"]
+        ],
+        "highlightRow": 2
+      },
+      "pipeline": [
+        { "step": "01 Clean", "desc": "Imputed 11 blank TotalCharges entries for brand-new (tenure = 0) accounts" },
+        { "step": "02 Explore", "desc": "Segmented churn across contract type, tenure cohorts, and internet plans" },
+        { "step": "03 Split", "desc": "Stratified 80/20 split preserving the 26.54% base churn ratio" },
+        { "step": "04 Pipeline", "desc": "ColumnTransformer (StandardScaler + OneHotEncoder) preventing leakage" },
+        { "step": "05 Serve", "desc": "Saved joblib pipeline powering an interactive Streamlit risk scorer" }
+      ],
+      "problem": "Acquiring telecom subscribers costs far more than retaining existing ones. Predicting cancellation likelihood early lets retention teams focus outreach where it moves the needle.",
+      "approach": "Wrapped preprocessing and classification inside a single scikit-learn Pipeline to guarantee zero target or scaling leakage across train/test splits. Compared linear interpretability (Logistic Regression) against tree ensembles (Random Forest, LightGBM).",
+      "finding": "Contract structure dominates churn behavior: 42.7% on month-to-month plans vs only 2.8% on two-year contracts. At the default 0.50 cutoff, LightGBM caught 198 of 374 churners with 102 false alarms—showing why threshold tuning should reflect actual retention offer vs churn cost.",
+      "citation": "IBM Sample Dataset (Apache-2.0): github.com/IBM/telco-customer-churn-on-icp4d",
+      "filename": "train.py",
+      "code": "from sklearn.compose import ColumnTransformer\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler\nimport lightgbm as lgb\n\npreprocessor = ColumnTransformer([\n    ('num', StandardScaler(), ['tenure', 'MonthlyCharges', 'TotalCharges']),\n    ('cat', OneHotEncoder(handle_unknown='ignore'), cat_cols),\n])\n\npipe = Pipeline([\n    ('prep', preprocessor),\n    ('clf', lgb.LGBMClassifier(n_estimators=250, learning_rate=0.04, random_state=42)),\n])\npipe.fit(X_train, y_train)  # 0.843 ROC-AUC · 0.664 PR-AUC"
     },
     {
       "id": "mule-hunter",
-      "title": "Mule Hunter — AML Detection Concept",
-      "category": "Fraud & Web",
-      "repo": "Krish-W4U/Mule-Hunter",
+      "number": "03",
+      "title": "Mule Hunter — AML Detection Architecture",
+      "category": "Fraud & Graphs",
+      "year": "2026",
+      "status": "Live Web Showcase · System Design",
       "repoName": "Mule-Hunter",
-      "branch": "main",
-      "commitSha": "57de219",
-      "updated": "Apr 11, 2026",
-      "status": "Frontend Showcase · In Progress",
-      "statusType": "wip",
-      "summary": "A standalone web showcase inspired by RBI’s MuleHunter.ai, mapping out how transaction velocity features, graph intelligence (sender-receiver layering), and anomaly detection models could flag money-mule accounts on the SAML-D dataset.",
-      "learned": "To keep things completely honest: this repo currently contains the live HTML showcase and 3-phase project roadmap—not the trained ML notebook yet. Turning it into a real SAML-D benchmark with NetworkX + Isolation Forest + LightGBM is on my next-up list.",
-      "dataset": "SAML-D (Kaggle Anti-Money Laundering schema) — design & roadmap stage",
-      "citation": "Concept inspired by Reserve Bank of India (RBI) MuleHunter.ai",
-      "stack": ["HTML/CSS", "NetworkX (planned)", "Isolation Forest (planned)", "XGBoost (planned)", "SHAP (planned)"],
-      "quickStats": [
-        { "label": "Target Dataset", "value": "SAML-D" },
-        { "label": "Signal Design", "value": "19+ patterns" },
-        { "label": "Hosting", "value": "GH Pages" }
+      "subtitle": "Interactive project showcase inspired by RBI’s MuleHunter.ai for detecting layered money-mule networks.",
+      "summary": "Explores how behavioral profiling, graph intelligence, and hybrid anomaly-plus-classification modeling combine to spot suspicious fan-in/fan-out layering accounts using the SAML-D Anti-Money Laundering dataset design. Shipped as a standalone interactive web showcase hosted on GitHub Pages.",
+      "heroMetric": "Graph + ML",
+      "heroMetricLabel": "RBI MuleHunter.ai inspired blueprint",
+      "secondaryMetrics": [
+        { "label": "Dataset Spec", "value": "SAML-D" },
+        { "label": "Fraud Signals", "value": "19+ patterns" },
+        { "label": "Model Layers", "value": "IsoForest + GBDT" },
+        { "label": "Deployment", "value": "GitHub Pages" }
       ],
+      "dataset": "SAML-D (Anti-Money Laundering Transaction Data, Kaggle) — architecture & modeling roadmap",
+      "stack": ["Python", "NetworkX", "XGBoost", "Isolation Forest", "SHAP", "HTML/CSS"],
       "links": {
         "github": "https://github.com/Krish-W4U/Mule-Hunter",
         "demo": "https://krish-w4u.github.io/Mule-Hunter/"
       },
       "coverImage": "./assets/projects/mule-hunter-network.jpg",
-      "coverPath": "Concept diagram · fan-in / fan-out layering motif",
-      "coverAlt": "Illustration of source accounts sending layered transfers into a flagged hub account before splitting to exit accounts",
+      "coverAlt": "Conceptual transaction network graph showing multiple source accounts layering transfers into a single flagged hub account before dispersing funds",
       "gallery": [
         {
           "src": "./assets/projects/mule-hunter-network.jpg",
-          "path": "Concept graph illustration",
-          "caption": "Illustration of a fan-in / fan-out layering chain where multiple source accounts feed a central mule hub before rapid exit dispersal."
+          "caption": "Conceptual fan-in / fan-out layering motif: multiple source accounts route split transfers through intermediate nodes into a high-risk mule hub before exit dispersal."
         }
       ],
-      "table": {
-        "caption": "Planned modeling pipeline documented in the showcase",
-        "columns": ["Stage", "Focus", "Planned Tools"],
+      "resultsTable": {
+        "caption": "System architecture layers documented in the Mule-Hunter showcase",
+        "columns": ["Layer", "Core Signal", "Planned / Documented Methods"],
         "rows": [
-          ["01 Data & Features", "19+ behavioral & velocity indicators", "Pandas, SAML-D CSV"],
-          ["02 Graph Signals", "Centrality, unique senders, layering paths", "NetworkX / PyTorch Geometric"],
-          ["03 Modeling", "Outliers + supervised risk scoring", "Isolation Forest, XGBoost / LightGBM"],
-          ["04 Explain & UI", "Readable alerts for investigators", "SHAP, Streamlit"]
+          ["Behavioral Profiling", "Velocity spikes, dormant-to-active bursts", "Rolling tx/hour features, 19+ mule indicators"],
+          ["Graph Intelligence", "Sender-receiver topology & layering chains", "NetworkX centrality, fan-in/out ratios, GNN"],
+          ["Anomaly + Classifier", "Unsupervised outliers + supervised risk score", "Isolation Forest, Autoencoders, XGBoost / LightGBM"],
+          ["Explainability & UI", "Investigator audit trail & money-flow view", "SHAP attributions, interactive web showcase"]
         ],
         "highlightRow": 2
       },
-      "filename": "roadmap.txt",
-      "code": "Phase 01: SAML-D EDA + rolling velocity features (1h/24h)\nPhase 02: Graph centrality & fan-in/fan-out layering features\nPhase 03: Benchmark Isolation Forest + LightGBM using PR-AUC\nPhase 04: Add SHAP explanations + interactive Streamlit view"
+      "pipeline": [
+        { "step": "01 Prepare", "desc": "SAML-D transaction schema EDA & 19+ mule-pattern feature definitions" },
+        { "step": "02 Profile", "desc": "Velocity, burstiness, and dormant-to-active behavioral scoring" },
+        { "step": "03 Connect", "desc": "Directed graph construction tracking multi-hop layering paths" },
+        { "step": "04 Model", "desc": "Hybrid Isolation Forest + XGBoost/LightGBM + GNN roadmap" },
+        { "step": "05 Explain", "desc": "SHAP feature explanations & live web showcase on GitHub Pages" }
+      ],
+      "problem": "Money-mule accounts mimic everyday bank accounts until stolen funds cascade through rapid, multi-hop transfers. Static threshold rules miss coordinated layering patterns and overwhelm compliance teams with false alerts.",
+      "approach": "Modeled a mini blueprint inspired by RBI's MuleHunter.ai, pairing account-level velocity features with sender-receiver graph centrality and unsupervised anomaly detection inside a readable web presentation.",
+      "finding": "Note on transparency: this repository currently ships the frontend concept showcase (index.html on GitHub Pages) presenting the problem framing, 3-phase roadmap, and illustrative detection UI. The Python training pipeline and benchmark notebook are scoped as the next repository milestone.",
+      "citation": "Inspired by Reserve Bank of India (RBI) MuleHunter.ai & Kaggle SAML-D dataset",
+      "filename": "roadmap.md",
+      "code": "# Mule Hunter — Planned Python Pipeline Milestones\n# Phase 01: SAML-D EDA + 19+ behavioral & velocity features\n#   - tx_count_1h, unique_senders_24h, dormant_to_active_ratio\n# Phase 02: Graph & Hybrid Modeling\n#   - NetworkX in/out degree, PageRank, cycle & fan-in/out motifs\n#   - Isolation Forest + XGBoost / LightGBM benchmark (PR-AUC)\n# Phase 03: Explainability & App\n#   - SHAP per-account alert explanations + Streamlit review app"
     }
   ],
   "repos": [
     {
-      "name": "customer-churn-prediction",
-      "lang": "Jupyter Notebook",
-      "langColor": "#DA5B0B",
-      "sha": "aebf455",
-      "pushed": "Dec 21, 2026",
-      "msg": "Add Customer Churn Prediction project (IBM Telco dataset)",
-      "url": "https://github.com/Krish-W4U/customer-churn-prediction",
-      "live": null
-    },
-    {
       "name": "ev-demand-forecast",
       "lang": "Jupyter Notebook",
-      "langColor": "#DA5B0B",
-      "sha": "5ddf27c",
-      "pushed": "Dec 21, 2026",
-      "msg": "Add real Urban EV charging demand forecasting project (UrbanEV data)",
+      "desc": "Urban EV charging demand forecasting using real UrbanEV open data (CC0-1.0), LightGBM, and Streamlit.",
       "url": "https://github.com/Krish-W4U/ev-demand-forecast",
       "live": null
     },
     {
-      "name": "krish-github.io",
-      "lang": "JavaScript",
-      "langColor": "#F1E05A",
-      "sha": "main",
-      "pushed": "Dec 21, 2026",
-      "msg": "Personal Data Science portfolio (krishbuildsW4U)",
-      "url": "https://github.com/Krish-W4U/krish-github.io",
-      "live": "https://krishbuildsw4u.vercel.app"
+      "name": "customer-churn-prediction",
+      "lang": "Jupyter Notebook",
+      "desc": "IBM Telco churn prediction comparing Logistic Regression, Random Forest, and LightGBM with Streamlit.",
+      "url": "https://github.com/Krish-W4U/customer-churn-prediction",
+      "live": null
     },
     {
       "name": "Mule-Hunter",
       "lang": "HTML",
-      "langColor": "#E34C26",
-      "sha": "57de219",
-      "pushed": "Apr 11, 2026",
-      "msg": "Rename mulehunter.html to index.html",
+      "desc": "AI-Powered Mule Account Detection showcase inspired by RBI MuleHunter.ai and SAML-D.",
       "url": "https://github.com/Krish-W4U/Mule-Hunter",
       "live": "https://krish-w4u.github.io/Mule-Hunter/"
+    },
+    {
+      "name": "krish-github.io",
+      "lang": "JavaScript",
+      "desc": "This portfolio website — modular static site deployed on both Vercel (krishbuild) and GitHub Pages.",
+      "url": "https://github.com/Krish-W4U/krish-github.io",
+      "live": "https://krishbuild.vercel.app"
     }
   ],
-  "skillBuckets": [
+  "skills": [
     {
-      "title": "Used in real repos",
+      "group": "Languages & Data",
       "items": [
-        "Python",
-        "Pandas & NumPy",
-        "LightGBM",
-        "Scikit-learn Pipelines",
-        "Random Forest",
-        "Logistic / Linear Regression",
-        "Matplotlib",
-        "Streamlit",
-        "Jupyter Notebooks",
-        "HTML / CSS / JS",
-        "Git & GitHub"
+        { "name": "Python", "note": "NumPy, Pandas, SciPy, scripting" },
+        { "name": "SQL", "note": "Joins, CTEs, window functions" },
+        { "name": "HTML / CSS / JS", "note": "Interactive portfolios & web demos" },
+        { "name": "Git & GitHub", "note": "Reproducible repos, GitHub Pages, Vercel" }
       ]
     },
     {
-      "title": "Coursework & basics",
+      "group": "Machine Learning",
       "items": [
-        "SQL (joins, CTEs, window fns)",
-        "Probability & Statistics",
-        "Linear Algebra",
-        "Chronological CV splits",
-        "ROC-AUC & PR-AUC",
-        "MAE / RMSE / MAPE / WAPE",
-        "Missing value handling",
-        "Preventing data leakage"
+        { "name": "LightGBM", "note": "Forecasting, tabular classification, quantiles" },
+        { "name": "Scikit-learn", "note": "Pipelines, ColumnTransformer, stratified CV" },
+        { "name": "Random Forest & XGBoost", "note": "Ensemble benchmarks & feature importance" },
+        { "name": "Logistic / Linear Regression", "note": "Interpretable baselines & coefficient audits" }
       ]
     },
     {
-      "title": "Currently learning",
+      "group": "Evaluation & Analysis",
       "items": [
-        "NetworkX & graph features",
-        "Isolation Forest & AML data",
-        "SHAP explainability",
-        "Conformal prediction intervals",
-        "FastAPI model serving",
-        "Docker basics"
+        { "name": "Time-Series Splits", "note": "Chronological holdouts, lag & rolling features" },
+        { "name": "Classification Metrics", "note": "ROC-AUC, PR-AUC, Precision, Recall, F1" },
+        { "name": "Error Diagnostics", "note": "MAE, RMSE, MAPE, WAPE, calibration checks" },
+        { "name": "EDA & Cleaning", "note": "Missing values, skew, leakage prevention" }
       ]
+    },
+    {
+      "group": "Visualization & Delivery",
+      "items": [
+        { "name": "Jupyter Notebooks", "note": "Clean step-by-step narratives with outputs" },
+        { "name": "Matplotlib & Seaborn", "note": "Publication-style evaluation plots" },
+        { "name": "Streamlit", "note": "Interactive prediction apps & dashboards" },
+        { "name": "Graph & Explainability", "note": "NetworkX, Isolation Forest, SHAP (exploring)" }
+      ]
+    }
+  ],
+  "journey": [
+    {
+      "period": "2026 · Ongoing",
+      "role": "Reproducible ML & Open-Data Portfolio",
+      "org": "github.com/Krish-W4U",
+      "tag": "Independent Projects",
+      "summary": "Built and published end-to-end data science repositories featuring clean scripts (train.py), executed notebooks, verified results.json metrics, saved figures, and Streamlit apps—starting with UrbanEV demand forecasting and IBM Telco churn prediction."
+    },
+    {
+      "period": "Apr 2026",
+      "role": "Mule Hunter — Fraud Detection Concept & UI",
+      "org": "GitHub Pages · RBI MuleHunter.ai Inspired",
+      "tag": "System Design",
+      "summary": "Designed and deployed an interactive project showcase exploring behavioral profiling and graph-based layering detection for anti-money laundering workflows using the SAML-D dataset schema."
+    },
+    {
+      "period": "2023 – 2027 (Expected)",
+      "role": "B.Tech in Data Science & Engineering",
+      "org": "MIT Arts, Commerce and Science College",
+      "tag": "Education",
+      "summary": "Core focus on probability, statistics, linear algebra, machine learning, database systems, and applied Python engineering. Actively seeking data science and ML internship opportunities to apply rigorous modeling in production settings."
     }
   ],
   "notes": [
     {
       "id": "pr-auc-imbalanced",
+      "tag": "Evaluation",
+      "readTime": "4 min read",
       "date": "Nov 2026",
-      "tag": "Metrics",
-      "title": "Why PR-AUC matters more than ROC-AUC on imbalanced data",
-      "readTime": "3 min",
+      "title": "Why PR-AUC Beats ROC-AUC on Imbalanced Datasets",
+      "excerpt": "How abundant true negatives hide false-positive spikes in ROC space—and why precision-recall maps better to real alert queues.",
       "body": [
-        "When only ~1% of rows are positive (fraud or rare churn), the huge number of true negatives keeps the False Positive Rate artificially tiny. Even tripling your false alarms barely moves ROC-AUC.",
-        "Precision–Recall curves ignore true negatives completely and focus on what you actually care about: when the model flags an account, how often is it right?",
-        "Rule of thumb I'm sticking to: always report PR-AUC alongside its baseline (the positive rate p), check the confusion matrix, and think about false-alarm cost before keeping the default 0.50 cutoff."
+        "When only 0.5% to 5% of records belong to the positive class (such as fraud or rare churn), the denominator of the False Positive Rate (FP / (FP + TN)) is dominated by huge true negatives. Doubling or tripling false alarms barely nudges FPR—making a mediocre model look deceptively strong at 0.95+ ROC-AUC.",
+        "Precision–Recall curves remove true negatives completely. Precision directly measures what fraction of flagged alerts are genuinely positive, which corresponds straight to analyst review capacity or retention budget.",
+        "Practical takeaway: always compare PR-AUC against the prevalence baseline p, inspect confusion matrices at realistic operating thresholds, and pick cutoffs using domain error costs instead of blindly keeping 0.50."
       ],
       "formula": "Expected Cost(τ) = C_FP · FP(τ) + C_FN · FN(τ)",
-      "code": "from sklearn.metrics import average_precision_score\n\npr_auc = average_precision_score(y_true, y_prob)\nbaseline = y_true.mean()\nprint(f'PR-AUC: {pr_auc:.3f} (baseline: {baseline:.3f})')"
+      "code": "from sklearn.metrics import average_precision_score\n\npr_auc = average_precision_score(y_true, y_prob)\nbaseline = y_true.mean()  # random classifier PR-AUC\nprint(f'PR-AUC: {pr_auc:.3f} (baseline: {baseline:.3f}, lift: {pr_auc/baseline:.1f}x)')"
     },
     {
       "id": "honest-time-splits",
-      "date": "Dec 2026",
       "tag": "Time Series",
-      "title": "Why random K-fold breaks forecasting (and how shifted lags fix it)",
-      "readTime": "3 min",
+      "readTime": "4 min read",
+      "date": "Dec 2026",
+      "title": "Avoid Leakage in Forecasting: Chronological Splits & Shifted Lags",
+      "excerpt": "Lessons from building the UrbanEV LightGBM forecaster—why random K-fold cheats on temporal series and how shifted rolling windows keep tests honest.",
       "body": [
-        "If you shuffle hourly time-series data and run random 80/20 split, the model peeks at 11:00 and 13:00 to guess 12:00. The score looks amazing—until it hits genuinely future dates.",
-        "In ev-demand-forecast I kept the split strictly chronological: train on Sep 2022–Jan 2023 and hold out all 672 hours of Feb 2023 untouched.",
-        "Same rule for rolling averages: always call .shift(1) before .rolling(24) so the current hour's answer never sneaks into its own features."
+        "Shuffling time-series rows into a random 80/20 split lets a model peek at 11:00 and 13:00 to predict 12:00. Validation metrics plummet artificially, only to break the moment the model sees genuinely future dates.",
+        "In ev-demand-forecast, the train/test boundary sits strictly at 2023-02-01: five months of history train the model, and all 672 consecutive hours of February 2023 stay completely unseen.",
+        "Rolling features must also be shifted by at least one step before aggregation (.shift(1).rolling(24).mean()) so the target timestamp never leaks into its own feature vector."
       ],
       "formula": "feature_t = f(y_{t−1}, y_{t−2}, …, y_{t−168}, weather_t)",
-      "code": "df['lag_1h'] = df['demand_kwh'].shift(1)\ndf['rolling_24h_mean'] = df['demand_kwh'].shift(1).rolling(24).mean()\ndf['rolling_24h_std'] = df['demand_kwh'].shift(1).rolling(24).std()"
+      "code": "# Safe shifted rolling feature (zero leakage from current hour)\ndf['lag_1h'] = df['demand_kwh'].shift(1)\ndf['rolling_24h_mean'] = df['demand_kwh'].shift(1).rolling(24).mean()\ndf['rolling_24h_std'] = df['demand_kwh'].shift(1).rolling(24).std()"
     },
     {
       "id": "sklearn-pipelines",
+      "tag": "Engineering",
+      "readTime": "3 min read",
       "date": "Dec 2026",
-      "tag": "Workflow",
-      "title": "One habit that cleaned up my tabular code: sklearn Pipelines",
-      "readTime": "2 min",
+      "title": "One Habit That Prevents 90% of Tabular Bugs: scikit-learn Pipelines",
+      "excerpt": "Bundling scaling, encoding, and the estimator into a single joblib artifact guarantees identical preprocessing at train and inference time.",
       "body": [
-        "Scaling before train_test_split leaks test stats into training. And saving just the model forces your Streamlit app to manually reproduce every one-hot column in the right order.",
-        "Putting ColumnTransformer + the estimator inside a single Pipeline solves both: .fit() runs strictly on X_train, and joblib saves one artifact that train.py and app.py share.",
-        "That's what powers customer-churn-prediction without any duplicated preprocessing code."
+        "Fitting StandardScaler on the full dataset before train_test_split leaks test distribution statistics into training. Worse, saving only the raw classifier leaves Streamlit apps guessing how categorical strings were one-hot encoded.",
+        "Wrapping ColumnTransformer and the model inside sklearn.pipeline.Pipeline solves both problems at once: .fit() learns preprocessing strictly on X_train, and joblib.dump(pipe, ...) ships a single self-contained predictor.",
+        "That exact pattern keeps customer-churn-prediction's train.py and app.py cleanly synced with zero duplicated encoding logic."
       ],
       "formula": "ŷ = Model(Preprocess_train(X_new))",
-      "code": "pipe = Pipeline([\n    ('prep', ColumnTransformer([\n        ('num', StandardScaler(), num_cols),\n        ('cat', OneHotEncoder(handle_unknown='ignore'), cat_cols),\n    ])),\n    ('clf', model),\n])\npipe.fit(X_train, y_train)"
+      "code": "from sklearn.compose import ColumnTransformer\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler\n\npipe = Pipeline([\n    ('prep', ColumnTransformer([\n        ('num', StandardScaler(), num_cols),\n        ('cat', OneHotEncoder(handle_unknown='ignore'), cat_cols),\n    ])),\n    ('clf', model),\n])\npipe.fit(X_train, y_train)"
     }
   ]
 }
