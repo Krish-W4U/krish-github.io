@@ -196,82 +196,82 @@
       }
     },
     {
-      "id": "causal-churn-uplift",
-      "title": "Causal Uplift Engine for Retention",
-      "category": "Causal / Stats",
+      "id": "customer-churn-prediction",
+      "title": "Customer Churn Prediction (Telco)",
+      "category": "Machine Learning",
       "year": "2026",
       "featured": true,
       "impactScore": 95,
-      "subtitle": "Targeting persuadable subscribers instead of likely churners",
-      "summary": "Replaced naive churn-probability targeting with Double Machine Learning / X-Learner uplift modeling to maximize incremental retention per discount dollar.",
-      "impactMetric": "+14.2%",
-      "impactLabel": "incremental retention lift",
+      "subtitle": "Predicting which telecom customers are likely to cancel using IBM Telco data",
+      "summary": "Cleaned 7,043 customer records (fixed 11 blank TotalCharges), compared Logistic Regression, Random Forest, and LightGBM with a leak-free scikit-learn Pipeline, and shipped a live Streamlit predictor.",
+      "impactMetric": "0.843 AUC",
+      "impactLabel": "80.3% accuracy \u00b7 LightGBM",
       "stack": [
         "Python",
-        "XGBoost",
+        "Pandas",
         "Scikit-learn",
-        "Statsmodels",
-        "SQL"
+        "LightGBM",
+        "Streamlit"
       ],
       "links": {
-        "github": "https://github.com/Krish-W4U/causal-churn-uplift",
-        "notebook": "#uplift-notebook"
+        "github": "https://github.com/Krish-W4U/customer-churn-prediction",
+        "notebook": "https://github.com/Krish-W4U/customer-churn-prediction/blob/main/customer_churn.ipynb"
       },
-      "sparkType": "uplift",
+      "sparkType": "roc",
       "caseStudy": {
         "metrics": [
           {
-            "label": "Qini AUC Uplift",
-            "value": "+0.18"
+            "label": "LightGBM ROC-AUC",
+            "value": "0.843"
           },
           {
-            "label": "Incremental Lift",
-            "value": "+14.2%"
+            "label": "LightGBM PR-AUC",
+            "value": "0.664"
           },
           {
-            "label": "Discount Savings",
-            "value": "31%"
+            "label": "Customers Modeled",
+            "value": "7,043"
           },
           {
-            "label": "Cohort Size",
-            "value": "184k"
+            "label": "Month-to-Month Churn",
+            "value": "42.7%"
           }
         ],
         "pipeline": [
           {
-            "step": "1. Design",
-            "desc": "Randomized holdout audit & covariate balance"
+            "step": "1. Clean",
+            "desc": "Fixed 11 blank TotalCharges for new customers"
           },
           {
-            "step": "2. Feature",
-            "desc": "RFM trends, support friction & usage decay"
+            "step": "2. Explore",
+            "desc": "Found 42.7% vs 2.8% churn across contracts"
           },
           {
-            "step": "3. Estimate",
-            "desc": "T-Learner, X-Learner & Causal Forest CATE"
+            "step": "3. Split",
+            "desc": "Stratified 80/20 split (keeps 26.5% churn ratio)"
           },
           {
-            "step": "4. Evaluate",
-            "desc": "Qini curve & policy-value curve on holdout"
+            "step": "4. Train",
+            "desc": "Pipeline: Logistic Reg, Random Forest, LightGBM"
           },
           {
-            "step": "5. Policy",
-            "desc": "Budget-constrained top-decile targeting rule"
+            "step": "5. Deploy",
+            "desc": "Live Streamlit app predicting churn chance %"
           }
         ],
-        "problem": "Standard churn models blindly sent discounts to 'sure things' (users staying anyway) and 'lost causes', burning margin without maximizing true saved subscribers.",
-        "dataset": "184,000 SaaS subscriber records from a historical randomized retention campaign (20% no-offer control, 80% discount treatment) plus 18 behavioral telemetry features.",
-        "approach": "Framed the task as Conditional Average Treatment Effect (CATE) estimation. Compared S-, T-, and X-Learners against a standard churn XGBoost baseline using cumulative gain / Qini curves.",
-        "challenges": "High variance in treatment-effect estimates for low-activity segments. Applying propensity clipping and doubly-robust evaluation stabilized rankings across bootstrap resamples.",
+        "problem": "Telecom companies lose revenue when subscribers silently cancel. Catching high-risk customers early lets retention teams offer better plans or support before they leave.",
+        "dataset": "Official IBM Telco Customer Churn dataset (Apache-2.0): 7,043 customers across 19 features (contract type, tenure, monthly bill, internet service, tech support, payment method) with a 26.54% overall churn rate.",
+        "approach": "Used a scikit-learn ColumnTransformer Pipeline (StandardScaler + OneHotEncoder) to prevent data leakage. Compared Logistic Regression (0.842 AUC, 0.604 F1), Random Forest (0.840 AUC), and LightGBM (0.843 AUC, 0.664 PR-AUC).",
+        "challenges": "Month-to-month customers churned at 42.7% vs only 2.8% for 2-year contracts. At a 0.50 cutoff, LightGBM caught 198 of 374 churners (52.9% recall) with 102 false alarms \u2014 a clear example of tuning the threshold based on retention cost.",
         "chart": {
-          "type": "uplift",
-          "title": "Cumulative Incremental Saves (Qini Curve)",
-          "subtitle": "Targeting top X% of customers under a fixed retention budget",
-          "badge": "Qini +0.18 vs Churn",
-          "takeaway": "Contacting just the top 30% ranked by Causal X-Learner captures ~72% of all recoverable churn \u2014 cutting promotional spend by 31% compared to blanket churn targeting."
+          "type": "roc",
+          "title": "Model Comparison \u2014 ROC Curve (IBM Telco Test Split)",
+          "subtitle": "1,409 unseen test customers \u00b7 LightGBM vs Logistic Regression vs Random Forest",
+          "badge": "AUC 0.843",
+          "takeaway": "LightGBM achieved the highest ROC-AUC (0.843) and PR-AUC (0.664), while simple Logistic Regression scored nearly as well (0.842 AUC, 55.9% recall)."
         },
-        "filename": "evaluate_uplift.py",
-        "code": "import numpy as np\nimport pandas as pd\n\ndef qini_curve(y, treatment, uplift_score, bins: int = 10):\n    df = pd.DataFrame({\"y\": y, \"t\": treatment, \"s\": uplift_score})\n    df = df.sort_values(\"s\", ascending=False).reset_index(drop=True)\n    df[\"decile\"] = pd.qcut(df.index, bins, labels=False)\n\n    cum_t = cum_c = cum_yt = cum_yc = 0\n    curve = [0.0]\n    for _, grp in df.groupby(\"decile\"):\n        t_mask = grp[\"t\"] == 1\n        cum_t += t_mask.sum()\n        cum_c += (~t_mask).sum()\n        cum_yt += grp.loc[t_mask, \"y\"].sum()\n        cum_yc += grp.loc[~t_mask, \"y\"].sum()\n        inc = cum_yt - cum_yc * (cum_t / max(cum_c, 1))\n        curve.append(float(inc))\n    return np.array(curve)"
+        "filename": "train.py",
+        "code": "from sklearn.compose import ColumnTransformer\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler\nimport lightgbm as lgb\n\npreprocessor = ColumnTransformer([\n    ('num', StandardScaler(), ['tenure', 'MonthlyCharges', 'TotalCharges']),\n    ('cat', OneHotEncoder(handle_unknown='ignore'), cat_cols),\n])\n\npipe = Pipeline([\n    ('prep', preprocessor),\n    ('clf', lgb.LGBMClassifier(n_estimators=250, learning_rate=0.04, random_state=42)),\n])\npipe.fit(X_train, y_train)  # 0.843 ROC-AUC on 1,409 unseen customers"
       }
     },
     {
