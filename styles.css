@@ -105,8 +105,65 @@ code {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
 }
 
+/* Full-viewport sticky 3D Data Globe layer (rides OVER sections like konrad.design) */
+.globe-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+}
+.globe-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.globe-hit {
+  position: fixed;
+  z-index: 24;
+  border-radius: 50%;
+  pointer-events: none;
+}
+body.globe-hover {
+  cursor: grab;
+}
+.globe-hit.dragging,
+body.globe-dragging {
+  cursor: grabbing !important;
+  user-select: none;
+}
+
+/* Minimal bottom corner scroll telemetry HUD (konrad.design flourish) */
+.scroll-hud {
+  position: fixed;
+  left: 20px;
+  right: 20px;
+  bottom: 16px;
+  z-index: 55;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+}
+.scroll-hud #hud-section,
+.scroll-hud #hud-px {
+  padding: 5px 10px;
+  background: rgba(12, 12, 11, 0.88);
+  backdrop-filter: blur(4px);
+  border: 1px solid var(--hairline);
+  color: var(--paper);
+  font-variant-numeric: tabular-nums;
+}
+.scroll-hud .hud-hint {
+  display: none;
+}
+
 /* Shared typography & layout helpers */
 .wrap {
+  position: relative;
+  z-index: 10;
   width: 100%;
   max-width: 1380px;
   margin: 0 auto;
@@ -390,7 +447,7 @@ code {
   width: 100%;
   max-width: 1380px;
   margin: 0 auto;
-  padding: 126px 24px 36px;
+  padding: 126px 24px 60px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1915,6 +1972,8 @@ code {
   .brief-row { grid-template-columns: 1fr; gap: 6px; }
   .brief-num, .brief-label { padding-top: 0; }
   .footer-mid { gap: 36px; }
+  .scroll-hud { left: 14px; right: 14px; bottom: 12px; font-size: 10.5px; }
+  .scroll-hud .hud-hint { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
