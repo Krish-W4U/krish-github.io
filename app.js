@@ -1,118 +1,66 @@
-/* ==========================================================================
-   krishbuild — Portfolio App Logic
-   Data-driven from ./data/portfolio.json (with inline fallback for file://)
-   ========================================================================== */
-
-(function () {
+/* =========================================================================
+ * Krish Armurwar — Data Science Portfolio (app.js)
+ * Editorial konrad.design-inspired UI driven by ./data/portfolio.json
+ * ========================================================================= */
+(() => {
   "use strict";
 
-  const FALLBACK_DATA = {
-    profile: {
-      name: "Krish Armurwar",
-      college: "MIT Arts, Commerce and Science College",
-      degree: "B.Tech in Data Science & Engineering",
-      graduation: "2023 – 2027 (Expected)",
-      email: "karmurwar06@gmail.com",
-      github: "https://github.com/Krish-W4U"
-    },
-    stats: [],
-    projects: [],
-    repos: [],
-    skills: [],
-    journey: [],
-    notes: []
-  };
+  const $ = (sel, ctx = document) => ctx.querySelector(sel);
+  const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
 
-  const EV_BENCHMARK = {
-    mape: {
-      label: "MAPE (%)",
-      unit: "%",
-      delta: "−49.8%",
-      max: 11.5,
-      rows: [
-        { name: "Baseline (Same Hour Last Week)", val: 10.45, display: "10.45%" },
-        { name: "Linear Regression", val: 6.51, display: "6.51%" },
-        { name: "LightGBM (1-hour ahead)", val: 5.25, display: "5.25%", best: true }
-      ]
-    },
-    wape: {
-      label: "WAPE (%)",
-      unit: "%",
-      delta: "−54.4%",
-      max: 11.5,
-      rows: [
-        { name: "Baseline (Same Hour Last Week)", val: 10.26, display: "10.26%" },
-        { name: "Linear Regression", val: 5.79, display: "5.79%" },
-        { name: "LightGBM (1-hour ahead)", val: 4.68, display: "4.68%", best: true }
-      ]
-    },
-    mae: {
-      label: "MAE (kWh)",
-      unit: " kWh",
-      delta: "−54.4%",
-      max: 7600,
-      rows: [
-        { name: "Baseline (Same Hour Last Week)", val: 6944.7, display: "6,944.7 kWh" },
-        { name: "Linear Regression", val: 3919.8, display: "3,919.8 kWh" },
-        { name: "LightGBM (1-hour ahead)", val: 3169.3, display: "3,169.3 kWh", best: true }
-      ]
-    },
-    rmse: {
-      label: "RMSE (kWh)",
-      unit: " kWh",
-      delta: "−57.8%",
-      max: 10800,
-      rows: [
-        { name: "Baseline (Same Hour Last Week)", val: 9953.2, display: "9,953.2 kWh" },
-        { name: "Linear Regression", val: 5135.5, display: "5,135.5 kWh" },
-        { name: "LightGBM (1-hour ahead)", val: 4196.5, display: "4,196.5 kWh", best: true }
-      ]
-    }
-  };
+  let DATA = null;
+  let activeCategory = "ALL";
+  let evMetric = "mape";
+  let churnContract = "Month-to-month";
+  let churnInternet = "Fiber optic";
+  let briefTopic = "DS / ML Internship";
 
-  let state = {
-    data: FALLBACK_DATA,
-    activeCategory: "All",
-    evMetric: "mape",
-    churn: {
-      contract: "mtm",
-      tenure: 8,
-      charges: 85,
-      internet: "fiber"
-    }
+  const EV_DATA = {
+    mape: { label: "MAPE (%)", unit: "%", delta: "−49.8%", values: [
+      { name: "Baseline (Last Week)", val: 10.45, best: false },
+      { name: "Linear Regression", val: 6.51, best: false },
+      { name: "LightGBM (1-hr ahead)", val: 5.25, best: true }
+    ]},
+    wape: { label: "WAPE (%)", unit: "%", delta: "−54.4%", values: [
+      { name: "Baseline (Last Week)", val: 10.26, best: false },
+      { name: "Linear Regression", val: 5.79, best: false },
+      { name: "LightGBM (1-hr ahead)", val: 4.68, best: true }
+    ]},
+    mae: { label: "MAE (kWh)", unit: " kWh", delta: "−54.4%", values: [
+      { name: "Baseline (Last Week)", val: 6944.7, best: false },
+      { name: "Linear Regression", val: 3919.8, best: false },
+      { name: "LightGBM (1-hr ahead)", val: 3169.3, best: true }
+    ]},
+    rmse: { label: "RMSE (kWh)", unit: " kWh", delta: "−57.8%", values: [
+      { name: "Baseline (Last Week)", val: 9953.2, best: false },
+      { name: "Linear Regression", val: 5135.5, best: false },
+      { name: "LightGBM (1-hr ahead)", val: 4196.5, best: true }
+    ]}
   };
-
-  /* Helpers */
-  const $ = (sel, root = document) => root.querySelector(sel);
-  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
   function esc(str) {
     return String(str ?? "")
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   }
 
+  let toastTimer;
   function showToast(msg) {
-    const container = $("#toast-container");
-    if (!container) return;
-    const el = document.createElement("div");
-    el.className = "toast";
+    const el = $("#toast");
+    if (!el) return;
     el.textContent = msg;
-    container.appendChild(el);
-    setTimeout(() => {
-      el.style.opacity = "0";
-      el.style.transform = "translateY(8px)";
-      el.style.transition = "all 200ms ease";
-      setTimeout(() => el.remove(), 220);
-    }, 2200);
+    el.classList.remove("hidden");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.add("hidden"), 2500);
   }
 
-  async function copyText(text, label) {
+  async function copyText(text, msg) {
     try {
       await navigator.clipboard.writeText(text);
-      showToast(label || "Copied to clipboard");
+      showToast(msg);
     } catch {
       const ta = document.createElement("textarea");
       ta.value = text;
@@ -120,776 +68,719 @@
       ta.style.opacity = "0";
       document.body.appendChild(ta);
       ta.select();
-      try {
-        document.execCommand("copy");
-        showToast(label || "Copied to clipboard");
-      } catch {
-        showToast("Copy failed — select manually");
-      }
+      document.execCommand("copy");
       ta.remove();
+      showToast(msg);
     }
   }
 
-  /* Theme */
-  function syncThemeIcons() {
-    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-    const moon = $("#icon-moon");
-    const sun = $("#icon-sun");
-    if (moon && sun) {
-      moon.style.display = isDark ? "none" : "block";
-      sun.style.display = isDark ? "block" : "none";
-    }
-  }
-
-  function initTheme() {
-    syncThemeIcons();
-    const btn = $("#theme-toggle-btn");
-    if (!btn) return;
-    btn.addEventListener("click", () => {
-      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-      if (isDark) {
-        document.documentElement.removeAttribute("data-theme");
-        localStorage.setItem("krishbuild_theme", "light");
-      } else {
-        document.documentElement.setAttribute("data-theme", "dark");
-        localStorage.setItem("krishbuild_theme", "dark");
-      }
-      syncThemeIcons();
-    });
-  }
-
-  /* Mobile Nav */
-  function initMobileNav() {
-    const btn = $("#mobile-menu-btn");
-    const drawer = $("#mobile-nav");
-    if (!btn || !drawer) return;
-
-    btn.addEventListener("click", () => {
-      const open = drawer.classList.toggle("open");
-      btn.setAttribute("aria-expanded", String(open));
-    });
-
-    $$(".mobile-nav-link", drawer).forEach((link) => {
-      link.addEventListener("click", () => {
-        drawer.classList.remove("open");
-        btn.setAttribute("aria-expanded", "false");
+  /* ---------------------------------------------------------------------
+   * Character-scramble hover effect (konrad.design signature)
+   * --------------------------------------------------------------------- */
+  const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/→+";
+  function attachScramble() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    $$(".scramble").forEach((el) => {
+      if (el.dataset.scrambleBound) return;
+      el.dataset.scrambleBound = "1";
+      const original = el.dataset.text || el.textContent.trim();
+      el.dataset.text = original;
+      let timer = null;
+      el.addEventListener("mouseenter", () => {
+        clearInterval(timer);
+        let frame = 0;
+        timer = setInterval(() => {
+          el.textContent = original
+            .split("")
+            .map((ch, idx) => {
+              if (ch === " " || ch === "→" || ch === "↗") return ch;
+              if (idx < frame / 2) return original[idx];
+              return GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+            })
+            .join("");
+          frame++;
+          if (frame > original.length * 2 + 2) {
+            clearInterval(timer);
+            el.textContent = original;
+          }
+        }, 24);
+      });
+      el.addEventListener("mouseleave", () => {
+        clearInterval(timer);
+        el.textContent = original;
       });
     });
   }
 
-  /* Active Scroll Nav Highlight */
-  function initScrollSpy() {
-    const sections = $$("main section[id]");
-    const links = $$(".nav-primary .nav-link");
-    if (!sections.length || !links.length) return;
+  /* ---------------------------------------------------------------------
+   * Lightweight scroll-reactive Canvas data wave in Hero
+   * --------------------------------------------------------------------- */
+  function initHeroWave() {
+    const canvas = $("#hero-wave-canvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let w = 0, h = 0, dpr = 1;
+    let pointerX = 0.5, pointerY = 0.4;
+    let scrollP = 0;
 
-    const io = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (!visible) return;
-        const id = visible.target.id;
-        links.forEach((a) => {
-          a.classList.toggle("active", a.getAttribute("href") === `#${id}`);
-        });
-      },
-      { rootMargin: "-25% 0px -60% 0px", threshold: [0.1, 0.3, 0.6] }
-    );
-    sections.forEach((s) => io.observe(s));
+    function resize() {
+      const rect = canvas.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = Math.max(rect.width, 1);
+      h = Math.max(rect.height, 1);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function draw(t) {
+      ctx.clearRect(0, 0, w, h);
+      const rows = w < 680 ? 5 : 7;
+      const cols = w < 680 ? 18 : 34;
+      const baseTop = h * 0.34;
+      const bandH = h * 0.38;
+
+      const phase = t * 0.00055 + scrollP * 3.2;
+      const points = [];
+
+      for (let r = 0; r < rows; r++) {
+        const rowPts = [];
+        const ry = baseTop + (r / (rows - 1)) * bandH;
+        const depth = r / (rows - 1);
+        for (let c = 0; c < cols; c++) {
+          const cx = (c / (cols - 1)) * (w + 40) - 20;
+          const nx = c / (cols - 1);
+          const distP = Math.abs(nx - pointerX);
+          const lift = Math.max(0, 1 - distP * 3.4) * (0.5 - pointerY) * 44;
+          const wave =
+            Math.sin(nx * 5.2 + phase + r * 0.65) * 18 +
+            Math.cos(nx * 9.5 - phase * 0.7 + r * 0.4) * 9 +
+            lift * (0.5 + depth * 0.7);
+          rowPts.push({ x: cx, y: ry + wave });
+        }
+        points.push(rowPts);
+
+        // Draw horizontal wave curve
+        ctx.beginPath();
+        rowPts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+        ctx.strokeStyle = r === 2 || r === 4 ? "rgba(255, 186, 25, 0.24)" : "rgba(237, 236, 231, 0.09)";
+        ctx.lineWidth = r === 2 ? 1.4 : 1;
+        ctx.stroke();
+      }
+
+      // Draw sparse vertical node highlights
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c += 3) {
+          const p = points[r][c];
+          const isAccent = (r + c) % 5 === 0;
+          ctx.fillStyle = isAccent ? "rgba(255, 186, 25, 0.62)" : "rgba(237, 236, 231, 0.22)";
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, isAccent ? 2.1 : 1.3, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      if (!reduced) requestAnimationFrame(draw);
+    }
+
+    resize();
+    window.addEventListener("resize", resize);
+    window.addEventListener("scroll", () => {
+      scrollP = Math.min(1, window.scrollY / Math.max(window.innerHeight, 1));
+    }, { passive: true });
+    window.addEventListener("mousemove", (e) => {
+      pointerX = e.clientX / Math.max(window.innerWidth, 1);
+      pointerY = e.clientY / Math.max(window.innerHeight, 1);
+    }, { passive: true });
+
+    draw(0);
   }
 
-  /* Render Hero Stats */
-  function renderStats() {
-    const grid = $("#hero-stats-grid");
-    if (!grid) return;
-    grid.innerHTML = state.data.stats
+  /* ---------------------------------------------------------------------
+   * Renderers
+   * --------------------------------------------------------------------- */
+  function renderHero() {
+    const p = DATA.profile;
+    document.title = `${p.name} · Data Science & ML`;
+    $("#hero-headline").textContent = p.headline;
+    $("#hero-github-link").href = p.github;
+    $("#footer-email-link").href = `mailto:${p.email}`;
+    $("#footer-email-link").textContent = p.email;
+    $("#drawer-email-link").href = `mailto:${p.email}`;
+    $("#drawer-email-link").textContent = p.email;
+    $("#about-bio-primary").textContent = p.bio;
+    $("#about-location").textContent = p.location;
+
+    $("#hero-ledger").innerHTML = (DATA.stats || [])
       .map(
         (s) => `
-      <div class="ledger-stat">
-        <div class="ledger-value">${esc(s.value)}</div>
-        <div class="ledger-label">${esc(s.label)}</div>
-        <div class="ledger-detail">${esc(s.detail)}</div>
-      </div>`
+        <div class="ledger-cell">
+          <div class="ledger-val">${esc(s.value)}</div>
+          <div class="ledger-lbl">${esc(s.label)}</div>
+          <div class="ledger-detail">${esc(s.detail)}</div>
+        </div>`
       )
       .join("");
   }
 
-  /* Render Filters & Projects */
-  function renderFilters() {
-    const bar = $("#project-filters");
-    if (!bar) return;
-    const cats = ["All", ...new Set(state.data.projects.map((p) => p.category))];
-    bar.innerHTML = cats
+  function renderProjectFilters() {
+    const cats = ["ALL", ...new Set((DATA.projects || []).map((p) => p.category.toUpperCase()))];
+    $("#project-filters").innerHTML = cats
       .map(
-        (c) => `
-      <button type="button" class="filter-tab ${state.activeCategory === c ? "active" : ""}" role="tab" aria-selected="${state.activeCategory === c}" data-cat="${esc(c)}">
-        ${esc(c)}
-      </button>`
+        (c) =>
+          `<button type="button" role="tab" aria-selected="${c === activeCategory}" data-cat="${esc(c)}" class="filter-btn ${
+            c === activeCategory ? "active" : ""
+          }">${esc(c)}</button>`
       )
       .join("");
-
-    $$(".filter-tab", bar).forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.activeCategory = btn.dataset.cat;
-        renderFilters();
-        renderProjects();
-      });
-    });
   }
 
   function renderProjects() {
-    const list = $("#projects-list");
-    if (!list) return;
-    const filtered =
-      state.activeCategory === "All"
-        ? state.data.projects
-        : state.data.projects.filter((p) => p.category === state.activeCategory);
-
-    list.innerHTML = filtered
-      .map((p, idx) => {
-        const reverse = idx % 2 === 1 ? "reverse" : "";
-        const m1 = p.secondaryMetrics?.[0] || { label: "", value: "" };
-        const m2 = p.secondaryMetrics?.[1] || { label: "", value: "" };
-        const extraLink = p.links.demo
-          ? `<a href="${esc(p.links.demo)}" target="_blank" rel="noopener noreferrer" class="btn-text">Live Showcase ↗</a>`
-          : p.links.notebook
-          ? `<a href="${esc(p.links.notebook)}" target="_blank" rel="noopener noreferrer" class="btn-text">Notebook ↗</a>`
-          : "";
-
-        return `
-        <article class="project-feature ${reverse}" id="project-${esc(p.id)}">
-          <div class="project-media" data-open-project="${esc(p.id)}" role="button" tabindex="0" aria-label="Open full case study for ${esc(p.title)}">
+    const list = (DATA.projects || []).filter(
+      (p) => activeCategory === "ALL" || p.category.toUpperCase() === activeCategory
+    );
+    $("#projects-list").innerHTML = list
+      .map(
+        (p) => `
+        <button type="button" data-open-project="${esc(p.id)}" class="work-row">
+          <span class="work-row-idx">(${esc(p.number)})</span>
+          <div class="work-row-main">
+            <h3 class="work-row-title">${esc(p.title)}</h3>
+            <span class="work-row-sub">${esc(p.subtitle)}</span>
+          </div>
+          <div class="work-row-thumb">
             <img src="${esc(p.coverImage)}" alt="${esc(p.coverAlt)}" loading="lazy" />
-            <div class="project-media-caption">
-              <span>${esc(p.repoName)} · ${esc(p.gallery.length)} visual${p.gallery.length > 1 ? "s" : ""}</span>
-              <span>Inspect case study →</span>
-            </div>
           </div>
-
-          <div class="project-body">
-            <div class="project-meta-line">
-              <span class="project-num">${esc(p.number)}</span>
-              <span class="project-sep">/</span>
-              <span>${esc(p.category)}</span>
-              <span class="project-sep">·</span>
-              <span>${esc(p.year)}</span>
-              <span class="project-sep">·</span>
-              <span>${esc(p.status)}</span>
-            </div>
-
-            <h3 class="project-title">${esc(p.title)}</h3>
-            <p class="project-summary">${esc(p.summary)}</p>
-
-            <div class="project-metrics-strip">
-              <div>
-                <div class="metric-pair-val highlight">${esc(p.heroMetric)}</div>
-                <div class="metric-pair-lbl">${esc(p.heroMetricLabel)}</div>
-              </div>
-              <div>
-                <div class="metric-pair-val">${esc(m1.value)}</div>
-                <div class="metric-pair-lbl">${esc(m1.label)}</div>
-              </div>
-              <div>
-                <div class="metric-pair-val">${esc(m2.value)}</div>
-                <div class="metric-pair-lbl">${esc(m2.label)}</div>
-              </div>
-            </div>
-
-            <div class="tag-row">
-              ${p.stack.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}
-            </div>
-
-            <div class="project-actions">
-              <button type="button" class="btn btn-primary btn-sm" data-open-project="${esc(p.id)}">
-                Read Case Study
-              </button>
-              <a href="${esc(p.links.github)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
-                GitHub Repo ↗
-              </a>
-              ${extraLink}
-            </div>
+          <div class="work-row-meta">
+            <span class="work-row-metric">${esc(p.heroMetric)}</span>
+            <span class="work-row-cat">${esc(p.category)} — ${esc(p.year)} →</span>
           </div>
-        </article>`;
+        </button>`
+      )
+      .join("");
+
+    $("#repos-table").innerHTML = (DATA.repos || [])
+      .map(
+        (r) => `
+        <div class="repo-row">
+          <span class="repo-name">${esc(r.name)}</span>
+          <span class="repo-desc">${esc(r.desc)}</span>
+          <span class="repo-lang">${esc(r.lang)}</span>
+          <div class="repo-links">
+            ${r.live ? `<a href="${esc(r.live)}" target="_blank" rel="noopener noreferrer">LIVE ↗</a>` : ""}
+            <a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">CODE ↗</a>
+          </div>
+        </div>`
+      )
+      .join("");
+  }
+
+  function renderEvLab() {
+    const cfg = EV_DATA[evMetric];
+    $("#ev-metric-active-lbl").textContent = cfg.label;
+    $("#ev-hero-delta").textContent = cfg.delta;
+    const maxV = Math.max(...cfg.values.map((v) => v.val));
+
+    $("#ev-bars").innerHTML = cfg.values
+      .map((v) => {
+        const pct = (v.val / maxV) * 100;
+        return `
+        <div class="bar-row">
+          <div class="bar-label-row">
+            <span>${esc(v.name)}</span>
+            <strong>${v.val.toLocaleString()}${cfg.unit}</strong>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill ${v.best ? "best" : ""}" style="width:${pct.toFixed(1)}%"></div>
+          </div>
+        </div>`;
       })
       .join("");
 
-    $$("[data-open-project]", list).forEach((el) => {
-      el.addEventListener("click", () => openProjectModal(el.dataset.openProject));
-      el.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          openProjectModal(el.dataset.openProject);
-        }
-      });
-    });
-  }
-
-  /* Render Repos Index */
-  function renderRepos() {
-    const el = $("#repos-table");
-    if (!el) return;
-    el.innerHTML = state.data.repos
-      .map(
-        (r) => `
-      <div class="repo-row">
-        <a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" class="repo-name">${esc(r.name)}</a>
-        <div class="repo-desc">${esc(r.desc)}</div>
-        <div class="repo-lang">${esc(r.lang)}</div>
-        <div class="repo-links">
-          ${r.live ? `<a href="${esc(r.live)}" target="_blank" rel="noopener noreferrer">Live ↗</a>` : ""}
-          <a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Code ↗</a>
-        </div>
-      </div>`
-      )
-      .join("");
-  }
-
-  /* Render Skills */
-  function renderSkills() {
-    const grid = $("#skills-grid");
-    if (!grid) return;
-    grid.innerHTML = state.data.skills
-      .map(
-        (g) => `
-      <div class="skill-group">
-        <h3 class="skill-group-title">${esc(g.group)}</h3>
-        <div class="skill-list">
-          ${g.items
-            .map(
-              (item) => `
-            <div class="skill-row">
-              <span class="skill-name">${esc(item.name)}</span>
-              <span class="skill-note">${esc(item.note)}</span>
-            </div>`
-            )
-            .join("")}
-        </div>
-      </div>`
-      )
-      .join("");
-  }
-
-  /* Render Journey */
-  function renderJourney() {
-    const el = $("#journey-timeline");
-    if (!el) return;
-    el.innerHTML = state.data.journey
-      .map(
-        (j) => `
-      <div class="timeline-item">
-        <div class="timeline-meta">
-          <span>${esc(j.period)}</span>
-          <span class="timeline-tag">${esc(j.tag)}</span>
-        </div>
-        <h3 class="timeline-role">${esc(j.role)}</h3>
-        <div class="timeline-org">${esc(j.org)}</div>
-        <p class="timeline-summary">${esc(j.summary)}</p>
-      </div>`
-      )
-      .join("");
-  }
-
-  /* Render Notes */
-  function renderNotes() {
-    const grid = $("#notes-grid");
-    if (!grid) return;
-    grid.innerHTML = state.data.notes
-      .map(
-        (n) => `
-      <button type="button" class="note-card" data-open-note="${esc(n.id)}">
-        <div>
-          <div class="note-meta">
-            <span class="note-tag">${esc(n.tag)}</span>
-            <span>${esc(n.date)} · ${esc(n.readTime)}</span>
-          </div>
-          <h3 class="note-title">${esc(n.title)}</h3>
-          <p class="note-excerpt">${esc(n.excerpt)}</p>
-        </div>
-        <span class="btn-text">Read note →</span>
-      </button>`
-      )
-      .join("");
-
-    $$("[data-open-note]", grid).forEach((btn) => {
-      btn.addEventListener("click", () => openNoteModal(btn.dataset.openNote));
-    });
-  }
-
-  /* Render Resume */
-  function renderResume() {
-    const area = $("#resume-print-area");
-    if (!area) return;
-    const p = state.data.profile;
-    area.innerHTML = `
-      <h2>${esc(p.name)}</h2>
-      <p class="resume-sub">${esc(p.degree)} · ${esc(p.college)} (${esc(p.graduation)})</p>
-      <p class="resume-sub">${esc(p.email)} · <a href="${esc(p.github)}" style="color:#0b6e4f; text-decoration:underline;">github.com/Krish-W4U</a> · krishbuild.vercel.app</p>
-
-      <h3>Selected Machine Learning Projects</h3>
-      ${state.data.projects
-        .map(
-          (proj) => `
-        <div class="resume-entry">
-          <div class="resume-entry-head">
-            <span>${esc(proj.title)} — ${esc(proj.heroMetric)} ${esc(proj.heroMetricLabel)}</span>
-            <span style="font-weight:500; color:#475569;">${esc(proj.year)}</span>
-          </div>
-          <p>${esc(proj.summary)}</p>
-          <p style="font-size:12px; color:#475569;"><strong>Stack:</strong> ${esc(proj.stack.join(", "))} · <strong>Repo:</strong> github.com/Krish-W4U/${esc(proj.repoName)}</p>
-        </div>`
-        )
-        .join("")}
-
-      <h3>Technical Skills</h3>
-      ${state.data.skills
-        .map(
-          (g) => `<p style="margin:4px 0;"><strong>${esc(g.group)}:</strong> ${esc(g.items.map((i) => i.name).join(", "))}</p>`
-        )
-        .join("")}
-
-      <h3>Education</h3>
-      <div class="resume-entry">
-        <div class="resume-entry-head">
-          <span>${esc(p.college)}</span>
-          <span style="font-weight:500; color:#475569;">${esc(p.graduation)}</span>
-        </div>
-        <p>${esc(p.degree)} — Focus on machine learning, probability, statistics, linear algebra, and database systems.</p>
-      </div>
+    $("#ev-summary-grid").innerHTML = `
+      <div class="kv-cell"><div class="kv-label">Zones / Stations</div><div class="kv-val">275 / 1,362</div></div>
+      <div class="kv-cell"><div class="kv-label">Unseen Test Hours</div><div class="kv-val">672 hrs</div></div>
+      <div class="kv-cell"><div class="kv-label">Peak Window</div><div class="kv-val">00:00–07:00</div></div>
+      <div class="kv-cell"><div class="kv-label">p10–p90 Coverage</div><div class="kv-val">62.6%</div></div>
     `;
-  }
-
-  /* Interactive ML Lab */
-  function renderEvLab() {
-    const cfg = EV_BENCHMARK[state.evMetric];
-    const lbl = $("#ev-metric-active-lbl");
-    const delta = $("#ev-hero-delta");
-    const bars = $("#ev-bars");
-    const summary = $("#ev-summary-grid");
-
-    if (lbl) lbl.textContent = cfg.label;
-    if (delta) delta.textContent = cfg.delta;
-
-    if (bars) {
-      bars.innerHTML = cfg.rows
-        .map((r) => {
-          const pct = Math.max(8, (r.val / cfg.max) * 100);
-          return `
-          <div class="ev-bar-item">
-            <div class="ev-bar-meta">
-              <span class="ev-bar-name">${esc(r.name)}</span>
-              <span class="ev-bar-val">${esc(r.display)}</span>
-            </div>
-            <div class="ev-bar-track">
-              <div class="ev-bar-fill ${r.best ? "best" : ""}" style="width:${pct.toFixed(1)}%;"></div>
-            </div>
-          </div>`;
-        })
-        .join("");
-    }
-
-    if (summary) {
-      summary.innerHTML = `
-        <div class="ev-summary-cell">
-          <div class="metric-pair-lbl">Train window</div>
-          <div style="font-family:var(--font-mono); font-weight:600; font-size:13.5px; margin-top:4px;">Sep 2022 – Jan 2023</div>
-        </div>
-        <div class="ev-summary-cell">
-          <div class="metric-pair-lbl">Unseen test month</div>
-          <div style="font-family:var(--font-mono); font-weight:600; font-size:13.5px; margin-top:4px;">Feb 2023 (672 hrs)</div>
-        </div>
-        <div class="ev-summary-cell">
-          <div class="metric-pair-lbl">Coverage</div>
-          <div style="font-family:var(--font-mono); font-weight:600; font-size:13.5px; margin-top:4px;">275 zones · 1,362 stations</div>
-        </div>
-        <div class="ev-summary-cell">
-          <div class="metric-pair-lbl">p10–p90 interval hit rate</div>
-          <div style="font-family:var(--font-mono); font-weight:600; font-size:13.5px; margin-top:4px;">62.6% (raw LightGBM)</div>
-        </div>
-      `;
-    }
   }
 
   function renderChurnLab() {
-    const { contract, tenure, charges, internet } = state.churn;
+    const tenure = Number($("#churn-tenure").value);
+    const charges = Number($("#churn-charges").value);
+    $("#churn-tenure-val").textContent = `${tenure} ${tenure === 1 ? "month" : "months"}`;
+    $("#churn-charges-val").textContent = `$${charges} / mo`;
+    $("#churn-internet-val").textContent = churnInternet === "No" ? "None" : churnInternet;
 
-    // Historical contract churn rate anchors from IBM Telco dataset (results.json)
-    const contractRates = {
-      mtm: { base: 0.427, label: "42.7% historical rate", logit: 0.59 },
-      "1yr": { base: 0.113, label: "11.3% historical rate", logit: -0.35 },
-      "2yr": { base: 0.028, label: "2.8% historical rate", logit: -1.15 }
-    };
-    const internetAdj = {
-      fiber: { logit: 0.64, label: "Fiber optic" },
-      dsl: { logit: -0.58, label: "DSL" },
-      none: { logit: -0.95, label: "No internet" }
-    };
+    const histRates = { "Month-to-month": "42.7%", "One year": "11.3%", "Two year": "2.8%" };
+    $("#churn-contract-rate").textContent = `${histRates[churnContract]} historical churn`;
 
-    const tenureZ = (tenure - 32) / 24;
-    const chargeZ = (charges - 64.8) / 30;
-    const z =
-      -0.85 +
-      contractRates[contract].logit +
-      internetAdj[internet].logit -
-      1.18 * tenureZ +
-      0.24 * chargeZ;
-    const prob = Math.min(0.95, Math.max(0.03, 1 / (1 + Math.exp(-z))));
+    // Log-odds heuristic aligned to real IBM Telco EDA + Logistic Regression drivers
+    let z = -0.35;
+    const factors = [];
+
+    if (churnContract === "Month-to-month") { z += 1.05; factors.push(["Month-to-month contract", "+High Risk", true]); }
+    else if (churnContract === "One year") { z -= 0.45; factors.push(["One-year contract", "−Lower Risk", false]); }
+    else { z -= 1.45; factors.push(["Two-year contract", "−Strong Retention", false]); }
+
+    if (tenure <= 12) { z += 0.65; factors.push([`Early tenure (${tenure} mo)`, "+Raises Risk", true]); }
+    else if (tenure >= 36) { z -= 0.78; factors.push([`Long tenure (${tenure} mo)`, "−Strong Retention", false]); }
+    else { z -= 0.12; factors.push([`Mid tenure (${tenure} mo)`, "−Slightly Safer", false]); }
+
+    if (churnInternet === "Fiber optic") { z += 0.55; factors.push(["Fiber optic plan", "+Raises Risk", true]); }
+    else if (churnInternet === "DSL") { z -= 0.18; factors.push(["DSL plan", "−Lower Risk", false]); }
+    else { z -= 0.75; factors.push(["No internet add-on", "−Lower Risk", false]); }
+
+    if (charges >= 80) { z += 0.35; factors.push([`Higher monthly bill ($${charges})`, "+Raises Risk", true]); }
+    else if (charges <= 40) { z -= 0.25; factors.push([`Lower monthly bill ($${charges})`, "−Lower Risk", false]); }
+
+    const prob = Math.max(0.03, Math.min(0.95, 1 / (1 + Math.exp(-z))));
     const pct = Math.round(prob * 100);
 
-    const rateEl = $("#churn-contract-rate");
-    const tenureEl = $("#churn-tenure-val");
-    const chargesEl = $("#churn-charges-val");
-    const netEl = $("#churn-internet-val");
-    const numEl = $("#churn-score-num");
-    const badgeEl = $("#churn-risk-badge");
-    const fillEl = $("#churn-meter-fill");
-    const factorsEl = $("#churn-factors-list");
+    $("#churn-score-num").textContent = `${pct}%`;
+    const badge = $("#churn-risk-badge");
+    const fill = $("#churn-meter-fill");
+    fill.style.width = `${pct}%`;
 
-    if (rateEl) rateEl.textContent = contractRates[contract].label;
-    if (tenureEl) tenureEl.textContent = `${tenure} month${tenure === 1 ? "" : "s"}`;
-    if (chargesEl) chargesEl.textContent = `$${charges} / mo`;
-    if (netEl) netEl.textContent = internetAdj[internet].label;
-    if (numEl) numEl.textContent = `${pct}%`;
-
-    let tier = "low";
-    let tierText = "Lower Risk";
-    let barColor = "var(--accent)";
     if (pct >= 55) {
-      tier = "high";
-      tierText = "High Risk";
-      barColor = "var(--danger)";
-    } else if (pct >= 28) {
-      tier = "med";
-      tierText = "Moderate Risk";
-      barColor = "var(--amber)";
+      badge.textContent = "HIGH RISK";
+      badge.className = "badge-risk high";
+      fill.style.background = "var(--danger)";
+    } else if (pct >= 30) {
+      badge.textContent = "MEDIUM RISK";
+      badge.className = "badge-risk mid";
+      fill.style.background = "#b45309";
+    } else {
+      badge.textContent = "LOW RISK";
+      badge.className = "badge-risk low";
+      fill.style.background = "var(--ok)";
     }
 
-    if (badgeEl) {
-      badgeEl.className = `readout-badge ${tier}`;
-      badgeEl.textContent = tierText;
-    }
-    if (fillEl) {
-      fillEl.style.width = `${pct}%`;
-      fillEl.style.backgroundColor = barColor;
-    }
-
-    if (factorsEl) {
-      const notes = [];
-      if (contract === "mtm") notes.push("Month-to-month contracts show a 42.7% churn rate (15× higher than 2-year plans).");
-      else if (contract === "1yr") notes.push("One-year commitment lowers historical churn down to 11.3%.");
-      else notes.push("Two-year contracts retain strongly — just 2.8% historical churn.");
-
-      if (tenure <= 12) notes.push("Early-tenure accounts (≤12 months) carry the highest cancellation risk.");
-      else if (tenure >= 36) notes.push("Long tenure (36+ months) is the strongest retention signal in the model.");
-
-      if (internet === "fiber") notes.push("Fiber optic service correlates with higher churn risk in the Telco cohort.");
-      else if (internet === "dsl") notes.push("DSL subscribers show notably stronger retention than fiber optic.");
-      else notes.push("Basic phone-only plans (no internet) historically churn far less.");
-
-      factorsEl.innerHTML = notes.map((line) => `<li>${esc(line)}</li>`).join("");
-    }
+    $("#churn-factors-list").innerHTML = factors
+      .map(
+        ([lbl, val, isUp]) =>
+          `<li><span>${esc(lbl)}</span><span class="${isUp ? "factor-up" : "factor-down"}">${esc(val)}</span></li>`
+      )
+      .join("");
   }
 
-  function initLab() {
-    const tabEv = $("#lab-tab-ev");
-    const tabChurn = $("#lab-tab-churn");
-    const panelEv = $("#lab-panel-ev");
-    const panelChurn = $("#lab-panel-churn");
-
-    if (tabEv && tabChurn && panelEv && panelChurn) {
-      tabEv.addEventListener("click", () => {
-        tabEv.classList.add("active");
-        tabChurn.classList.remove("active");
-        tabEv.setAttribute("aria-selected", "true");
-        tabChurn.setAttribute("aria-selected", "false");
-        panelEv.classList.remove("hidden");
-        panelChurn.classList.add("hidden");
-      });
-
-      tabChurn.addEventListener("click", () => {
-        tabChurn.classList.add("active");
-        tabEv.classList.remove("active");
-        tabChurn.setAttribute("aria-selected", "true");
-        tabEv.setAttribute("aria-selected", "false");
-        panelChurn.classList.remove("hidden");
-        panelEv.classList.add("hidden");
-      });
-    }
-
-    $$("[data-ev-metric]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.evMetric = btn.dataset.evMetric;
-        $$("[data-ev-metric]").forEach((b) => b.classList.toggle("active", b === btn));
-        renderEvLab();
-      });
-    });
-
-    $$("[data-contract]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.churn.contract = btn.dataset.contract;
-        $$("[data-contract]").forEach((b) => b.classList.toggle("active", b === btn));
-        renderChurnLab();
-      });
-    });
-
-    $$("[data-internet]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.churn.internet = btn.dataset.internet;
-        $$("[data-internet]").forEach((b) => b.classList.toggle("active", b === btn));
-        renderChurnLab();
-      });
-    });
-
-    const tenureSlider = $("#churn-tenure");
-    if (tenureSlider) {
-      tenureSlider.addEventListener("input", () => {
-        state.churn.tenure = Number(tenureSlider.value);
-        renderChurnLab();
-      });
-    }
-
-    const chargeSlider = $("#churn-charges");
-    if (chargeSlider) {
-      chargeSlider.addEventListener("input", () => {
-        state.churn.charges = Number(chargeSlider.value);
-        renderChurnLab();
-      });
-    }
-
-    renderEvLab();
-    renderChurnLab();
+  function renderCertificates() {
+    const certs = DATA.certificates || [];
+    $("#certs-grid").innerHTML = certs
+      .map(
+        (c) => `
+        <article class="cert-card">
+          <button type="button" class="cert-thumb-btn" data-open-cert="${esc(c.id)}" aria-label="Preview ${esc(c.issuer)} certificate">
+            <img src="${esc(c.preview)}" alt="${esc(c.issuer)} ${esc(c.title)} Certificate" loading="lazy" />
+          </button>
+          <div class="cert-body">
+            <div class="cert-meta-row">
+              <span class="idx">(${esc(c.number)}) ${esc(c.issuer.toUpperCase())}</span>
+              <span class="mono-label tb-dim">${esc(c.platform)} · ${esc(c.date.replace(", ", " "))}</span>
+            </div>
+            <h3 class="cert-title">${esc(c.title)}</h3>
+            <p class="cert-desc">${esc(c.description)}</p>
+            <div class="cert-tasks">
+              ${(c.tasks || []).map((t) => `<span class="cert-task">${esc(t)}</span>`).join("")}
+            </div>
+            <div class="cert-code">VERIFICATION ID: ${esc(c.enrollmentCode)}</div>
+            <div class="cert-actions">
+              <button type="button" data-open-cert="${esc(c.id)}" class="btn btn-amber btn-sm">PREVIEW ↗</button>
+              <a href="${esc(c.pdf)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-sm">OPEN PDF →</a>
+            </div>
+          </div>
+        </article>`
+      )
+      .join("");
   }
 
-  /* Modals */
-  function openModal(id) {
-    const el = $(id);
-    if (!el) return;
-    el.classList.remove("hidden");
+  function renderAboutSkillsJourney() {
+    $("#skills-steps").innerHTML = (DATA.skills || [])
+      .map(
+        (g, idx) => `
+        <div class="step-item">
+          <div class="step-head">
+            <span class="step-num">${String(idx + 1).padStart(2, "0")}</span>
+            <h3 class="step-name">${esc(g.group)}</h3>
+          </div>
+          <ul class="step-items">
+            ${(g.items || []).map((it) => `<li><strong>${esc(it.name)}</strong><span>${esc(it.note)}</span></li>`).join("")}
+          </ul>
+        </div>`
+      )
+      .join("");
+
+    $("#journey-timeline").innerHTML = (DATA.journey || [])
+      .map(
+        (j) => `
+        <div class="journey-row">
+          <div>
+            <span class="journey-period">${esc(j.period)}</span>
+            <span class="journey-tag">${esc(j.tag)}</span>
+          </div>
+          <div>
+            <h3 class="journey-role">${esc(j.role)}</h3>
+            <div class="journey-org">${esc(j.org)}</div>
+            <p class="journey-summary">${esc(j.summary)}</p>
+          </div>
+        </div>`
+      )
+      .join("");
+  }
+
+  function renderNotes() {
+    $("#notes-list").innerHTML = (DATA.notes || [])
+      .map(
+        (n, idx) => `
+        <button type="button" data-open-note="${esc(n.id)}" class="note-row">
+          <span class="idx">(${String(idx + 1).padStart(2, "0")})</span>
+          <div>
+            <h3 class="note-row-title">${esc(n.title)}</h3>
+            <p class="note-row-excerpt">${esc(n.excerpt)}</p>
+          </div>
+          <span class="note-row-meta">${esc(n.tag)} · ${esc(n.readTime)} →</span>
+        </button>`
+      )
+      .join("");
+  }
+
+  function renderResume() {
+    const p = DATA.profile;
+    const certs = DATA.certificates || [];
+    $("#print-resume-area").innerHTML = `
+      <div class="rs-head">
+        <div>
+          <h2>${esc(p.name)}</h2>
+          <div>${esc(p.degree)} · ${esc(p.college)} (${esc(p.graduation)})</div>
+        </div>
+        <div style="text-align:right;font-family:var(--font-mono);font-size:11.5px;">
+          <div>${esc(p.email)}</div>
+          <div>github.com/${esc(p.githubHandle)}</div>
+          <div>${esc(p.location)}</div>
+        </div>
+      </div>
+
+      <section class="rs-sec">
+        <h3>Summary</h3>
+        <p style="margin:0">${esc(p.bio)}</p>
+      </section>
+
+      <section class="rs-sec">
+        <h3>Projects</h3>
+        ${(DATA.projects || []).map((pr) => `
+          <div class="rs-item">
+            <div class="rs-row"><span>${esc(pr.title)} (${esc(pr.stack.slice(0, 4).join(", "))})</span><span>${esc(pr.heroMetric)}</span></div>
+            <p style="margin:2px 0 0">${esc(pr.summary)}</p>
+          </div>`).join("")}
+      </section>
+
+      <section class="rs-sec">
+        <h3>Certificates (Forage Job Simulations)</h3>
+        ${certs.map((c) => `
+          <div class="rs-item">
+            <div class="rs-row"><span>${esc(c.issuer)} — ${esc(c.title)}</span><span>${esc(c.date)}</span></div>
+            <p style="margin:2px 0 0">${esc(c.description)}</p>
+          </div>`).join("")}
+      </section>
+
+      <section class="rs-sec">
+        <h3>Technical Skills</h3>
+        <p style="margin:0">${(DATA.skills || []).map((g) => `<strong>${esc(g.group)}:</strong> ${g.items.map((i) => esc(i.name)).join(", ")}`).join(" · ")}</p>
+      </section>
+    `;
+  }
+
+  /* ---------------------------------------------------------------------
+   * Modals & Slide-Over Drawer
+   * --------------------------------------------------------------------- */
+  function openProjectModal(id) {
+    const p = (DATA.projects || []).find((x) => x.id === id);
+    if (!p) return;
+    $("#pm-kicker").textContent = `(${p.number}) ${p.category.toUpperCase()} · ${p.year} · ${p.status}`;
+    $("#pm-title").textContent = p.title;
+
+    const gallery = p.gallery || [{ src: p.coverImage, caption: p.coverAlt }];
+    const tbl = p.resultsTable;
+
+    $("#pm-body").innerHTML = `
+      <div class="pm-metrics">
+        <div class="pm-stat"><div class="pm-stat-val">${esc(p.heroMetric)}</div><div class="pm-stat-lbl">${esc(p.heroMetricLabel)}</div></div>
+        ${(p.secondaryMetrics || []).slice(0, 3).map((m) => `<div class="pm-stat"><div class="pm-stat-val">${esc(m.value)}</div><div class="pm-stat-lbl">${esc(m.label)}</div></div>`).join("")}
+      </div>
+
+      <div class="pm-gallery">
+        <div class="pm-gallery-main"><img id="pm-active-img" src="${esc(gallery[0].src)}" alt="${esc(gallery[0].caption)}" /></div>
+        <div id="pm-active-cap" class="pm-gallery-cap">${esc(gallery[0].caption)}</div>
+        ${gallery.length > 1 ? `<div class="pm-thumbs">${gallery.map((g, idx) => `<button type="button" class="pm-thumb ${idx === 0 ? "active" : ""}" data-gidx="${idx}"><img src="${esc(g.src)}" alt="" /></button>`).join("")}</div>` : ""}
+      </div>
+
+      ${tbl ? `
+        <div class="pm-table-wrap">
+          <p class="mono-label tb-dim" style="margin:0 0 8px">${esc(tbl.caption)}</p>
+          <table class="pm-table">
+            <thead><tr>${tbl.columns.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead>
+            <tbody>${tbl.rows.map((r, ri) => `<tr class="${ri === tbl.highlightRow ? "hl" : ""}">${r.map((cell) => `<td>${esc(cell)}</td>`).join("")}</tr>`).join("")}</tbody>
+          </table>
+        </div>` : ""}
+
+      <div class="pm-pipeline">
+        ${(p.pipeline || []).map((s) => `<div class="pm-pipe-step"><strong>${esc(s.step)}</strong><span>${esc(s.desc)}</span></div>`).join("")}
+      </div>
+
+      <div class="pm-text-grid">
+        <div class="pm-text-block"><h4>Problem</h4><p>${esc(p.problem)}</p></div>
+        <div class="pm-text-block"><h4>Dataset</h4><p>${esc(p.dataset)}</p></div>
+        <div class="pm-text-block"><h4>Approach</h4><p>${esc(p.approach)}</p></div>
+        <div class="pm-text-block"><h4>Key Finding</h4><p>${esc(p.finding)}</p></div>
+      </div>
+
+      <div class="pm-code-box">
+        <div class="pm-code-head">
+          <span>${esc(p.filename || "code.py")}</span>
+          <button type="button" id="pm-copy-code" class="btn btn-outline-light btn-sm">COPY</button>
+        </div>
+        <pre id="pm-code-pre">${esc(p.code)}</pre>
+      </div>
+
+      <div class="pm-links">
+        ${p.links?.github ? `<a href="${esc(p.links.github)}" target="_blank" rel="noopener noreferrer" class="btn btn-amber btn-sm">GITHUB REPO ↗</a>` : ""}
+        ${p.links?.notebook ? `<a href="${esc(p.links.notebook)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-sm">NOTEBOOK ↗</a>` : ""}
+        ${p.links?.demo ? `<a href="${esc(p.links.demo)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-sm">LIVE DEMO ↗</a>` : ""}
+        ${p.links?.app ? `<a href="${esc(p.links.app)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-sm">STREAMLIT APP ↗</a>` : ""}
+      </div>
+    `;
+
+    $$("[data-gidx]", $("#pm-body")).forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const g = gallery[Number(btn.dataset.gidx)];
+        $("#pm-active-img").src = g.src;
+        $("#pm-active-img").alt = g.caption;
+        $("#pm-active-cap").textContent = g.caption;
+        $$(".pm-thumb", $("#pm-body")).forEach((t) => t.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+
+    $("#pm-copy-code")?.addEventListener("click", () => copyText(p.code, "Code copied"));
+
+    $("#project-modal").classList.remove("hidden");
     document.body.style.overflow = "hidden";
   }
 
-  function closeModal(id) {
-    const el = $(id);
-    if (!el) return;
-    el.classList.add("hidden");
+  function openCertModal(id) {
+    const c = (DATA.certificates || []).find((x) => x.id === id);
+    if (!c) return;
+    $("#cm-kicker").textContent = `(${c.number}) ${c.issuer.toUpperCase()} · ISSUED BY ${c.platform.toUpperCase()}`;
+    $("#cm-title").textContent = c.title;
+    $("#cm-img").src = c.preview;
+    $("#cm-img").alt = `${c.issuer} ${c.title} Certificate`;
+    $("#cm-desc").textContent = c.description;
+    $("#cm-meta").innerHTML = `
+      <span>DATE: ${esc(c.date)}</span>
+      <span>ENROLMENT CODE: ${esc(c.enrollmentCode)}</span>
+      <span>USER CODE: ${esc(c.userCode)}</span>
+    `;
+    $("#cm-pdf-link").href = c.pdf;
+    $("#cert-modal").classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+  }
+
+  function openNoteModal(id) {
+    const n = (DATA.notes || []).find((x) => x.id === id);
+    if (!n) return;
+    $("#nm-kicker").textContent = `${n.tag.toUpperCase()} · ${n.date} · ${n.readTime}`;
+    $("#nm-title").textContent = n.title;
+    $("#nm-body").innerHTML = `
+      ${(n.body || []).map((para) => `<p class="nm-para">${esc(para)}</p>`).join("")}
+      ${n.formula ? `<div class="nm-formula">${esc(n.formula)}</div>` : ""}
+      ${n.code ? `<div class="pm-code-box"><div class="pm-code-head"><span>SNIPPET.PY</span></div><pre>${esc(n.code)}</pre></div>` : ""}
+    `;
+    $("#note-modal").classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+  }
+
+  function openResume() {
+    renderResume();
+    $("#resume-modal").classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+  }
+
+  function openBrief() {
+    $("#brief-drawer").classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeAll() {
+    ["#project-modal", "#cert-modal", "#note-modal", "#resume-modal", "#brief-drawer"].forEach((s) =>
+      $(s)?.classList.add("hidden")
+    );
     document.body.style.overflow = "";
   }
 
-  function openProjectModal(projectId) {
-    const p = state.data.projects.find((x) => x.id === projectId);
-    if (!p) return;
+  /* ---------------------------------------------------------------------
+   * Event Wiring
+   * --------------------------------------------------------------------- */
+  function wireEvents() {
+    // Mobile nav toggle
+    const mobileBtn = $("#mobile-menu-btn");
+    const mobileNav = $("#mobile-nav");
+    mobileBtn.addEventListener("click", () => {
+      const open = mobileNav.classList.toggle("open");
+      mobileBtn.setAttribute("aria-expanded", String(open));
+      $("#mobile-menu-label").textContent = open ? "CLOSE ×" : "MENU ↓";
+    });
+    $$(".mobile-nav-link").forEach((el) =>
+      el.addEventListener("click", () => {
+        mobileNav.classList.remove("open");
+        mobileBtn.setAttribute("aria-expanded", "false");
+        $("#mobile-menu-label").textContent = "MENU ↓";
+      })
+    );
 
-    $("#pm-kicker").textContent = `${p.number} · ${p.category} · ${p.year}`;
-    $("#pm-title").textContent = p.title;
-
-    const firstImg = p.gallery[0];
-    const thumbBtns = p.gallery.length > 1
-      ? `<div class="gallery-thumbs">
-          ${p.gallery
-            .map(
-              (g, i) => `
-            <button type="button" class="gallery-thumb ${i === 0 ? "active" : ""}" data-gallery-idx="${i}">
-              Chart ${i + 1}
-            </button>`
-            )
-            .join("")}
-        </div>`
-      : "";
-
-    const body = $("#pm-body");
-    body.innerHTML = `
-      <div class="gallery-stage">
-        <img id="pm-gallery-img" src="${esc(firstImg.src)}" alt="${esc(firstImg.caption)}" />
-        <p id="pm-gallery-cap" class="gallery-caption">${esc(firstImg.caption)}</p>
-        ${thumbBtns}
-      </div>
-
-      <div class="pipeline-grid">
-        ${p.pipeline
-          .map(
-            (s) => `
-          <div class="pipeline-step">
-            <div class="pipeline-step-num">${esc(s.step)}</div>
-            <div class="pipeline-step-desc">${esc(s.desc)}</div>
-          </div>`
-          )
-          .join("")}
-      </div>
-
-      <div>
-        <div class="section-kicker" style="margin-bottom:8px;">${esc(p.resultsTable.caption)}</div>
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>${p.resultsTable.columns.map((c) => `<th>${esc(c)}</th>`).join("")}</tr>
-            </thead>
-            <tbody>
-              ${p.resultsTable.rows
-                .map(
-                  (row, rIdx) => `
-                <tr class="${rIdx === p.resultsTable.highlightRow ? "highlight" : ""}">
-                  ${row.map((cell) => `<td>${esc(cell)}</td>`).join("")}
-                </tr>`
-                )
-                .join("")}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="case-prose-grid">
-        <div class="case-prose">
-          <h4>Problem</h4>
-          <p>${esc(p.problem)}</p>
-        </div>
-        <div class="case-prose">
-          <h4>Approach</h4>
-          <p>${esc(p.approach)}</p>
-        </div>
-        <div class="case-prose">
-          <h4>Dataset &amp; Source</h4>
-          <p>${esc(p.dataset)}<br /><span style="font-size:12.5px; color:var(--ink-subtle);">${esc(p.citation)}</span></p>
-        </div>
-        <div class="case-prose">
-          <h4>Key Finding &amp; Trade-off</h4>
-          <p>${esc(p.finding)}</p>
-        </div>
-      </div>
-
-      <div class="code-card">
-        <div class="code-bar">
-          <span>${esc(p.filename)}</span>
-          <button type="button" id="pm-copy-code" class="code-copy-btn">Copy snippet</button>
-        </div>
-        <pre><code>${esc(p.code)}</code></pre>
-      </div>
-    `;
-
-    $$(".gallery-thumb", body).forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const idx = Number(btn.dataset.galleryIdx);
-        const item = p.gallery[idx];
-        $("#pm-gallery-img").src = item.src;
-        $("#pm-gallery-img").alt = item.caption;
-        $("#pm-gallery-cap").textContent = item.caption;
-        $$(".gallery-thumb", body).forEach((b) => b.classList.toggle("active", b === btn));
-      });
+    // Filter projects
+    $("#project-filters").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-cat]");
+      if (!btn) return;
+      activeCategory = btn.dataset.cat;
+      renderProjectFilters();
+      renderProjects();
     });
 
-    $("#pm-copy-code").addEventListener("click", () => copyText(p.code, "Code snippet copied"));
+    // Global delegated clicks
+    document.addEventListener("click", (e) => {
+      const pBtn = e.target.closest("[data-open-project]");
+      if (pBtn) openProjectModal(pBtn.dataset.openProject);
 
-    const footer = $("#pm-footer");
-    footer.innerHTML = `
-      <span style="font-family:var(--font-mono); font-size:12px; color:var(--ink-muted);">Krish-W4U/${esc(p.repoName)}</span>
-      <div style="display:flex; flex-wrap:wrap; gap:10px;">
-        ${p.links.notebook ? `<a href="${esc(p.links.notebook)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Open Notebook ↗</a>` : ""}
-        ${p.links.demo ? `<a href="${esc(p.links.demo)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Live Showcase ↗</a>` : ""}
-        <a href="${esc(p.links.github)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">View GitHub Repo ↗</a>
-      </div>
-    `;
+      const cBtn = e.target.closest("[data-open-cert]");
+      if (cBtn) openCertModal(cBtn.dataset.openCert);
 
-    openModal("#project-modal");
-  }
-
-  function openNoteModal(noteId) {
-    const n = state.data.notes.find((x) => x.id === noteId);
-    if (!n) return;
-
-    $("#nm-kicker").textContent = `${n.tag} · ${n.date} · ${n.readTime}`;
-    $("#nm-title").textContent = n.title;
-
-    const body = $("#nm-body");
-    body.innerHTML = `
-      <div style="display:flex; flex-direction:column; gap:14px; font-size:15px; color:var(--ink-secondary); line-height:1.72;">
-        ${n.body.map((para) => `<p style="margin:0;">${esc(para)}</p>`).join("")}
-      </div>
-      <div class="formula-box">${esc(n.formula)}</div>
-      <div class="code-card">
-        <div class="code-bar">
-          <span>example.py</span>
-          <button type="button" id="nm-copy-code" class="code-copy-btn">Copy code</button>
-        </div>
-        <pre><code>${esc(n.code)}</code></pre>
-      </div>
-    `;
-
-    $("#nm-copy-code").addEventListener("click", () => copyText(n.code, "Code copied"));
-    openModal("#note-modal");
-  }
-
-  function initModals() {
-    $("#pm-close")?.addEventListener("click", () => closeModal("#project-modal"));
-    $("#nm-close")?.addEventListener("click", () => closeModal("#note-modal"));
-    $("#rm-close")?.addEventListener("click", () => closeModal("#resume-modal"));
-    $("#open-resume-btn")?.addEventListener("click", () => openModal("#resume-modal"));
-    $("#print-resume-btn")?.addEventListener("click", () => window.print());
-
-    ["#project-modal", "#note-modal", "#resume-modal"].forEach((id) => {
-      const el = $(id);
-      if (!el) return;
-      el.addEventListener("click", (e) => {
-        if (e.target === el) closeModal(id);
-      });
+      const nBtn = e.target.closest("[data-open-note]");
+      if (nBtn) openNoteModal(nBtn.dataset.openNote);
     });
 
+    // Lab tabs
+    $("#lab-tab-ev").addEventListener("click", () => {
+      $("#lab-tab-ev").classList.add("active");
+      $("#lab-tab-churn").classList.remove("active");
+      $("#lab-panel-ev").classList.remove("hidden");
+      $("#lab-panel-churn").classList.add("hidden");
+    });
+    $("#lab-tab-churn").addEventListener("click", () => {
+      $("#lab-tab-churn").classList.add("active");
+      $("#lab-tab-ev").classList.remove("active");
+      $("#lab-panel-churn").classList.remove("hidden");
+      $("#lab-panel-ev").classList.add("hidden");
+      renderChurnLab();
+    });
+
+    // Lab controls
+    $("#ev-metric-chips").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-ev-metric]");
+      if (!btn) return;
+      evMetric = btn.dataset.evMetric;
+      $$("#ev-metric-chips .chip-dark").forEach((c) => c.classList.toggle("active", c === btn));
+      renderEvLab();
+    });
+    $("#churn-contract-chips").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-contract]");
+      if (!btn) return;
+      churnContract = btn.dataset.contract;
+      $$("#churn-contract-chips .chip-dark").forEach((c) => c.classList.toggle("active", c === btn));
+      renderChurnLab();
+    });
+    $("#churn-internet-chips").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-internet]");
+      if (!btn) return;
+      churnInternet = btn.dataset.internet;
+      $$("#churn-internet-chips .chip-dark").forEach((c) => c.classList.toggle("active", c === btn));
+      renderChurnLab();
+    });
+    $("#churn-tenure").addEventListener("input", renderChurnLab);
+    $("#churn-charges").addEventListener("input", renderChurnLab);
+
+    // Copy email
+    $("#copy-email-hero").addEventListener("click", () => copyText(DATA.profile.email, "Email copied"));
+    $("#copy-email-footer").addEventListener("click", () => copyText(DATA.profile.email, "Email copied"));
+
+    // Modals & Drawer triggers
+    ["#open-brief-top", "#open-brief-cta", "#mobile-brief-btn"].forEach((s) => $(s)?.addEventListener("click", openBrief));
+    ["#open-resume-top", "#open-resume-cta", "#footer-resume-btn", "#mobile-resume-btn"].forEach((s) => $(s)?.addEventListener("click", openResume));
+    ["#pm-close", "#cm-close", "#nm-close", "#rm-close", "#brief-close"].forEach((s) => $(s)?.addEventListener("click", closeAll));
+    $("#print-resume-btn").addEventListener("click", () => window.print());
+
+    ["#project-modal", "#cert-modal", "#note-modal", "#resume-modal", "#brief-drawer"].forEach((s) => {
+      $(s).addEventListener("click", (e) => {
+        if (e.target === $(s)) closeAll();
+      });
+    });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        closeModal("#project-modal");
-        closeModal("#note-modal");
-        closeModal("#resume-modal");
-      }
+      if (e.key === "Escape") closeAll();
     });
-  }
 
-  /* Contact & Copy Email */
-  function initContact() {
-    const email = state.data.profile.email || "karmurwar06@gmail.com";
-    $("#copy-email-hero")?.addEventListener("click", () => copyText(email, `Copied ${email}`));
-    $("#copy-email-contact")?.addEventListener("click", () => copyText(email, `Copied ${email}`));
+    // Brief drawer chips + form
+    $("#bf-topics").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-topic]");
+      if (!btn) return;
+      briefTopic = btn.dataset.topic;
+      $$("#bf-topics .brief-chip").forEach((c) => c.classList.toggle("active", c === btn));
+    });
 
-    $("#contact-form")?.addEventListener("submit", (e) => {
+    const buildDraft = () => {
+      const n = $("#bf-name").value.trim();
+      const em = $("#bf-email").value.trim();
+      const msg = $("#bf-message").value.trim();
+      const err = $("#bf-error");
+      if (!n || !em || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em) || msg.length < 8) {
+        err.textContent = "Please fill in your name, a valid email, and a short message.";
+        err.classList.remove("hidden");
+        return null;
+      }
+      err.classList.add("hidden");
+      return {
+        subject: `[${briefTopic}] Hello Krish — from ${n}`,
+        body: `Hi Krish,\n\n${msg}\n\nBest,\n${n}\n${em}`
+      };
+    };
+
+    $("#bf-copy-btn").addEventListener("click", () => {
+      const d = buildDraft();
+      if (d) copyText(`To: ${DATA.profile.email}\nSubject: ${d.subject}\n\n${d.body}`, "Draft copied");
+    });
+
+    $("#brief-form").addEventListener("submit", (e) => {
       e.preventDefault();
-      const name = $("#msg-name").value.trim();
-      const sender = $("#msg-email").value.trim();
-      const message = $("#msg-body").value.trim();
-      const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
-      const body = encodeURIComponent(`${message}\n\n— ${name}\n${sender}`);
-      window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
-      showToast("Opening email draft…");
+      const d = buildDraft();
+      if (!d) return;
+      const mailto = `mailto:${encodeURIComponent(DATA.profile.email)}?subject=${encodeURIComponent(d.subject)}&body=${encodeURIComponent(d.body)}`;
+      window.open(mailto, "_blank");
+      showToast("Opening email composer");
     });
   }
 
-  /* Bootstrap */
-  async function boot() {
-    initTheme();
-    initMobileNav();
-    initModals();
-    initLab();
-
+  async function init() {
     try {
-      const res = await fetch("./data/portfolio.json", { cache: "no-store" });
-      if (res.ok) {
-        state.data = await res.json();
-      }
+      const res = await fetch("./data/portfolio.json?v=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      DATA = await res.json();
     } catch (err) {
-      console.warn("Could not load portfolio.json:", err);
+      $("#main-content").innerHTML = `<div class="wrap" style="padding:140px 24px"><h1 style="font-size:2rem">Open with Live Server</h1><p class="mono tb-dim">Could not load <code>data/portfolio.json</code> (${esc(err.message)}). Run via VS Code Live Server or GitHub Pages.</p></div>`;
+      return;
     }
 
-    renderStats();
-    renderFilters();
+    renderHero();
+    renderProjectFilters();
     renderProjects();
-    renderRepos();
-    renderSkills();
-    renderJourney();
+    renderEvLab();
+    renderChurnLab();
+    renderCertificates();
+    renderAboutSkillsJourney();
     renderNotes();
-    renderResume();
-    initContact();
-    initScrollSpy();
+    wireEvents();
+    attachScramble();
+    initHeroWave();
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", boot);
-  } else {
-    boot();
-  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
 })();

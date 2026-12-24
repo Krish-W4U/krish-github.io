@@ -3,271 +3,246 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>krishbuild — Krish Armurwar | Data Science Portfolio</title>
-  <meta name="description" content="krishbuild is the Data Science portfolio of Krish Armurwar (MIT ACSC), featuring verified GitHub machine learning projects: UrbanEV demand forecasting, IBM Telco customer churn prediction, and Mule Hunter AML detection." />
-  <meta property="og:title" content="krishbuild — Krish Armurwar | Data Science Portfolio" />
-  <meta property="og:description" content="Verified machine learning & data science projects from GitHub: time-series forecasting, classification pipelines, and interactive ML demos." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://krishbuild.vercel.app" />
-  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <meta name="description" content="Krish Armurwar — Data Science student portfolio featuring verified machine learning projects, Forage certificates (Tata, Deloitte, AWS), interactive benchmarks, and reproducible code." />
+  <title>Krish Armurwar · Data Science &amp; ML</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem("krishbuild_theme");
-        if (saved === "dark") {
-          document.documentElement.setAttribute("data-theme", "dark");
-        }
-      } catch (e) {}
-    })();
-  </script>
 </head>
 <body>
-  <a href="#main-content" class="sr-only skip-link">Skip to main content</a>
+  <a href="#main-content" class="skip-link">Skip to content</a>
 
-  <!-- Header -->
-  <header class="site-header" id="site-header">
-    <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="krishbuild home">
-        <span class="brand-mark" aria-hidden="true">kb</span>
-        <span class="brand-text">krishbuild</span>
-      </a>
+  <!-- Subtle film grain overlay (konrad.design texture) -->
+  <div class="grain" aria-hidden="true"></div>
 
-      <nav class="nav-primary" aria-label="Primary navigation">
-        <a href="#projects" class="nav-link">Projects</a>
-        <a href="#lab" class="nav-link">ML Lab</a>
-        <a href="#skills" class="nav-link">Skills</a>
-        <a href="#journey" class="nav-link">Journey</a>
-        <a href="#notes" class="nav-link">Notes</a>
-        <a href="#contact" class="nav-link">Contact</a>
-      </nav>
-
-      <div class="header-actions">
-        <button id="theme-toggle-btn" class="btn-icon" type="button" aria-label="Toggle color theme" title="Toggle light or dark theme">
-          <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
-          <svg id="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
-        </button>
-
-        <a href="https://github.com/Krish-W4U" target="_blank" rel="noopener noreferrer" class="btn-icon" aria-label="GitHub profile" title="GitHub: Krish-W4U">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-        </a>
-
-        <button id="open-resume-btn" class="btn btn-primary btn-sm" type="button">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
-          <span class="resume-btn-label">Resume</span>
-        </button>
-
-        <button id="mobile-menu-btn" class="btn-icon mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
+  <!-- Sticky 4-column editorial top bar -->
+  <header class="tb" id="site-header">
+    <div class="tb-inner">
+      <div class="tb-col tb-brand">
+        <a href="#top" class="tb-strong">KRISH ARMURWAR</a>
+        <span class="tb-dim">DATA SCIENCE STUDENT</span>
       </div>
+
+      <div class="tb-col tb-nav-col">
+        <div class="tb-tagline">
+          <span>MIT ARTS, COMMERCE &amp; SCIENCE COLLEGE</span>
+          <span class="tb-dim">REAL DATASETS. HONEST MODELS.</span>
+        </div>
+        <nav class="tb-links" aria-label="Primary navigation">
+          <a href="#projects" class="tb-link">Work</a>
+          <a href="#lab" class="tb-link">Lab</a>
+          <a href="#certificates" class="tb-link">Certificates</a>
+          <a href="#about" class="tb-link">About</a>
+          <a href="#notes" class="tb-link">Notes</a>
+          <a href="#contact" class="tb-link">Contact</a>
+        </nav>
+      </div>
+
+      <div class="tb-col tb-meta">
+        <span>3 VERIFIED REPOS</span>
+        <span class="tb-dim">EV · CHURN · AML GRAPHS</span>
+      </div>
+
+      <div class="tb-col tb-cta">
+        <button id="open-brief-top" class="tb-amber-link scramble" type="button" data-text="GET IN TOUCH →">GET IN TOUCH →</button>
+        <button id="open-resume-top" class="tb-dim-btn" type="button">RESUME ↗</button>
+      </div>
+
+      <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false">
+        <span id="mobile-menu-label">MENU ↓</span>
+      </button>
     </div>
 
     <div id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation">
-      <div class="mobile-nav-grid">
-        <a href="#projects" class="mobile-nav-link">Projects</a>
-        <a href="#lab" class="mobile-nav-link">ML Lab</a>
-        <a href="#skills" class="mobile-nav-link">Skills</a>
-        <a href="#journey" class="mobile-nav-link">Journey</a>
-        <a href="#notes" class="mobile-nav-link">Notes</a>
-        <a href="#contact" class="mobile-nav-link">Contact</a>
-      </div>
+      <a href="#projects" class="mobile-nav-link"><span>(02)</span> Work <span>→</span></a>
+      <a href="#lab" class="mobile-nav-link"><span>(03)</span> Live Lab <span>→</span></a>
+      <a href="#certificates" class="mobile-nav-link"><span>(04)</span> Certificates <span>→</span></a>
+      <a href="#about" class="mobile-nav-link"><span>(05)</span> About &amp; Skills <span>→</span></a>
+      <a href="#notes" class="mobile-nav-link"><span>(06)</span> Field Notes <span>→</span></a>
+      <button id="mobile-resume-btn" class="mobile-nav-link mobile-nav-btn" type="button"><span>—</span> Resume Preview <span>↗</span></button>
+      <button id="mobile-brief-btn" class="mobile-nav-link mobile-nav-btn mobile-nav-amber" type="button"><span>(07)</span> Get in Touch <span>→</span></button>
     </div>
   </header>
 
   <main id="main-content">
-    <!-- Hero Section -->
+    <!-- (01) HERO — #0c0c0b full viewport with scroll-reactive data wave -->
     <section id="top" class="hero">
-      <div class="container hero-grid">
-        <div>
-          <p id="hero-eyebrow" class="hero-eyebrow">Krish Armurwar · Data Science Student · MIT ACSC</p>
-          <h1 class="hero-title">
-            Turning real datasets into <em>honest models</em> and working tools.
-          </h1>
-          <p id="hero-bio" class="hero-bio">
-            Undergraduate data science student building reproducible machine learning pipelines across time-series forecasting, customer retention modeling, and financial fraud detection. Every project on this site links straight to verified code, notebooks, and real evaluation splits on GitHub.
-          </p>
+      <canvas id="hero-wave-canvas" class="hero-canvas" aria-hidden="true"></canvas>
 
-          <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">
-              Explore Projects
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-            </a>
-            <a href="#lab" class="btn btn-secondary">Try Interactive Lab</a>
-            <button id="copy-email-hero" class="btn btn-ghost" type="button">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
-              Copy Email
-            </button>
+      <div class="hero-inner">
+        <div class="hero-upper">
+          <div class="hero-index">
+            <span class="idx">(01)</span>
+            <span class="mono-label">DATA SCIENCE + ML</span>
           </div>
 
-          <div class="hero-meta-row">
-            <span class="hero-meta-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              <span id="hero-location">India · Open to internships</span>
-            </span>
-            <span class="hero-meta-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
-              <a href="https://github.com/Krish-W4U" target="_blank" rel="noopener noreferrer">github.com/Krish-W4U</a>
-            </span>
+          <div class="hero-intro">
+            <p id="hero-headline" class="hero-lede">Turning real datasets into honest models and working tools.</p>
+            <p class="hero-sub mono">
+              B.Tech Data Science student at MIT ACSC. Every project below links straight to verified code, notebooks, and real evaluation splits. Scroll down to explore :)
+            </p>
+            <div class="hero-actions">
+              <a href="#projects" class="btn btn-amber scramble" data-text="VIEW WORK →">VIEW WORK →</a>
+              <button id="copy-email-hero" class="btn btn-outline-light" type="button">COPY EMAIL</button>
+              <a id="hero-github-link" href="https://github.com/Krish-W4U" target="_blank" rel="noopener noreferrer" class="btn-text-mono">GITHUB ↗</a>
+            </div>
           </div>
         </div>
 
-        <aside class="hero-ledger" aria-label="Verified GitHub project summary">
-          <div class="ledger-head">
-            <h2 class="ledger-title">Verified Results Ledger</h2>
-            <span class="ledger-tag">Live GitHub</span>
-          </div>
-          <div id="hero-stats-grid" class="ledger-grid"></div>
-          <div class="ledger-foot">
-            <span>Public profile</span>
-            <a href="https://github.com/Krish-W4U" target="_blank" rel="noopener noreferrer" class="btn-text">
-              <code>@Krish-W4U</code> ↗
-            </a>
-          </div>
-        </aside>
+        <div class="hero-lower">
+          <h1 class="hero-wordmark" id="hero-wordmark">krishmakes</h1>
+          <div id="hero-ledger" class="hero-ledger" aria-label="Verified portfolio highlights"></div>
+        </div>
       </div>
     </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="section">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <p class="section-kicker">Selected GitHub Work</p>
-            <h2 class="section-title">Real projects, real charts, honest splits</h2>
-            <p class="section-lead">Every chart below is generated directly from my pushed repositories—click any project to inspect the full methodology, metrics table, gallery, and Python code.</p>
+    <!-- (02) SELECTED WORK — #1b1a18 konrad.design hairline row list -->
+    <section id="projects" class="band band-stage">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">
+            <span class="idx">(02)</span>
+            <span class="mono-label">SELECTED WORK</span>
           </div>
-          <div id="project-filters" class="filter-bar" role="tablist" aria-label="Filter projects by domain"></div>
+          <h2 class="display-xl">Real models.<br />Verified code.</h2>
         </div>
 
-        <div id="projects-list" class="projects-list"></div>
+        <div class="work-toolbar">
+          <div id="project-filters" class="filter-strip" role="tablist" aria-label="Filter projects"></div>
+          <span class="mono-label tb-dim">CLICK ANY ROW FOR CASE STUDY</span>
+        </div>
 
-        <!-- Complete GitHub Repository Index -->
+        <div id="projects-list" class="work-list"></div>
+
+        <!-- Compact GitHub Repos Directory -->
         <div class="repos-block">
-          <div class="repos-heading">
-            <h3>All Public Repositories (github.com/Krish-W4U)</h3>
-            <a href="https://github.com/Krish-W4U?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn-text">View on GitHub ↗</a>
+          <div class="sub-head">
+            <span class="mono-label"><span class="idx">FIG. 02</span> · PUBLIC REPOSITORIES</span>
+            <a href="https://github.com/Krish-W4U?tab=repositories" target="_blank" rel="noopener noreferrer" class="mono-label link-amber">GITHUB.COM/KRISH-W4U ↗</a>
           </div>
           <div id="repos-table" class="repos-table"></div>
         </div>
       </div>
     </section>
 
-    <!-- Interactive ML Lab -->
-    <section id="lab" class="section">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <p class="section-kicker">Interactive Walkthrough</p>
-            <h2 class="section-title">Hands-on ML Lab</h2>
-            <p class="section-lead">Explore key takeaways directly from the UrbanEV and IBM Telco benchmarks—compare forecasting error reductions or test how contract type and tenure shape churn risk.</p>
+    <!-- (03) LIVE ML LAB — Full-bleed HIGH-CONTRAST LIGHT CREAM #edece7 section -->
+    <section id="lab" class="band band-paper">
+      <div class="wrap">
+        <div class="section-head section-head-light">
+          <div class="section-kicker">
+            <span class="idx-dark">(03)</span>
+            <span class="mono-label ink-dim">INTERACTIVE BENCHMARKS</span>
           </div>
+          <h2 class="display-xl ink">Don't just read.<br />Test the models.</h2>
+          <p class="lab-desc mono ink-dim">
+            Both simulators below run on the real numbers reported in my GitHub repositories—zero mock curves.
+          </p>
         </div>
 
         <div class="lab-shell">
-          <div class="lab-tabs" role="tablist" aria-label="ML Lab experiments">
-            <button id="lab-tab-ev" class="lab-tab active" type="button" role="tab" aria-selected="true" aria-controls="lab-panel-ev">UrbanEV Forecast Benchmark</button>
-            <button id="lab-tab-churn" class="lab-tab" type="button" role="tab" aria-selected="false" aria-controls="lab-panel-churn">Telco Churn Risk Explorer</button>
+          <div class="lab-tabs" role="tablist" aria-label="Interactive ML benchmarks">
+            <button id="lab-tab-ev" class="lab-tab active" type="button" role="tab" aria-selected="true" aria-controls="lab-panel-ev">01 · URBANEV FORECAST</button>
+            <button id="lab-tab-churn" class="lab-tab" type="button" role="tab" aria-selected="false" aria-controls="lab-panel-churn">02 · TELCO CHURN RISK</button>
           </div>
 
-          <!-- EV Benchmark Panel -->
+          <!-- Panel 1: UrbanEV -->
           <div id="lab-panel-ev" class="lab-panel" role="tabpanel" aria-labelledby="lab-tab-ev">
             <div class="lab-grid">
-              <div>
-                <div class="control-group">
-                  <div class="control-label-row">
-                    <span class="control-label">Select Evaluation Metric</span>
-                    <span id="ev-metric-active-lbl" class="control-value">MAPE (%)</span>
+              <div class="lab-controls">
+                <div class="control-block">
+                  <div class="control-top">
+                    <span class="mono-label ink">METRIC TO COMPARE</span>
+                    <span id="ev-metric-active-lbl" class="mono-label ink-dim">MAPE (%)</span>
                   </div>
-                  <div class="segmented" style="grid-template-columns: repeat(4, 1fr);">
-                    <button type="button" class="seg-btn active" data-ev-metric="mape">MAPE</button>
-                    <button type="button" class="seg-btn" data-ev-metric="wape">WAPE</button>
-                    <button type="button" class="seg-btn" data-ev-metric="mae">MAE</button>
-                    <button type="button" class="seg-btn" data-ev-metric="rmse">RMSE</button>
+                  <div class="chip-row" id="ev-metric-chips">
+                    <button type="button" class="chip-dark active" data-ev-metric="mape">MAPE (%)</button>
+                    <button type="button" class="chip-dark" data-ev-metric="wape">WAPE (%)</button>
+                    <button type="button" class="chip-dark" data-ev-metric="mae">MAE (kWh)</button>
+                    <button type="button" class="chip-dark" data-ev-metric="rmse">RMSE (kWh)</button>
                   </div>
                 </div>
 
-                <div class="ev-summary-grid" id="ev-summary-grid"></div>
-                <p class="lab-disclaimer">
-                  Exact verified metrics loaded from <code>ev-demand-forecast/results.json</code> across <strong>672 unseen hourly timestamps</strong> (Feb 1–28, 2023) aggregated across 275 urban zones and 1,362 charging stations in Shenzhen (UrbanEV, CC0-1.0).
+                <div id="ev-summary-grid" class="lab-kv-grid"></div>
+
+                <p class="lab-footnote mono ink-dim">
+                  Chronological split: trained on Sep 2022–Jan 2023 (3,504 hrs), tested on unseen Feb 2023 (672 hrs). Lower bars are better.
                 </p>
               </div>
 
-              <div class="lab-readout">
-                <div class="readout-hero">
+              <div class="lab-output">
+                <div class="readout-head">
                   <div>
-                    <div id="ev-hero-delta" class="readout-num">−49.8%</div>
-                    <div style="font-size:13px; color:var(--ink-muted); margin-top:4px;">Error reduction (LightGBM vs Baseline)</div>
+                    <span class="mono-label ink-dim">ERROR DROP VS LAST-WEEK BASELINE</span>
+                    <div id="ev-hero-delta" class="readout-big ink">−49.8%</div>
                   </div>
-                  <span class="readout-badge low">Lower is better</span>
+                  <span class="badge-ink">LIGHTGBM WINS</span>
                 </div>
-                <div id="ev-bars" class="ev-bars"></div>
+                <div id="ev-bars" class="bar-chart"></div>
               </div>
             </div>
           </div>
 
-          <!-- Churn Risk Explorer Panel -->
+          <!-- Panel 2: Telco Churn -->
           <div id="lab-panel-churn" class="lab-panel hidden" role="tabpanel" aria-labelledby="lab-tab-churn">
             <div class="lab-grid">
-              <div>
-                <div class="control-group">
-                  <div class="control-label-row">
-                    <span class="control-label">Contract Type</span>
-                    <span id="churn-contract-rate" class="control-value">42.7% historical rate</span>
+              <div class="lab-controls">
+                <div class="control-block">
+                  <div class="control-top">
+                    <span class="mono-label ink">CONTRACT TYPE</span>
+                    <span id="churn-contract-rate" class="mono-label ink-dim">42.7% historical churn</span>
                   </div>
-                  <div class="segmented">
-                    <button type="button" class="seg-btn active" data-contract="mtm">Month-to-month</button>
-                    <button type="button" class="seg-btn" data-contract="1yr">One year</button>
-                    <button type="button" class="seg-btn" data-contract="2yr">Two year</button>
+                  <div class="chip-row" id="churn-contract-chips">
+                    <button type="button" class="chip-dark active" data-contract="Month-to-month">Month-to-month</button>
+                    <button type="button" class="chip-dark" data-contract="One year">One year</button>
+                    <button type="button" class="chip-dark" data-contract="Two year">Two year</button>
                   </div>
                 </div>
 
-                <div class="control-group">
-                  <div class="control-label-row">
-                    <label for="churn-tenure" class="control-label">Customer Tenure</label>
-                    <span id="churn-tenure-val" class="control-value">8 months</span>
+                <div class="control-block">
+                  <div class="control-top">
+                    <label for="churn-tenure" class="mono-label ink">TENURE</label>
+                    <span id="churn-tenure-val" class="mono-label ink-dim">8 months</span>
                   </div>
-                  <input id="churn-tenure" type="range" min="1" max="72" value="8" />
+                  <input id="churn-tenure" class="editorial-range" type="range" min="1" max="72" value="8" />
                 </div>
 
-                <div class="control-group">
-                  <div class="control-label-row">
-                    <label for="churn-charges" class="control-label">Monthly Charges (USD)</label>
-                    <span id="churn-charges-val" class="control-value">$85 / mo</span>
+                <div class="control-block">
+                  <div class="control-top">
+                    <label for="churn-charges" class="mono-label ink">MONTHLY BILL</label>
+                    <span id="churn-charges-val" class="mono-label ink-dim">$85 / mo</span>
                   </div>
-                  <input id="churn-charges" type="range" min="20" max="118" value="85" />
+                  <input id="churn-charges" class="editorial-range" type="range" min="20" max="118" value="85" />
                 </div>
 
-                <div class="control-group" style="margin-bottom:0;">
-                  <div class="control-label-row">
-                    <span class="control-label">Internet Service</span>
-                    <span id="churn-internet-val" class="control-value">Fiber optic</span>
+                <div class="control-block">
+                  <div class="control-top">
+                    <span class="mono-label ink">INTERNET SERVICE</span>
+                    <span id="churn-internet-val" class="mono-label ink-dim">Fiber optic</span>
                   </div>
-                  <div class="segmented">
-                    <button type="button" class="seg-btn active" data-internet="fiber">Fiber optic</button>
-                    <button type="button" class="seg-btn" data-internet="dsl">DSL</button>
-                    <button type="button" class="seg-btn" data-internet="none">No internet</button>
+                  <div class="chip-row" id="churn-internet-chips">
+                    <button type="button" class="chip-dark active" data-internet="Fiber optic">Fiber optic</button>
+                    <button type="button" class="chip-dark" data-internet="DSL">DSL</button>
+                    <button type="button" class="chip-dark" data-internet="No">None</button>
                   </div>
                 </div>
               </div>
 
-              <div class="lab-readout">
-                <div class="readout-hero">
+              <div class="lab-output">
+                <div class="readout-head">
                   <div>
-                    <div id="churn-score-num" class="readout-num">68%</div>
-                    <div style="font-size:13px; color:var(--ink-muted); margin-top:4px;">Illustrative churn risk estimate</div>
+                    <span class="mono-label ink-dim">ILLUSTRATIVE RISK ESTIMATE</span>
+                    <div id="churn-score-num" class="readout-big ink">68%</div>
                   </div>
-                  <span id="churn-risk-badge" class="readout-badge high">High Risk</span>
+                  <span id="churn-risk-badge" class="badge-risk high">HIGH RISK</span>
                 </div>
-                <div class="risk-meter" aria-hidden="true">
-                  <div id="churn-meter-fill" class="risk-meter-fill" style="width:68%; background:var(--danger);"></div>
+                <div class="meter-track">
+                  <div id="churn-meter-fill" class="meter-fill" style="width:68%;"></div>
                 </div>
-                <ul id="churn-factors-list" class="readout-factors"></ul>
-                <p class="lab-disclaimer">
-                  Educational simulator reflecting the documented IBM Telco contract churn rates (42.7% / 11.3% / 2.8%) and Logistic Regression directional drivers in <code>customer-churn-prediction</code>. For full LightGBM inference, run <code>streamlit run app.py</code> from the repo.
+                <ul id="churn-factors-list" class="factor-list mono"></ul>
+                <p class="lab-footnote mono ink-dim">
+                  Calibrated heuristic from IBM Telco EDA &amp; Logistic Regression drivers. Run <code>streamlit run app.py</code> inside <code>customer-churn-prediction</code> for live LightGBM inference.
                 </p>
               </div>
             </div>
@@ -276,180 +251,281 @@
       </div>
     </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="section">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <p class="section-kicker">Capabilities</p>
-            <h2 class="section-title">Technical stack &amp; foundations</h2>
-            <p class="section-lead">Tools and methods demonstrated directly across my coursework, notebooks, and shipped repositories.</p>
+    <!-- (04) CERTIFICATES — #1b1a18 Real Forage Certificates with previews & PDF links -->
+    <section id="certificates" class="band band-stage">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">
+            <span class="idx">(04)</span>
+            <span class="mono-label">CERTIFICATES</span>
           </div>
-        </div>
-        <div id="skills-grid" class="skills-grid"></div>
-      </div>
-    </section>
-
-    <!-- Journey / Education Section -->
-    <section id="journey" class="section">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <p class="section-kicker">Background</p>
-            <h2 class="section-title">Education &amp; project journey</h2>
-            <p class="section-lead">Focused on building strong statistical foundations and a transparent public body of data science work.</p>
-          </div>
-        </div>
-        <div id="journey-timeline" class="timeline"></div>
-      </div>
-    </section>
-
-    <!-- Notes / Writing Section -->
-    <section id="notes" class="section">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <p class="section-kicker">Technical Notes</p>
-            <h2 class="section-title">Lessons from building real models</h2>
-            <p class="section-lead">Short practical write-ups on evaluation metrics, preventing data leakage, and reproducible tabular pipelines.</p>
-          </div>
-        </div>
-        <div id="notes-grid" class="notes-grid"></div>
-      </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="section" style="border-bottom:none;">
-      <div class="container contact-grid">
-        <div>
-          <p class="section-kicker">Get in Touch</p>
-          <h2 class="section-title">Let’s talk data, projects, or internships.</h2>
-          <p class="section-lead">
-            I’m currently looking for Data Science, Analytics, and Machine Learning internship opportunities where I can learn from experienced teams and contribute clean, well-tested modeling work.
+          <h2 class="display-xl">Verified<br />credentials.</h2>
+          <p class="mono section-sub tb-dim">
+            Three completed hands-on job simulations via Forage — click any certificate to inspect it full-size or open the original PDF.
           </p>
-
-          <div class="contact-rows">
-            <div class="contact-row">
-              <span class="contact-row-label">Email</span>
-              <span class="contact-row-value">
-                <a id="contact-email-link" href="mailto:karmurwar06@gmail.com">karmurwar06@gmail.com</a>
-                <button id="copy-email-contact" class="btn btn-secondary btn-sm" type="button">Copy</button>
-              </span>
-            </div>
-            <div class="contact-row">
-              <span class="contact-row-label">GitHub</span>
-              <span class="contact-row-value">
-                <a href="https://github.com/Krish-W4U" target="_blank" rel="noopener noreferrer">github.com/Krish-W4U ↗</a>
-              </span>
-            </div>
-            <div class="contact-row">
-              <span class="contact-row-label">College</span>
-              <span class="contact-row-value">MIT ACSC, India</span>
-            </div>
-            <div class="contact-row">
-              <span class="contact-row-label">Portfolio URL</span>
-              <span class="contact-row-value" style="font-family:var(--font-mono); font-size:13px;">krishbuild.vercel.app</span>
-            </div>
-          </div>
         </div>
 
-        <form id="contact-form" class="contact-form">
-          <div class="field">
-            <label for="msg-name">Your name</label>
-            <input id="msg-name" type="text" placeholder="Jane Doe" required />
+        <div id="certs-grid" class="certs-grid"></div>
+      </div>
+    </section>
+
+    <!-- (05) ABOUT, SKILLS & JOURNEY — #1b1a18 konrad.design 3-col editorial layout -->
+    <section id="about" class="band band-stage band-bordered">
+      <div class="wrap">
+        <div class="about-top-meta">
+          <span class="mono-label"><span class="idx">(05)</span> ABOUT</span>
+          <span class="mono-label tb-dim">FIG. 05 · MIT ACSC, INDIA</span>
+        </div>
+
+        <h2 class="display-xl about-title">Hi, I'm<br />Krish.</h2>
+
+        <div class="about-grid">
+          <div class="about-bio">
+            <p id="about-bio-primary" class="about-lead"></p>
+            <p class="about-secondary">
+              I focus on honest evaluation splits, clean Python pipelines, and showing real results—including where models fall short. Right now I am open to Data Science and Machine Learning internships where I can contribute to production data work and learn from strong teams.
+            </p>
           </div>
-          <div class="field">
-            <label for="msg-email">Your email</label>
-            <input id="msg-email" type="email" placeholder="jane@company.com" required />
+
+          <aside class="about-aside mono">
+            <div class="aside-row">
+              <span class="aside-label">BASED</span>
+              <span id="about-location">India · Remote &amp; Relocation</span>
+            </div>
+            <div class="aside-row">
+              <span class="aside-label">EDUCATION</span>
+              <span>B.Tech Data Science &amp; Eng.<br />MIT ACSC · 2023–2027</span>
+            </div>
+            <div class="aside-row">
+              <span class="aside-label">CREDENTIALS</span>
+              <div class="aside-links">
+                <a href="#certificates">Tata · GenAI Analytics ↗</a>
+                <a href="#certificates">Deloitte · Data Analytics ↗</a>
+                <a href="#certificates">AWS · Solutions Arch. ↗</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Numbered Capabilities (konrad.design 01/02/03 style) -->
+        <div class="steps-block">
+          <span class="mono-label tb-dim steps-title">CORE CAPABILITIES</span>
+          <div id="skills-steps" class="steps-list"></div>
+        </div>
+
+        <!-- Journey Timeline -->
+        <div class="journey-block">
+          <span class="mono-label tb-dim steps-title">BACKGROUND &amp; TIMELINE</span>
+          <div id="journey-timeline" class="journey-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- (06) FIELD NOTES — #1b1a18 hairline editorial rows -->
+    <section id="notes" class="band band-stage band-bordered">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">
+            <span class="idx">(06)</span>
+            <span class="mono-label">FIELD NOTES</span>
           </div>
-          <div class="field">
-            <label for="msg-body">Message</label>
-            <textarea id="msg-body" placeholder="Hi Krish, I saw your UrbanEV / Telco Churn project on krishbuild..." required></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary">
-            Open Email Draft
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
-          </button>
-          <p style="margin:0; font-size:12px; color:var(--ink-subtle);">
-            Opens your default email client addressed to <code>karmurwar06@gmail.com</code> — no third-party form tracking.
-          </p>
-        </form>
+          <h2 class="display-xl">Lessons from<br />the data.</h2>
+        </div>
+
+        <div id="notes-list" class="notes-list"></div>
+      </div>
+    </section>
+
+    <!-- (07) CLOSING CONTACT CTA — #0c0c0b full viewport centered -->
+    <section id="contact" class="band band-ink closing-cta">
+      <div class="wrap closing-inner">
+        <span class="mono-label"><span class="idx">(07)</span> CONTACT</span>
+        <h2 class="display-xl closing-title">Next one<br />could be yours.</h2>
+        <p class="mono closing-sub tb-dim">
+          Hiring for a Data Science or ML internship, or want to collaborate on a real dataset? I read and reply to every message myself.
+        </p>
+        <div class="closing-actions">
+          <button id="open-brief-cta" class="btn btn-amber btn-lg scramble" type="button" data-text="START A CONVERSATION →">START A CONVERSATION →</button>
+          <button id="open-resume-cta" class="btn btn-outline-light btn-lg" type="button">PREVIEW RESUME ↗</button>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="site-footer" style="border-top:1px solid var(--border);">
-    <div class="container footer-inner">
-      <div>
-        <strong style="font-family:var(--font-mono); color:var(--ink);">krishbuild</strong> · Krish Armurwar © 2026
+  <!-- Minimal editorial footer -->
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-top">
+        <span class="mono-label tb-dim">SESSION'S OVER</span>
+        <div class="footer-email-row">
+          <a id="footer-email-link" href="mailto:karmurwar06@gmail.com" class="footer-email">karmurwar06@gmail.com</a>
+          <button id="copy-email-footer" class="btn btn-outline-light btn-sm" type="button">COPY</button>
+        </div>
       </div>
-      <div class="footer-links">
-        <a href="https://github.com/Krish-W4U" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://github.com/Krish-W4U/krish-github.io" target="_blank" rel="noopener noreferrer">Source Code</a>
-        <a href="https://krish-w4u.github.io/krish-github.io/" target="_blank" rel="noopener noreferrer">GitHub Pages Mirror</a>
-        <a href="mailto:karmurwar06@gmail.com">Email</a>
+
+      <div class="footer-mid">
+        <div class="footer-col">
+          <span class="mono-label tb-dim">MENU</span>
+          <a href="#projects">Work</a>
+          <a href="#lab">Live Lab</a>
+          <a href="#certificates">Certificates</a>
+          <a href="#about">About</a>
+          <a href="#notes">Notes</a>
+          <button id="footer-resume-btn" type="button" class="footer-link-btn">Resume</button>
+        </div>
+
+        <div class="footer-col">
+          <span class="mono-label tb-dim">ELSEWHERE</span>
+          <a href="https://github.com/Krish-W4U" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="https://github.com/Krish-W4U/ev-demand-forecast" target="_blank" rel="noopener noreferrer">EV Forecast ↗</a>
+          <a href="https://github.com/Krish-W4U/customer-churn-prediction" target="_blank" rel="noopener noreferrer">Churn ML ↗</a>
+          <a href="https://github.com/Krish-W4U/Mule-Hunter" target="_blank" rel="noopener noreferrer">Mule Hunter ↗</a>
+          <a href="https://github.com/Krish-W4U/krish-github.io/edit/main/data/portfolio.json" target="_blank" rel="noopener noreferrer">Edit JSON ↗</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom mono-label">
+        <span>© 2026 KRISH ARMURWAR</span>
+        <span class="tb-dim">MIT ACSC · INDIA</span>
+        <span class="status-live"><i class="sq-amber" aria-hidden="true"></i> OPEN TO DS / ML INTERNSHIPS</span>
       </div>
     </div>
   </footer>
 
   <!-- Case Study Modal -->
-  <div id="project-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pm-title">
-    <div class="modal-dialog">
-      <div class="modal-header">
+  <div id="project-modal" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+    <div class="modal-box">
+      <div class="modal-head">
         <div>
-          <p id="pm-kicker" class="section-kicker" style="margin:0;"></p>
+          <span id="pm-kicker" class="mono-label idx"></span>
           <h3 id="pm-title" class="modal-title"></h3>
         </div>
-        <button id="pm-close" class="btn-icon" type="button" aria-label="Close case study">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-        </button>
+        <button id="pm-close" class="modal-close mono-label" type="button" aria-label="Close case study">CLOSE ×</button>
       </div>
       <div id="pm-body" class="modal-body"></div>
-      <div id="pm-footer" class="modal-footer"></div>
     </div>
   </div>
 
-  <!-- Note Reader Modal -->
-  <div id="note-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="nm-title">
-    <div class="modal-dialog narrow">
-      <div class="modal-header">
+  <!-- Certificate Lightbox Modal -->
+  <div id="cert-modal" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="cm-title">
+    <div class="modal-box modal-cert">
+      <div class="modal-head">
         <div>
-          <p id="nm-kicker" class="section-kicker" style="margin:0;"></p>
+          <span id="cm-kicker" class="mono-label idx"></span>
+          <h3 id="cm-title" class="modal-title"></h3>
+        </div>
+        <button id="cm-close" class="modal-close mono-label" type="button" aria-label="Close certificate preview">CLOSE ×</button>
+      </div>
+      <div class="modal-body cert-modal-body">
+        <div class="cert-modal-img-wrap">
+          <img id="cm-img" src="" alt="" />
+        </div>
+        <p id="cm-desc" class="cert-modal-desc"></p>
+        <div id="cm-meta" class="cert-modal-meta mono"></div>
+        <div class="cert-modal-actions">
+          <a id="cm-pdf-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-amber">OPEN ORIGINAL PDF ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Field Note Reader Modal -->
+  <div id="note-modal" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="nm-title">
+    <div class="modal-box modal-narrow">
+      <div class="modal-head">
+        <div>
+          <span id="nm-kicker" class="mono-label idx"></span>
           <h3 id="nm-title" class="modal-title"></h3>
         </div>
-        <button id="nm-close" class="btn-icon" type="button" aria-label="Close note">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-        </button>
+        <button id="nm-close" class="modal-close mono-label" type="button" aria-label="Close note">CLOSE ×</button>
       </div>
       <div id="nm-body" class="modal-body"></div>
     </div>
   </div>
 
-  <!-- Resume Modal -->
-  <div id="resume-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="rm-title">
-    <div class="modal-dialog">
-      <div class="modal-header">
+  <!-- Printable ATS Resume Modal -->
+  <div id="resume-modal" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="rm-title">
+    <div class="modal-box">
+      <div class="modal-head">
         <div>
-          <p class="section-kicker" style="margin:0;">ATS-Friendly One-Pager</p>
-          <h3 id="rm-title" class="modal-title">Resume Preview</h3>
+          <span class="mono-label idx">ATS RESUME</span>
+          <h3 id="rm-title" class="modal-title">Krish Armurwar</h3>
         </div>
-        <div style="display:flex; gap:8px;">
-          <button id="print-resume-btn" class="btn btn-primary btn-sm" type="button">Print / Save PDF</button>
-          <button id="rm-close" class="btn-icon" type="button" aria-label="Close resume">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-          </button>
+        <div class="modal-head-actions">
+          <button id="print-resume-btn" class="btn btn-amber btn-sm" type="button">PRINT / SAVE PDF</button>
+          <button id="rm-close" class="modal-close mono-label" type="button" aria-label="Close resume">CLOSE ×</button>
         </div>
       </div>
-      <div class="modal-body">
-        <div id="resume-print-area" class="resume-sheet"></div>
+      <div class="modal-body resume-wrap">
+        <article id="print-resume-area" class="resume-sheet"></article>
       </div>
     </div>
   </div>
 
-  <!-- Toast Container -->
-  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  <!-- Slide-over Light Contact / Brief Drawer (konrad.design signature!) -->
+  <div id="brief-drawer" class="drawer-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="brief-title">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <span class="mono-label ink-dim">(07) CONTACT BRIEF</span>
+        <button id="brief-close" class="drawer-close mono-label" type="button" aria-label="Close contact drawer">CLOSE ×</button>
+      </div>
 
-  <script src="./app.js" defer></script>
+      <div class="drawer-body">
+        <h3 id="brief-title" class="drawer-heading">
+          <i class="sq-amber" aria-hidden="true"></i>
+          TELL ME ABOUT THE ROLE OR PROJECT.
+        </h3>
+        <p class="mono ink-dim drawer-sub">Krish Armurwar · I read every message myself and reply promptly.</p>
+
+        <form id="brief-form" class="brief-form" novalidate>
+          <div class="brief-row">
+            <span class="brief-num mono">01</span>
+            <label for="bf-name" class="brief-label mono-label">NAME *</label>
+            <input id="bf-name" type="text" required placeholder="Your name" />
+          </div>
+
+          <div class="brief-row">
+            <span class="brief-num mono">02</span>
+            <label for="bf-email" class="brief-label mono-label">EMAIL *</label>
+            <input id="bf-email" type="email" required placeholder="you@company.com" />
+          </div>
+
+          <div class="brief-row">
+            <span class="brief-num mono">03</span>
+            <span class="brief-label mono-label">TOPIC *</span>
+            <div class="brief-chips" id="bf-topics">
+              <button type="button" class="brief-chip active" data-topic="DS / ML Internship">DS / ML Internship</button>
+              <button type="button" class="brief-chip" data-topic="Project Collab">Project Collab</button>
+              <button type="button" class="brief-chip" data-topic="Feedback">Feedback</button>
+              <button type="button" class="brief-chip" data-topic="Just Saying Hi">Just Saying Hi</button>
+            </div>
+          </div>
+
+          <div class="brief-row">
+            <span class="brief-num mono">04</span>
+            <label for="bf-message" class="brief-label mono-label">MESSAGE *</label>
+            <textarea id="bf-message" rows="4" required placeholder="Tell me about the internship, dataset, or idea..."></textarea>
+          </div>
+
+          <p id="bf-error" class="brief-error mono hidden"></p>
+
+          <div class="brief-actions">
+            <button type="submit" class="btn btn-amber btn-lg scramble" data-text="SEND MESSAGE →">SEND MESSAGE →</button>
+            <button id="bf-copy-btn" type="button" class="btn btn-outline-dark">COPY DRAFT</button>
+          </div>
+        </form>
+
+        <div class="drawer-footer mono">
+          <span class="ink-dim">PREFER EMAIL?</span>
+          <a id="drawer-email-link" href="mailto:karmurwar06@gmail.com">karmurwar06@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast mono hidden" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
 </body>
 </html>
