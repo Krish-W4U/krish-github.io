@@ -113,82 +113,17 @@
   }
 
   /* ---------------------------------------------------------------------
-   * True-3D Connected Data Globe / Network Sphere (konrad.design stage)
-   * Pure 3D perspective engine (works 100% everywhere, zero WebGL failures!)
-   * Features: 136 Fibonacci nodes, nearest-neighbor graph edges, curved hub
-   * arcs, 3 tilted orbital rings, traveling amber packets, scroll-velocity
-   * spin, dark/cream seamless palette morph, and grab-to-spin inertia.
+   * Isolated, Stable 3D Connected Data Globe (Hero slot only)
+   * Zero auto-rotation, zero scroll-sliding, zero pulsing/flying dots.
+   * Drag inside #hero-globe-box to rotate manually; stays put when released.
    * --------------------------------------------------------------------- */
   function initDataGlobe3D() {
+    const box = $("#hero-globe-box");
     const canvas = $("#data-globe-canvas");
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const hudPx = $("#hud-px");
     const hudSection = $("#hud-section");
 
-    let w = 1280, h = 800, dpr = 1;
-
-    // 1. Build Fibonacci sphere nodes (EV clusters + Mule Hunter hub motifs)
-    const N = 128;
-    const nodes = [];
-    const goldenAngle = Math.PI * (3 - Math.sqrt(5));
-    for (let i = 0; i < N; i++) {
-      const y = 1 - (i / (N - 1)) * 2;
-      const r = Math.sqrt(Math.max(0, 1 - y * y));
-      const theta = goldenAngle * i;
-      const isHub = i % 9 === 0 || i === 14 || i === 41 || i === 73 || i === 104;
-      nodes.push({
-        x: Math.cos(theta) * r,
-        y,
-        z: Math.sin(theta) * r,
-        isHub,
-        phase: (i * 0.73) % (Math.PI * 2),
-      });
-    }
-
-    // 2. Connect nearby 3D neighbors on the sphere surface
-    const edges = [];
-    for (let i = 0; i < N; i++) {
-      for (let j = i + 1; j < N; j++) {
-        const dx = nodes[i].x - nodes[j].x;
-        const dy = nodes[i].y - nodes[j].y;
-        const dz = nodes[i].z - nodes[j].z;
-        const dist = Math.hypot(dx, dy, dz);
-        if (dist < 0.39) {
-          edges.push({ a: i, b: j, isHubEdge: nodes[i].isHub || nodes[j].isHub });
-        }
-      }
-    }
-
-    // 3. Long-range curved arcs between hub nodes (money-mule / EV grid links)
-    const hubs = nodes.map((n, i) => (n.isHub ? i : -1)).filter((i) => i >= 0);
-    const arcs = [];
-    for (let k = 0; k < hubs.length; k++) {
-      const a = hubs[k];
-      const b = hubs[(k * 5 + 3) % hubs.length];
-      if (a !== b) arcs.push({ a, b, speed: 0.16 + (k % 4) * 0.055, offset: (k * 0.31) % 1 });
-    }
-
-    // 4. Three independent tilted orbital rings
-    const rings = [
-      { radius: 1.24, tiltX: 0.48, tiltZ: -0.28, accent: true, speed: 0.18 },
-      { radius: 1.38, tiltX: -0.62, tiltZ: 0.42, accent: false, speed: -0.11 },
-      { radius: 1.12, tiltX: 1.22, tiltZ: 0.15, accent: false, speed: 0.08 },
-    ];
-
-    // Rotation & momentum state
-    let rotX = 0.28, rotY = -0.35;
-    let velX = 0, velY = 0.0042;
-    let lastScrollY = window.scrollY;
-    let scrollVel = 0;
-    let isDragging = false;
-    let lastPX = 0, lastPY = 0;
-
-    // Interpolated screen choreography state
-    const cur = { cx: 0.31, cy: 0.42, r: 220, op: 0.92, lightMix: 0 };
-    const tgt = { cx: 0.31, cy: 0.42, r: 220, op: 0.92, lightMix: 0 };
-
+    // Lightweight scroll HUD updater (active section + PX scrolled)
     const sectionMeta = [
       { id: "top", num: "01", label: "HERO" },
       { id: "projects", num: "02", label: "SELECTED WORK" },
@@ -198,323 +133,203 @@
       { id: "notes", num: "06", label: "FIELD NOTES" },
       { id: "contact", num: "07", label: "CONTACT" },
     ];
-
-    function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = window.innerWidth;
-      h = window.innerHeight;
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      updateChoreography();
-    }
-
-    function updateChoreography() {
+    function updateHud() {
       const sy = window.scrollY;
       const vh = Math.max(window.innerHeight, 1);
-      const minD = Math.min(w, h);
-      const isMob = w < 720;
-
-      // Update live scroll-distance HUD
       if (hudPx) hudPx.textContent = `${Math.round(sy).toLocaleString()} PX`;
-
-      // Detect active section
       let active = sectionMeta[0];
       for (const s of sectionMeta) {
         const el = document.getElementById(s.id);
-        if (!el) continue;
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= vh * 0.48) active = s;
+        if (el && el.getBoundingClientRect().top <= vh * 0.48) active = s;
       }
       if (hudSection) {
         hudSection.innerHTML = `<span class="idx">(${active.num})</span> ${active.label}`;
       }
+    }
+    window.addEventListener("scroll", updateHud, { passive: true });
+    updateHud();
 
-      // Compute cream-band overlap for smooth ink/paper color morphing
-      const labEl = document.getElementById("lab");
-      let inLab = 0;
-      if (labEl) {
-        const lr = labEl.getBoundingClientRect();
-        const center = vh * 0.48;
-        if (lr.top < center && lr.bottom > center) {
-          inLab = 1;
-        } else if (lr.top >= center && lr.top < center + 220) {
-          inLab = 1 - (lr.top - center) / 220;
-        } else if (lr.bottom <= center && lr.bottom > center - 220) {
-          inLab = 1 - (center - lr.bottom) / 220;
+    if (!box || !canvas) return;
+    const ctx = canvas.getContext("2d");
+
+    // Fibonacci sphere nodes
+    const N = 96;
+    const nodes = [];
+    const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+    for (let i = 0; i < N; i++) {
+      const y = 1 - (i / (N - 1)) * 2;
+      const r = Math.sqrt(Math.max(0, 1 - y * y));
+      const theta = goldenAngle * i;
+      const isHub = i % 9 === 0 || i === 14 || i === 41 || i === 73;
+      nodes.push({ x: Math.cos(theta) * r, y, z: Math.sin(theta) * r, isHub });
+    }
+
+    // Nearest-neighbor 3D graph edges
+    const edges = [];
+    for (let i = 0; i < N; i++) {
+      for (let j = i + 1; j < N; j++) {
+        const dist = Math.hypot(nodes[i].x - nodes[j].x, nodes[i].y - nodes[j].y, nodes[i].z - nodes[j].z);
+        if (dist < 0.44) {
+          edges.push({ a: i, b: j, isHubEdge: nodes[i].isHub || nodes[j].isHub });
         }
-      }
-      tgt.lightMix = Math.max(0, Math.min(1, inLab));
-
-      // Section-by-section 3D camera placement (never fights text!)
-      if (active.id === "top") {
-        tgt.cx = isMob ? 0.50 : 0.29;
-        tgt.cy = isMob ? 0.46 : 0.41;
-        tgt.r = isMob ? minD * 0.34 : Math.min(minD * 0.31, 255);
-        tgt.op = isMob ? 0.42 : 0.94;
-      } else if (active.id === "projects") {
-        tgt.cx = isMob ? 0.85 : 0.88;
-        tgt.cy = isMob ? 0.22 : 0.50;
-        tgt.r = isMob ? minD * 0.24 : Math.min(minD * 0.25, 200);
-        tgt.op = isMob ? 0.22 : 0.48;
-      } else if (active.id === "lab") {
-        tgt.cx = isMob ? 0.84 : 0.87;
-        tgt.cy = isMob ? 0.20 : 0.28;
-        tgt.r = isMob ? minD * 0.20 : Math.min(minD * 0.21, 168);
-        tgt.op = isMob ? 0.18 : 0.36;
-      } else if (active.id === "certificates") {
-        tgt.cx = isMob ? 0.18 : 0.10;
-        tgt.cy = 0.72;
-        tgt.r = isMob ? minD * 0.22 : Math.min(minD * 0.21, 175);
-        tgt.op = isMob ? 0.20 : 0.40;
-      } else if (active.id === "about") {
-        tgt.cx = isMob ? 0.82 : 0.86;
-        tgt.cy = 0.40;
-        tgt.r = isMob ? minD * 0.24 : Math.min(minD * 0.26, 210);
-        tgt.op = isMob ? 0.20 : 0.44;
-      } else if (active.id === "notes") {
-        tgt.cx = 0.88;
-        tgt.cy = 0.62;
-        tgt.r = isMob ? minD * 0.20 : Math.min(minD * 0.22, 180);
-        tgt.op = isMob ? 0.18 : 0.36;
-      } else {
-        // Closing CTA — dramatic centered orbit behind "Next one could be yours."
-        tgt.cx = 0.50;
-        tgt.cy = 0.48;
-        tgt.r = isMob ? minD * 0.38 : Math.min(minD * 0.37, 295);
-        tgt.op = isMob ? 0.28 : 0.54;
       }
     }
 
-    function project3D(px, py, pz, cx, cy, scale, rx, ry) {
-      // Rotate Y then X
-      const cosY = Math.cos(ry), sinY = Math.sin(ry);
+    // Long-range static curved hub arcs
+    const hubs = nodes.map((n, i) => (n.isHub ? i : -1)).filter((i) => i >= 0);
+    const arcs = [];
+    for (let k = 0; k < hubs.length; k++) {
+      const a = hubs[k];
+      const b = hubs[(k * 4 + 3) % hubs.length];
+      if (a !== b) arcs.push({ a, b });
+    }
+
+    // Two clean tilted orbital rings
+    const rings = [
+      { radius: 1.2, tiltX: 0.48, tiltZ: -0.26, accent: true },
+      { radius: 1.32, tiltX: -0.68, tiltZ: 0.34, accent: false },
+    ];
+
+    let w = 340, h = 290, dpr = 1;
+    let rotX = 0.28, rotY = -0.42;
+    let isDragging = false, lastX = 0, lastY = 0;
+
+    function project3D(px, py, pz, cx, cy, scale) {
+      const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
       const x1 = px * cosY - pz * sinY;
       const z1 = px * sinY + pz * cosY;
 
-      const cosX = Math.cos(rx), sinX = Math.sin(rx);
+      const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
       const y2 = py * cosX - z1 * sinX;
       const z2 = py * sinX + z1 * cosX;
 
-      const fov = 3.2;
-      const persp = fov / (fov - z2);
-      return {
-        x: cx + x1 * scale * persp,
-        y: cy + y2 * scale * persp,
-        z: z2,
-        p: persp,
-      };
+      const fov = 3.4;
+      const p = fov / (fov - z2);
+      return { x: cx + x1 * scale * p, y: cy + y2 * scale * p, z: z2, p };
     }
 
-    function lerp(a, b, t) { return a + (b - a) * t; }
-
-    function isInsideGlobe(clientX, clientY) {
-      const gx = cur.cx * w;
-      const gy = cur.cy * h;
-      return Math.hypot(clientX - gx, clientY - gy) <= cur.r * 1.18;
-    }
-
-    // Grab-to-spin anywhere on the 3D globe (never blocks links/buttons!)
-    document.addEventListener("pointermove", (e) => {
-      if (isDragging) {
-        const dx = e.clientX - lastPX;
-        const dy = e.clientY - lastPY;
-        lastPX = e.clientX;
-        lastPY = e.clientY;
-        velY = dx * 0.0085;
-        velX = dy * 0.0085;
-        rotY += velY;
-        rotX = Math.max(-1.35, Math.min(1.35, rotX + velX));
-        return;
-      }
-      const interactive = e.target.closest("a, button, input, textarea, select, label, [role='tab']");
-      document.body.classList.toggle("globe-hover", !interactive && isInsideGlobe(e.clientX, e.clientY));
-    }, { passive: true });
-
-    document.addEventListener("pointerdown", (e) => {
-      if (e.target.closest("a, button, input, textarea, select, label, [role='tab'], .overlay, .drawer-overlay")) return;
-      if (!isInsideGlobe(e.clientX, e.clientY)) return;
-      isDragging = true;
-      lastPX = e.clientX;
-      lastPY = e.clientY;
-      document.body.classList.add("globe-dragging");
-    });
-
-    window.addEventListener("pointerup", () => {
-      if (!isDragging) return;
-      isDragging = false;
-      document.body.classList.remove("globe-dragging");
-    });
-
-    window.addEventListener("scroll", () => {
-      const sy = window.scrollY;
-      const delta = sy - lastScrollY;
-      lastScrollY = sy;
-      scrollVel += Math.max(-0.045, Math.min(0.045, delta * 0.00042));
-      updateChoreography();
-    }, { passive: true });
-
-    window.addEventListener("resize", resize);
-
-    function draw(now) {
-      const t = now * 0.001;
-
-      // Smoothly interpolate choreography target
-      const ease = 0.075;
-      cur.cx = lerp(cur.cx, tgt.cx, ease);
-      cur.cy = lerp(cur.cy, tgt.cy, ease);
-      cur.r = lerp(cur.r, tgt.r, ease);
-      cur.op = lerp(cur.op, tgt.op, ease);
-      cur.lightMix = lerp(cur.lightMix, tgt.lightMix, 0.12);
-
-      // Update rotation physics (idle orbit + drag inertia + scroll velocity kick)
-      if (!isDragging) {
-        rotY += velY + scrollVel;
-        rotX = Math.max(-1.25, Math.min(1.25, rotX + velX));
-        velY = lerp(velY, 0.0036, 0.035);
-        velX = lerp(velX, 0, 0.05);
-        scrollVel *= 0.9;
-      }
-
+    function draw() {
       ctx.clearRect(0, 0, w, h);
+      const cx = w * 0.5;
+      const cy = h * 0.47;
+      const rad = Math.min(w, h) * 0.33;
 
-      const cx = cur.cx * w;
-      const cy = cur.cy * h;
-      const rad = cur.r;
-      const lm = cur.lightMix;
-
-      // Palette smoothly morphs: warm cream on dark -> charcoal ink on cream ML Lab!
-      const nr = Math.round(lerp(237, 12, lm));
-      const ng = Math.round(lerp(236, 12, lm));
-      const nb = Math.round(lerp(231, 11, lm));
-      const ar = Math.round(lerp(255, 204, lm));
-      const ag = Math.round(lerp(186, 132, lm));
-      const ab = Math.round(lerp(25, 0, lm));
-
-      // Subtle atmospheric radial halo behind the sphere
-      const halo = ctx.createRadialGradient(cx, cy, rad * 0.15, cx, cy, rad * 1.48);
-      halo.addColorStop(0, `rgba(${ar}, ${ag}, ${ab}, ${(0.11 * cur.op).toFixed(3)})`);
-      halo.addColorStop(0.55, `rgba(${nr}, ${ng}, ${nb}, ${(0.035 * cur.op).toFixed(3)})`);
-      halo.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = halo;
-      ctx.beginPath();
-      ctx.arc(cx, cy, rad * 1.48, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Draw 3 tilted 3D orbital telemetry rings
+      // Subtle static orbital rings
       rings.forEach((ring, ri) => {
         ctx.beginPath();
-        const segs = 90;
-        const spin = t * ring.speed;
-        for (let s = 0; s <= segs; s++) {
-          const ang = (s / segs) * Math.PI * 2 + spin;
-          let rx = Math.cos(ang) * ring.radius;
-          let ry = 0;
-          let rz = Math.sin(ang) * ring.radius;
-          // Tilt around X
-          const c1 = Math.cos(ring.tiltX), s1 = Math.sin(ring.tiltX);
-          const y1 = ry * c1 - rz * s1;
-          const z1 = ry * s1 + rz * c1;
-          // Tilt around Z
-          const c2 = Math.cos(ring.tiltZ), s2 = Math.sin(ring.tiltZ);
-          const x2 = rx * c2 - y1 * s2;
-          const y2 = rx * s2 + y1 * c2;
-          const pt = project3D(x2, y2, z1, cx, cy, rad, rotX * 0.65, rotY * 0.65);
+        for (let s = 0; s <= 80; s++) {
+          const ang = (s / 80) * Math.PI * 2;
+          const rx = Math.cos(ang) * ring.radius;
+          const rz = Math.sin(ang) * ring.radius;
+          const y1 = -rz * Math.sin(ring.tiltX);
+          const z1 = rz * Math.cos(ring.tiltX);
+          const x2 = rx * Math.cos(ring.tiltZ) - y1 * Math.sin(ring.tiltZ);
+          const y2 = rx * Math.sin(ring.tiltZ) + y1 * Math.cos(ring.tiltZ);
+          const pt = project3D(x2, y2, z1, cx, cy, rad);
           s === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y);
         }
-        ctx.strokeStyle = ring.accent
-          ? `rgba(${ar}, ${ag}, ${ab}, ${(0.42 * cur.op).toFixed(3)})`
-          : `rgba(${nr}, ${ng}, ${nb}, ${(0.18 * cur.op).toFixed(3)})`;
-        ctx.lineWidth = ring.accent ? 1.3 : 0.9;
-        if (ri === 2) ctx.setLineDash([4, 6]);
+        ctx.strokeStyle = ring.accent ? "rgba(255, 186, 25, 0.42)" : "rgba(237, 236, 231, 0.16)";
+        ctx.lineWidth = ring.accent ? 1.2 : 0.9;
+        if (ri === 1) ctx.setLineDash([4, 6]);
         ctx.stroke();
         ctx.setLineDash([]);
       });
 
-      // Project all sphere nodes into 2D screen coordinates
-      const proj = nodes.map((n) => ({
-        ...project3D(n.x, n.y, n.z, cx, cy, rad, rotX, rotY),
-        isHub: n.isHub,
-        phase: n.phase,
-      }));
+      const proj = nodes.map((n) => ({ ...project3D(n.x, n.y, n.z, cx, cy, rad), isHub: n.isHub }));
 
-      // Draw neighbor graph edges with depth-based alpha
+      // Graph edges
       for (const e of edges) {
         const a = proj[e.a], b = proj[e.b];
         const depth = (a.z + b.z) * 0.5;
-        const vis = Math.max(0.06, (depth + 1.1) / 2.1);
+        const vis = Math.max(0.08, (depth + 1.1) / 2.1);
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
         ctx.lineTo(b.x, b.y);
-        if (e.isHubEdge) {
-          ctx.strokeStyle = `rgba(${ar}, ${ag}, ${ab}, ${(vis * 0.42 * cur.op).toFixed(3)})`;
-          ctx.lineWidth = vis > 0.6 ? 1.15 : 0.7;
-        } else {
-          ctx.strokeStyle = `rgba(${nr}, ${ng}, ${nb}, ${(vis * 0.24 * cur.op).toFixed(3)})`;
-          ctx.lineWidth = 0.7;
-        }
+        ctx.strokeStyle = e.isHubEdge
+          ? `rgba(255, 186, 25, ${(vis * 0.42).toFixed(3)})`
+          : `rgba(237, 236, 231, ${(vis * 0.24).toFixed(3)})`;
+        ctx.lineWidth = e.isHubEdge ? 1.05 : 0.7;
         ctx.stroke();
       }
 
-      // Draw curved 3D long-range hub arcs + traveling amber signal packets
+      // Static curved hub arcs (no flying dots)
       for (const arc of arcs) {
-        const na = nodes[arc.a], nbNode = nodes[arc.b];
-        const mx = (na.x + nbNode.x) * 0.5;
-        const my = (na.y + nbNode.y) * 0.5;
-        const mz = (na.z + nbNode.z) * 0.5;
+        const na = nodes[arc.a], nb = nodes[arc.b];
+        const mx = (na.x + nb.x) * 0.5;
+        const my = (na.y + nb.y) * 0.5;
+        const mz = (na.z + nb.z) * 0.5;
         const ml = Math.hypot(mx, my, mz) || 1;
-        const lift = 1.38;
-        const cp = project3D((mx / ml) * lift, (my / ml) * lift, (mz / ml) * lift, cx, cy, rad, rotX, rotY);
+        const cp = project3D((mx / ml) * 1.32, (my / ml) * 1.32, (mz / ml) * 1.32, cx, cy, rad);
         const pa = proj[arc.a], pb = proj[arc.b];
-        const avgZ = (pa.z + pb.z + cp.z) / 3;
-        const vis = Math.max(0.08, (avgZ + 1.15) / 2.2);
-
+        const vis = Math.max(0.1, ((pa.z + pb.z + cp.z) / 3 + 1.15) / 2.2);
         ctx.beginPath();
         ctx.moveTo(pa.x, pa.y);
         ctx.quadraticCurveTo(cp.x, cp.y, pb.x, pb.y);
-        ctx.strokeStyle = `rgba(${ar}, ${ag}, ${ab}, ${(vis * 0.34 * cur.op).toFixed(3)})`;
-        ctx.lineWidth = 1.05;
+        ctx.strokeStyle = `rgba(255, 186, 25, ${(vis * 0.34).toFixed(3)})`;
+        ctx.lineWidth = 1;
         ctx.stroke();
-
-        // Live signal pulse traveling along quadratic Bézier arc
-        const u = (t * arc.speed + arc.offset) % 1;
-        const inv = 1 - u;
-        const px = inv * inv * pa.x + 2 * inv * u * cp.x + u * u * pb.x;
-        const py = inv * inv * pa.y + 2 * inv * u * cp.y + u * u * pb.y;
-        ctx.fillStyle = `rgba(${ar}, ${ag}, ${ab}, ${(Math.min(1, vis * 1.3) * cur.op).toFixed(3)})`;
-        ctx.beginPath();
-        ctx.arc(px, py, 2.5, 0, Math.PI * 2);
-        ctx.fill();
       }
 
-      // Depth-sort nodes so front nodes render crisply over back nodes
-      const sorted = [...proj].sort((a, b) => a.z - b.z);
-      for (const n of sorted) {
-        const vis = Math.max(0.14, (n.z + 1.15) / 2.15);
+      // Depth-sorted static nodes (no pulsing)
+      [...proj].sort((a, b) => a.z - b.z).forEach((n) => {
+        const vis = Math.max(0.18, (n.z + 1.15) / 2.15);
         if (n.isHub) {
-          const pulse = 1 + Math.sin(t * 2.6 + n.phase) * 0.28;
-          ctx.fillStyle = `rgba(${ar}, ${ag}, ${ab}, ${(vis * 0.28 * cur.op).toFixed(3)})`;
+          ctx.fillStyle = `rgba(255, 186, 25, ${(vis * 0.26).toFixed(3)})`;
           ctx.beginPath();
-          ctx.arc(n.x, n.y, 7.5 * n.p * pulse, 0, Math.PI * 2);
+          ctx.arc(n.x, n.y, 6.2 * n.p, 0, Math.PI * 2);
           ctx.fill();
 
-          ctx.fillStyle = `rgba(${ar}, ${ag}, ${ab}, ${(Math.min(1, vis * 1.15) * cur.op).toFixed(3)})`;
+          ctx.fillStyle = `rgba(255, 186, 25, ${Math.min(1, vis * 1.1).toFixed(3)})`;
           ctx.beginPath();
-          ctx.arc(n.x, n.y, 3.2 * n.p, 0, Math.PI * 2);
+          ctx.arc(n.x, n.y, 3.0 * n.p, 0, Math.PI * 2);
           ctx.fill();
         } else {
-          ctx.fillStyle = `rgba(${nr}, ${ng}, ${nb}, ${(vis * 0.72 * cur.op).toFixed(3)})`;
+          ctx.fillStyle = `rgba(237, 236, 231, ${(vis * 0.72).toFixed(3)})`;
           ctx.beginPath();
-          ctx.arc(n.x, n.y, Math.max(1.1, 1.85 * n.p), 0, Math.PI * 2);
+          ctx.arc(n.x, n.y, Math.max(1.1, 1.75 * n.p), 0, Math.PI * 2);
           ctx.fill();
         }
-      }
-
-      if (!reduced) requestAnimationFrame(draw);
+      });
     }
 
+    function resize() {
+      const rect = box.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = Math.max(rect.width, 1);
+      h = Math.max(rect.height, 1);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      draw();
+    }
+
+    // Manual drag-only rotation (stops immediately on release — completely stable!)
+    box.addEventListener("pointerdown", (e) => {
+      isDragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      box.classList.add("dragging");
+      box.setPointerCapture(e.pointerId);
+    });
+    box.addEventListener("pointermove", (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      rotY += dx * 0.0085;
+      rotX = Math.max(-1.25, Math.min(1.25, rotX + dy * 0.0085));
+      draw();
+    });
+    const endDrag = () => {
+      isDragging = false;
+      box.classList.remove("dragging");
+    };
+    box.addEventListener("pointerup", endDrag);
+    box.addEventListener("pointercancel", endDrag);
+
+    window.addEventListener("resize", resize);
     resize();
-    draw(0);
   }
 
   /* ---------------------------------------------------------------------

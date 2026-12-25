@@ -17,16 +17,9 @@
   <!-- Subtle film grain overlay (konrad.design texture) -->
   <div class="grain" aria-hidden="true"></div>
 
-  <!-- Full-page sticky 3D Data Globe / Network Sphere stage -->
-  <div id="globe-stage" class="globe-stage" aria-hidden="true">
-    <canvas id="data-globe-canvas"></canvas>
-  </div>
-  <div id="globe-hit" class="globe-hit" title="Drag to spin 3D network" aria-hidden="true"></div>
-
   <!-- Minimal corner scroll telemetry HUD (konrad.design flourish) -->
   <div id="scroll-hud" class="scroll-hud mono-label" aria-hidden="true">
     <span id="hud-section"><span class="idx">(01)</span> HERO</span>
-    <span class="hud-hint">GRAB GLOBE TO SPIN · SCROLL TO RIDE</span>
     <span id="hud-px">0 PX</span>
   </div>
 
@@ -80,17 +73,21 @@
   </header>
 
   <main id="main-content">
-    <!-- (01) HERO — #0c0c0b full viewport with floating 3D Data Globe -->
+    <!-- (01) HERO — #0c0c0b with clean, stable, non-overlapping 3D Data Globe -->
     <section id="top" class="hero">
 
       <div class="hero-inner">
         <div class="hero-upper">
-          <div class="hero-index" style="flex-direction:column;align-items:flex-start;gap:6px;">
-            <div style="display:flex;align-items:center;gap:12px;">
+          <div class="hero-left-col">
+            <div class="hero-index">
               <span class="idx">(01)</span>
               <span class="mono-label">DATA SCIENCE + ML</span>
             </div>
-            <span class="mono-label tb-dim" style="font-size:10.5px;">GRAB 3D GLOBE TO SPIN · SCROLL TO RIDE</span>
+
+            <div class="hero-globe-box" id="hero-globe-box" title="Drag to rotate 3D network">
+              <canvas id="data-globe-canvas" aria-label="Stable 3D network globe representing EV and AML graph projects"></canvas>
+              <span class="hero-globe-cap mono-label tb-dim">DRAG TO ROTATE · STATIC 3D</span>
+            </div>
           </div>
 
           <div class="hero-intro">
